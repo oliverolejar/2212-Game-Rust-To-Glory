@@ -1,0 +1,24 @@
+import java.io.FileWriter;
+import java.io.IOException;
+
+public class PetToJson {
+    
+    private static final String FILE = "PetSaveFile.json";
+
+    public void updateJson(int health, int sleep, int fullness, int happiness, String state, int playerScore){
+        try {
+            FileWriter fileWriter = new FileWriter(FILE);
+            String block = "{\n" + 
+                           "\t\"health\":" + health + "," +
+                           "\t\"sleep\":" + sleep + "," +
+                           "\t\"fullness\":" + fullness + "," +
+                           "\t\"happiness\":" + happiness + "," +
+                           "\t\"state\":" + "\"" + state + "\"" + "," +
+                           "\t\"playerScore\":" + playerScore;
+            fileWriter.write(block);
+            fileWriter.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}

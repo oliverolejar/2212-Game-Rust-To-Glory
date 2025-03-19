@@ -16,6 +16,15 @@ public class Pet {
         playerScore = 0;
     }
 
+    public Pet(int health, int sleep, int fullness, int happiness, String state, int playerScore){
+        this.health = health;
+        this.sleep = sleep;
+        this.fullness = fullness;
+        this.happiness = happiness;
+        this.state = state;
+        this.playerScore = playerScore;
+    }
+
     public void setHealth(int newHealth){
         health = newHealth;
     }
