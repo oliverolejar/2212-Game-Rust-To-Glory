@@ -1,5 +1,8 @@
 public class Pet {
     
+    private String slot;
+    private String petType;
+    private String name;
     private int health;
     private int sleep;
     private int fullness;
@@ -7,7 +10,10 @@ public class Pet {
     private String state;
     private int playerScore;
 
-    public Pet(){
+    public Pet(String slot, String petType, String name){
+        this.slot = slot;
+        this.petType = petType;
+        this.name = name;
         health = 100;
         sleep = 100;
         fullness = 100;
@@ -16,13 +22,40 @@ public class Pet {
         playerScore = 0;
     }
 
-    public Pet(int health, int sleep, int fullness, int happiness, String state, int playerScore){
+    public Pet(String slot, String petType, String name, int health, int sleep, int fullness, int happiness, String state, int playerScore){
+        this.slot = slot;
+        this.petType = petType;
+        this.name = name;
         this.health = health;
         this.sleep = sleep;
         this.fullness = fullness;
         this.happiness = happiness;
         this.state = state;
         this.playerScore = playerScore;
+    }
+
+    public void setSlot(String newSlot){
+        slot = newSlot;
+    }
+
+    public String getSlot(){
+        return slot;
+    }
+
+    public void setPetType(String newPetType){
+        petType = newPetType;
+    }
+
+    public String getPetType(){
+        return petType;
+    }
+
+    public void setName(String newName){
+        name = newName;
+    }
+
+    public String getName(){
+        return name;
     }
 
     public void setHealth(int newHealth){
