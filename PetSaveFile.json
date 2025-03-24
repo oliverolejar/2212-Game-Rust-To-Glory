@@ -1,5 +1,7 @@
 {
 	"slot1": [{
+		"petType":"monsterTruck",
+		"name":"Joe",
 		"health":100,
 		"sleep":100,
 		"fullness":100,
@@ -8,6 +10,8 @@
 		"playerScore":0
 	}],
 	"slot2": [{
+		"petType":"deliveryTruck",
+		"name":"Jake",
 		"health":100,
 		"sleep":100,
 		"fullness":100,
@@ -16,6 +20,8 @@
 		"playerScore":0
 	}],
 	"slot3": [{
+		"petType":"towTruck",
+		"name":"Jack",
 		"health":100,
 		"sleep":100,
 		"fullness":100,

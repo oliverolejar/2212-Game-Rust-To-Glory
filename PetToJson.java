@@ -24,7 +24,7 @@ public class PetToJson {
     // }
 
     public void updateJson(String slot, int health, int sleep, int fullness, int happiness, String state, int playerScore){
-
+        
     }
 
 }
