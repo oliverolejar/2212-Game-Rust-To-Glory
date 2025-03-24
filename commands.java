@@ -30,23 +30,34 @@ public class Commands{
     }   
 
     public void goToBed(){
-
+        pet.setSleep(100);
     }
 
     public void feed(){
-
+        if (pet.getFullness() + 25 > 100){
+            pet.setFullness(100);
+        }
+        else
+        pet.setFullness(pet.getFullness() + 25);
     }
     public void giveGift(){
-
+        pet.setHappiness(100);
     }
-    public void takeToVet(){
-
+    public void takeToMechanic(){
+        pet.setHealth(100);
     }   
     public void play(){
-
+        if (pet.getHappiness() + 25 <= 100){
+            pet.setHappiness(100);
+        }
+        else{
+            pet.setHappiness(pet.getHappiness() + 25);
+        }
     }
     public void exersize(){
-
+        pet.setHealth(pet.getHealth() + 10);
+        pet.setHappiness(pet.getHappiness() + 10);
+        pet.setFullness(pet.getFullness() - 10);
     }
     private String checkState(){
         return "hello";
