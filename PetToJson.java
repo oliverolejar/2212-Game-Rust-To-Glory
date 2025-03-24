@@ -1,6 +1,3 @@
-import java.io.FileWriter;
-import java.io.IOException;
-
 public class PetToJson {
     
     private static final String FILE = "PetSaveFile.json";
