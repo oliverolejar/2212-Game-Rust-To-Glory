@@ -33,6 +33,7 @@ public class MinigamePanel extends JPanel {
     private final int START_X = 50;
     private final int END_X   = 700; // Where they'll end up at 50 points
 
+
     public MinigamePanel(Inventory inventory) {
         this.inventory = inventory;
         setLayout(null); // Using absolute positioning for a custom layout
@@ -205,15 +206,4 @@ public class MinigamePanel extends JPanel {
         return new ImageIcon(scaledImage);
     }
 
-    // (Optional) For quick testing outside your main flow
-    public static void main(String[] args) {
-        Inventory inventory = new Inventory(); // or however you instantiate it
-        JFrame frame = new JFrame("Minigame Test");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(800, 600);
-
-        MinigamePanel panel = new MinigamePanel(inventory);
-        frame.setContentPane(panel);
-        frame.setVisible(true);
-    }
 }

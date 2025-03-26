@@ -19,6 +19,7 @@ public class GameFrame extends JFrame {
         MainMenuPanel mainMenu = new MainMenuPanel(this);
         PetSelectionPanel petSelection = new PetSelectionPanel(this);
         SettingsPanel settingsPanel = new SettingsPanel(this);
+        MinigamePanel minigamePanel = new MinigamePanel(this);
 
         // NameInputPanel will be created dynamically when needed
         // ... add more panels like SettingsPanel, GamePanel, etc.
