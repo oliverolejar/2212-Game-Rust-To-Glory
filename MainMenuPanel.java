@@ -1,5 +1,5 @@
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
 
 public class MainMenuPanel extends JPanel {
@@ -61,7 +61,10 @@ public class MainMenuPanel extends JPanel {
         // --------------------------------------------------
         JPanel rightPanel = new JPanel(new BorderLayout());
         JButton parentalControlsButton = new JButton("Parental Controls");
+        JButton settingsButton = new JButton("Settings");
+
         rightPanel.add(parentalControlsButton, BorderLayout.NORTH);
+        rightPanel.add(settingsButton, BorderLayout.SOUTH);
 
         add(rightPanel, BorderLayout.EAST);
 
@@ -82,6 +85,11 @@ public class MainMenuPanel extends JPanel {
         parentalControlsButton.addActionListener(e -> {
             // Switch to a Parental Controls screen (make sure you have "ParentalControls" added in GameFrame)
             parentFrame.showScreen("ParentalControls");
+        });
+
+        settingsButton.addActionListener(e -> {
+            // Switch to the Settings screen
+            parentFrame.showScreen("Settings");
         });
     }
 
