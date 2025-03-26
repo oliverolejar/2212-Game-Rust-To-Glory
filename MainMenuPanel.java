@@ -1,13 +1,17 @@
 import javax.swing.*;
 import java.awt.*;
 
-
 public class MainMenuPanel extends JPanel {
 
     private GameFrame parentFrame;
+    private Image backgroundImage;
 
     public MainMenuPanel(GameFrame parentFrame) {
         this.parentFrame = parentFrame;
+
+        // Load your background image here
+        // e.g., backgroundImage = new ImageIcon("path/to/your/background.jpg").getImage();
+        backgroundImage = new ImageIcon("images/background.jpg").getImage();
 
         // Main layout for this panel
         setLayout(new BorderLayout(20, 20));
@@ -31,66 +35,61 @@ public class MainMenuPanel extends JPanel {
         // Left Panel: place Exit Game (top) and Tutorial (bottom)
         // --------------------------------------------------
         JPanel leftPanel = new JPanel(new BorderLayout());
-        // A little vertical gap
-        leftPanel.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        leftPanel.setOpaque(false);  // Make panel transparent so background shows through
 
         JButton exitGameButton = new JButton("Exit Game");
         JButton tutorialButton = new JButton("Tutorial");
-
-        // Put "Exit Game" at the top
         leftPanel.add(exitGameButton, BorderLayout.NORTH);
-        // Put "Tutorial" at the bottom
         leftPanel.add(tutorialButton, BorderLayout.SOUTH);
-
         add(leftPanel, BorderLayout.WEST);
 
         // --------------------------------------------------
         // Center Panel: two large buttons side by side
         // --------------------------------------------------
         JPanel centerPanel = new JPanel(new GridLayout(1, 2, 20, 20));
+        centerPanel.setOpaque(false); // Also transparent
         JButton loadGameButton = new JButton("Load Saved Game");
         JButton newGameButton = new JButton("Start a new Truck Journey");
-
         centerPanel.add(loadGameButton);
         centerPanel.add(newGameButton);
-
         add(centerPanel, BorderLayout.CENTER);
 
         // --------------------------------------------------
         // Right Panel: Parental Controls at the top
         // --------------------------------------------------
         JPanel rightPanel = new JPanel(new BorderLayout());
+        rightPanel.setOpaque(false);
         JButton parentalControlsButton = new JButton("Parental Controls");
         rightPanel.add(parentalControlsButton, BorderLayout.NORTH);
-
         add(rightPanel, BorderLayout.EAST);
 
         // --------------------------------------------------
         // Hook up button actions
         // --------------------------------------------------
         exitGameButton.addActionListener(e -> System.exit(0));
-
-        tutorialButton.addActionListener(e -> {
-            // Switch to a Tutorial screen (make sure you have "Tutorial" added in GameFrame)
-            parentFrame.showScreen("Tutorial");
-        });
-
+        tutorialButton.addActionListener(e -> parentFrame.showScreen("Tutorial"));
         loadGameButton.addActionListener(e -> LoadGame());
-
         newGameButton.addActionListener(e -> NewGame());
-
-        parentalControlsButton.addActionListener(e -> {
-            // Switch to a Parental Controls screen (make sure you have "ParentalControls" added in GameFrame)
-            parentFrame.showScreen("ParentalControls");
-        });
+        parentalControlsButton.addActionListener(e -> parentFrame.showScreen("ParentalControls"));
     }
 
     // -------------------------------------------------------------------
-    // Methods from your existing code, adapted to a JPanel context
+    // Override paintComponent to draw the background image
     // -------------------------------------------------------------------
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
 
+        if (backgroundImage != null) {
+            // Scale the image to fill the panel, if desired
+            g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+        }
+    }
+
+    // -------------------------------------------------------------------
+    // Methods from your existing code
+    // -------------------------------------------------------------------
     public void NewGame() {
-        // Simply switch to the Pet Selection panel
         parentFrame.showScreen("PetSelection");
     }
 
@@ -116,7 +115,6 @@ public class MainMenuPanel extends JPanel {
         return null;
     }
 
-    // If you ever need them:
     public void enterTutorial() { /* ... */ }
     public void enterParentalControls() { /* ... */ }
     public void enterSettings() { /* ... */ }
