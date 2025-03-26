@@ -1,0 +1,53 @@
+import javax.swing.*;
+import java.awt.*;
+
+public class GameFrame extends JFrame {
+
+    private CardLayout cardLayout;
+    private JPanel mainPanel;  // The container that holds all "screens"
+
+    public GameFrame() {
+        super("Truck Game");
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setSize(800, 600);
+
+        // Create the card layout and the main panel
+        cardLayout = new CardLayout();
+        mainPanel = new JPanel(cardLayout);
+
+        // Create each "screen" as a separate JPanel
+        MainMenuPanel mainMenu = new MainMenuPanel(this);
+        PetSelectionPanel petSelection = new PetSelectionPanel(this);
+        // NameInputPanel will be created dynamically when needed
+        // ... add more panels like SettingsPanel, GamePanel, etc.
+
+        // Add each panel to mainPanel with a unique string name
+        mainPanel.add(mainMenu, "MainMenu");
+        mainPanel.add(petSelection, "PetSelection");
+        // NameInputPanel will be added dynamically
+        // ... add other screens
+
+        // Add mainPanel to the frame
+        setContentPane(mainPanel);
+
+        // Show the window
+        setLocationRelativeTo(null);
+        setVisible(true);
+    }
+
+    // A method to switch to a screen by name
+    public void showScreen(String screenName) {
+        cardLayout.show(mainPanel, screenName);
+    }
+
+    // New method to show the NameInputPanel dynamically with the chosen pet type
+    public void showNameInputPanel(String chosenPet) {
+        NameInputPanel namePanel = new NameInputPanel(this, chosenPet);
+        mainPanel.add(namePanel, "NameInput");
+        showScreen("NameInput");
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new GameFrame());
+    }
+}
