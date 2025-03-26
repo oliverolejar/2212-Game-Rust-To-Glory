@@ -1,5 +1,5 @@
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
 public class GameFrame extends JFrame {
 
@@ -18,12 +18,16 @@ public class GameFrame extends JFrame {
         // Create each "screen" as a separate JPanel
         MainMenuPanel mainMenu = new MainMenuPanel(this);
         PetSelectionPanel petSelection = new PetSelectionPanel(this);
+        SettingsPanel settingsPanel = new SettingsPanel(this);
+
         // NameInputPanel will be created dynamically when needed
         // ... add more panels like SettingsPanel, GamePanel, etc.
 
         // Add each panel to mainPanel with a unique string name
         mainPanel.add(mainMenu, "MainMenu");
         mainPanel.add(petSelection, "PetSelection");
+        mainPanel.add(settingsPanel, "Settings");
+
         // NameInputPanel will be added dynamically
         // ... add other screens
 

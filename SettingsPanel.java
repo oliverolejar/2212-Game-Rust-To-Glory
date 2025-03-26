@@ -1,17 +1,11 @@
-import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import javax.xml.validation.Validator;
+import javax.swing.*;
 
-public class Settings extends JFrame {
+public class SettingsPanel extends JPanel {
     private int volume;
     private int brightness;
 
-    public Settings(){
-        setTitle("Settings");
-        setSize(400, 300);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    public SettingsPanel(GameFrame gameFrame) {
         setLayout(new GridLayout(3, 2));
 
         JLabel volumeLabel = new JLabel("Volume:");
@@ -23,27 +17,16 @@ public class Settings extends JFrame {
         brightnessSlider.addChangeListener(e -> brightness = brightnessSlider.getValue());
 
         JButton saveButton = new JButton("Save");
-        saveButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                // Save settings
-                JOptionPane.showMessageDialog(null, "Settings saved!");
-            }
-        });
+        saveButton.addActionListener(e -> JOptionPane.showMessageDialog(null, "Settings saved!"));
+
+        JButton backButton = new JButton("Back");
+        backButton.addActionListener(e -> gameFrame.showScreen("MainMenu"));
 
         add(volumeLabel);
         add(volumeSlider);
         add(brightnessLabel);
         add(brightnessSlider);
         add(saveButton);
-
-        setVisible(true);
+        add(backButton);
     }
-
-    public void editVolume(int newVolume){
-        volume = newVolume;
-    }        
-    
 }
-
-

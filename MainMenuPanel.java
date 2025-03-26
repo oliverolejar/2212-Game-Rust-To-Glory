@@ -1,5 +1,5 @@
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
 public class MainMenuPanel extends JPanel {
 
@@ -60,7 +60,14 @@ public class MainMenuPanel extends JPanel {
         JPanel rightPanel = new JPanel(new BorderLayout());
         rightPanel.setOpaque(false);
         JButton parentalControlsButton = new JButton("Parental Controls");
+        JButton settingsButton = new JButton("Settings");
+
         rightPanel.add(parentalControlsButton, BorderLayout.NORTH);
+<<<<<<< HEAD
+=======
+        rightPanel.add(settingsButton, BorderLayout.SOUTH);
+
+>>>>>>> 721023bea795c3540f7999446b7fcbb6a85fcce3
         add(rightPanel, BorderLayout.EAST);
 
         // --------------------------------------------------
@@ -70,7 +77,20 @@ public class MainMenuPanel extends JPanel {
         tutorialButton.addActionListener(e -> parentFrame.showScreen("Tutorial"));
         loadGameButton.addActionListener(e -> LoadGame());
         newGameButton.addActionListener(e -> NewGame());
+<<<<<<< HEAD
         parentalControlsButton.addActionListener(e -> parentFrame.showScreen("ParentalControls"));
+=======
+
+        parentalControlsButton.addActionListener(e -> {
+            // Switch to a Parental Controls screen (make sure you have "ParentalControls" added in GameFrame)
+            parentFrame.showScreen("ParentalControls");
+        });
+
+        settingsButton.addActionListener(e -> {
+            // Switch to the Settings screen
+            parentFrame.showScreen("Settings");
+        });
+>>>>>>> 721023bea795c3540f7999446b7fcbb6a85fcce3
     }
 
     // -------------------------------------------------------------------
