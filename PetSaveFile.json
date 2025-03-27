@@ -2,7 +2,7 @@
 	"slot1": {
 		"petType":"monsterTruck",
 		"name":"Servos",
-		"health":"100",
+		"health":"99",
 		"sleep":"90",
 		"fullness":"100",
 		"happiness":"80",

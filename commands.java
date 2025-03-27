@@ -1,65 +1,70 @@
+
 import java.util.ArrayList;
-public class Commands{
+
+public class Commands {
 
     private ArrayList<String> useableComs = new ArrayList<String>();
 
     private int playCooldownTimer;
     public Pet pet = new Pet();
 
-    public Commands(){
-        if (pet.getFullness() < 100){
+    public Commands() {
+        if (pet.getFullness() < 100) {
             useableComs.add("feed");
         }
-        if (pet.getHappiness() < 100){
+        if (pet.getHappiness() < 100) {
             useableComs.add("play");
         }
-        if (pet.getSleep() < 100){
+        if (pet.getSleep() < 100) {
             useableComs.add("goToBed");
         }
-        if (pet.getHealth() < 100){
+        if (pet.getHealth() < 100) {
             useableComs.add("takeToVet");
         }
-        if (pet.getHappiness() > 100){
+        if (pet.getHappiness() > 100) {
             useableComs.add("giveGift");
         }
-        if (pet.getHappiness() > 100){
-            useableComs.add("exersize");
+        if (pet.getHappiness() > 100) {
+            useableComs.add("exercize");
         }
-        
-        playCooldownTimer = 0;
-    }   
 
-    public void goToBed(){
+        playCooldownTimer = 0;
+    }
+
+    public void goToBed() {
         pet.setSleep(100);
     }
 
-    public void feed(){
-        if (pet.getFullness() + 25 > 100){
+    public void feed() {
+        if (pet.getFullness() + 25 > 100) {
             pet.setFullness(100);
-        }
-        else
-        pet.setFullness(pet.getFullness() + 25);
+        } else
+            pet.setFullness(pet.getFullness() + 25);
     }
-    public void giveGift(){
+
+    public void giveGift() {
         pet.setHappiness(100);
     }
-    public void takeToMechanic(){
+
+    public void takeToMechanic() {
         pet.setHealth(100);
-    }   
-    public void play(){
-        if (pet.getHappiness() + 25 <= 100){
+    }
+
+    public void play() {
+        if (pet.getHappiness() + 25 <= 100) {
             pet.setHappiness(100);
-        }
-        else{
+        } else {
             pet.setHappiness(pet.getHappiness() + 25);
         }
     }
-    public void exersize(){
+
+    public void exercize() {
         pet.setHealth(pet.getHealth() + 10);
         pet.setHappiness(pet.getHappiness() + 10);
         pet.setFullness(pet.getFullness() - 10);
     }
-    private String checkState(){
+
+    private String checkState() {
         return "hello";
     }
 }
