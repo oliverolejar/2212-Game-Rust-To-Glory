@@ -6,7 +6,8 @@ public class Commands {
     private ArrayList<String> useableComs = new ArrayList<String>();
 
     private int playCooldownTimer;
-    public Pet pet = new Pet();
+    Pet pet = new Pet("slot1", "monsterTruck", "Joe");
+    // temp pet object for testing
 
     public Commands() {
         if (pet.getFullness() < 100) {

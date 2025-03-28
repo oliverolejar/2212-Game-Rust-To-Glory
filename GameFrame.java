@@ -19,7 +19,7 @@ public class GameFrame extends JFrame {
         MainMenuPanel mainMenu = new MainMenuPanel(this);
         PetSelectionPanel petSelection = new PetSelectionPanel(this);
         SettingsPanel settingsPanel = new SettingsPanel(this);
-        MinigamePanel minigamePanel = new MinigamePanel(this);
+        // MinigamePanel minigamePanel = new MinigamePanel(this);
 
         // NameInputPanel will be created dynamically when needed
         // ... add more panels like SettingsPanel, GamePanel, etc.
@@ -44,6 +44,33 @@ public class GameFrame extends JFrame {
     public void showScreen(String screenName) {
         cardLayout.show(mainPanel, screenName);
     }
+
+    public void showCommandsPanel(Pet pet) {
+    // Create Commands object and assign the pet
+    Commands commands = new Commands();
+    commands.pet = pet;
+    
+    // Check if CommandsPanel already exists
+    boolean commandsPanelExists = false;
+    for (Component comp : mainPanel.getComponents()) {
+        if (comp instanceof CommandsPanel) {
+            commandsPanelExists = true;
+            // Update the existing CommandsPanel
+            ((CommandsPanel) comp).updatePet(pet);
+            break;
+        }
+    }
+    
+    // Create the CommandsPanel only if it doesn't exist
+    if (!commandsPanelExists) {
+        CommandsPanel commandsPanel = new CommandsPanel(commands, this);
+        mainPanel.add(commandsPanel, "Commands");
+    }
+    
+    // Switch to the CommandsPanel
+    showScreen("Commands");
+}
+    
 
     // New method to show the NameInputPanel dynamically with the chosen pet type
     public void showNameInputPanel(String chosenPet) {

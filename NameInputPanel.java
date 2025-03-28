@@ -1,5 +1,5 @@
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
 public class NameInputPanel extends JPanel {
 
@@ -124,8 +124,7 @@ public class NameInputPanel extends JPanel {
             Pet pet = new Pet(slot, chosenPet, petName, 100, 100, 100, 100, "Normal", 0);
             System.out.println("Pet created: " + pet);
 
-            // Continue with your logic (e.g., navigate to the game screen)
-            parentFrame.showScreen("GameScreen");
+            parentFrame.showCommandsPanel(pet);            
         });
 
         // Back Button: Return to the Pet Selection Panel
