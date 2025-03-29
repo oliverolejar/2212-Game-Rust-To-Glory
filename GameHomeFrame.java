@@ -112,49 +112,75 @@ public class GameHomeFrame extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 command.feed();
                 //pet.getFullness();
-                updateStats(stats, pet.getFullness(), 2); 
+                updateStats(stats, pet.getHealth(), 1);
+                updateStats(stats, pet.getFullness(), 2);
+                updateStats(stats, pet.getHappiness(), 3);
+                updateStats(stats, pet.getSleep(), 4);
             } 
         }); //get fullness placeholder for feed command
         DriveButton.addActionListener(new ActionListener(){ //multi action function
             @Override
             public void actionPerformed(ActionEvent e) {
-                pet.getHappiness(); 
+                command.exercize();
+                updateStats(stats, pet.getHealth(), 1);
+                updateStats(stats, pet.getFullness(), 2);
                 updateStats(stats, pet.getHappiness(), 3);
+                updateStats(stats, pet.getSleep(), 4);
             } 
         });
         WashButton.addActionListener(new ActionListener(){ //multi action function
             @Override
             public void actionPerformed(ActionEvent e) {
-                pet.getHealth(); 
+                //pet.getHealth(); 
+                command.wash();
                 updateStats(stats, pet.getHealth(), 1);
+                updateStats(stats, pet.getFullness(), 2);
+                updateStats(stats, pet.getHappiness(), 3);
+                updateStats(stats, pet.getSleep(), 4);
             } 
         });
         GiftButton.addActionListener(new ActionListener(){ //multi action function
             @Override
             public void actionPerformed(ActionEvent e) {
-                pet.getHappiness();
+                //pet.getHappiness();
+                command.giveGift();
+                updateStats(stats, pet.getHealth(), 1);
+                updateStats(stats, pet.getFullness(), 2);
                 updateStats(stats, pet.getHappiness(), 3);
+                updateStats(stats, pet.getSleep(), 4);
             } 
         });
         RestButton.addActionListener(new ActionListener(){ //multi action function
             @Override
             public void actionPerformed(ActionEvent e) {
-                pet.getSleep(); 
+                //pet.getSleep(); 
+                command.goToBed();
+                updateStats(stats, pet.getHealth(), 1);
+                updateStats(stats, pet.getFullness(), 2);
+                updateStats(stats, pet.getHappiness(), 3);
                 updateStats(stats, pet.getSleep(), 4);
             } 
         });
         PlayButton.addActionListener(new ActionListener(){ //multi action function
             @Override
             public void actionPerformed(ActionEvent e) {
-                pet.getHappiness(); 
+                //pet.getHappiness(); 
+                command.play();
+                updateStats(stats, pet.getHealth(), 1);
+                updateStats(stats, pet.getFullness(), 2);
                 updateStats(stats, pet.getHappiness(), 3);
+                updateStats(stats, pet.getSleep(), 4);
             } 
         });
         MechanicButton.addActionListener(new ActionListener(){ //multi action function
             @Override
             public void actionPerformed(ActionEvent e) {
-                pet.getHealth();
-                updateStats(stats, pet.getHealth(), 2);
+                //pet.getHealth();
+                command.takeToMechanic();
+                updateStats(stats, pet.getHealth(), 1);
+                updateStats(stats, pet.getFullness(), 2);
+                updateStats(stats, pet.getHappiness(), 3);
+                updateStats(stats, pet.getSleep(), 4);
             } 
         });
      

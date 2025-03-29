@@ -65,6 +65,10 @@ public class Commands {
         pet.setFullness(pet.getFullness() - 10);
     }
 
+    public void wash(){
+        pet.setHappiness(pet.getHappiness() + 25);
+        pet.setHealth(pet.getHealth() + 25);
+    }
     private String checkState() {
         return "hello";
     }
