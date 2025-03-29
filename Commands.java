@@ -6,10 +6,10 @@ public class Commands {
     private ArrayList<String> useableComs = new ArrayList<String>();
 
     private int playCooldownTimer;
-    Pet pet = new Pet("slot1", "monsterTruck", "Joe");
-    // temp pet object for testing
+    public Pet pet;
 
-    public Commands() {
+    public Commands(Pet pett) {
+        this.pet = pett;
         if (pet.getFullness() < 100) {
             useableComs.add("feed");
         }

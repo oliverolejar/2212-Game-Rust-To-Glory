@@ -12,12 +12,13 @@ public class GameHomeFrame extends JPanel {
     private JProgressBar SleepB;
     private JProgressBar HappyB;
     private Pet pet;
-
+    private Commands command;
     public GameHomeFrame(GameHome home, GameFrame parent){
         //sets gamehome and parentframe objects
         this.Home = home;
         this.parentframe = parent; 
         this.pet = Home.getPet();
+        this.command = new Commands(pet);
         setLayout(new BorderLayout());
 
         //Menu buttons located at top of screen
@@ -109,7 +110,8 @@ public class GameHomeFrame extends JPanel {
         FeedButton.addActionListener(new ActionListener(){ //multi action function
             @Override
             public void actionPerformed(ActionEvent e) {
-                pet.getFullness();
+                command.feed();
+                //pet.getFullness();
                 updateStats(stats, pet.getFullness(), 2); 
             } 
         }); //get fullness placeholder for feed command
