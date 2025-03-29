@@ -65,12 +65,160 @@ public class PetToJson {
             if (matcher.find()) {
                 return matcher.group(1); 
             } else {
-                return "Pet type not found!";
+                // Fill case
+                return "N/A";
+            }
+
+        } catch (Exception e) {
+            // TODO: handle exception
+            return "N/A";
+        }
+    }
+
+    public String readJsonName(String slot){
+        try {
+            jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
+
+            String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"name\"\\s*:\\s*\"([^\"]+)\".*?\\}";
+            Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
+            Matcher matcher = pattern.matcher(jsonFileStr);
+    
+            if (matcher.find()) {
+                return matcher.group(1); 
+            } else {
+                // Fill case
+                return "N/A";
             }
 
         } catch (Exception e) {
             // TODO: handle exception
             return "test";
+        }
+    }
+
+    public int readJsonHealth(String slot){
+        try {
+            jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
+
+            String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"health\"\\s*:\\s*\"([^\"]+)\".*?\\}";
+            Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
+            Matcher matcher = pattern.matcher(jsonFileStr);
+    
+            if (matcher.find()) {
+                return Integer.parseInt(matcher.group(1)); 
+            } else {
+                // Fill case
+                return -1;
+            }
+
+        } catch (Exception e) {
+            // TODO: handle exception
+            return -1;
+        }
+    }
+
+    public int readJsonSleep(String slot){
+        try {
+            jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
+
+            String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"sleep\"\\s*:\\s*\"([^\"]+)\".*?\\}";
+            Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
+            Matcher matcher = pattern.matcher(jsonFileStr);
+    
+            if (matcher.find()) {
+                return Integer.parseInt(matcher.group(1)); 
+            } else {
+                // Fill case
+                return -1;
+            }
+
+        } catch (Exception e) {
+            // TODO: handle exception
+            return -1;
+        }
+    }
+
+    public int readJsonFullness(String slot){
+        try {
+            jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
+
+            String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"fullness\"\\s*:\\s*\"([^\"]+)\".*?\\}";
+            Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
+            Matcher matcher = pattern.matcher(jsonFileStr);
+    
+            if (matcher.find()) {
+                return Integer.parseInt(matcher.group(1)); 
+            } else {
+                // Fill case
+                return -1;
+            }
+
+        } catch (Exception e) {
+            // TODO: handle exception
+            return -1;
+        }
+    }
+
+    public int readJsonHappiness(String slot){
+        try {
+            jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
+
+            String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"happiness\"\\s*:\\s*\"([^\"]+)\".*?\\}";
+            Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
+            Matcher matcher = pattern.matcher(jsonFileStr);
+    
+            if (matcher.find()) {
+                return Integer.parseInt(matcher.group(1)); 
+            } else {
+                // Fill case
+                return -1;
+            }
+
+        } catch (Exception e) {
+            // TODO: handle exception
+            return -1;
+        }
+    }
+
+    public String readJsonState(String slot){
+        try {
+            jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
+
+            String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"state\"\\s*:\\s*\"([^\"]+)\".*?\\}";
+            Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
+            Matcher matcher = pattern.matcher(jsonFileStr);
+    
+            if (matcher.find()) {
+                return matcher.group(1); 
+            } else {
+                // Fill case
+                return "N/A";
+            }
+
+        } catch (Exception e) {
+            // TODO: handle exception
+            return "test";
+        }
+    }
+
+    public int readJsonPlayerScore(String slot){
+        try {
+            jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
+
+            String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"playerScore\"\\s*:\\s*\"([^\"]+)\".*?\\}";
+            Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
+            Matcher matcher = pattern.matcher(jsonFileStr);
+    
+            if (matcher.find()) {
+                return Integer.parseInt(matcher.group(1)); 
+            } else {
+                // Fill case
+                return -1;
+            }
+
+        } catch (Exception e) {
+            // TODO: handle exception
+            return -1;
         }
     }
 
