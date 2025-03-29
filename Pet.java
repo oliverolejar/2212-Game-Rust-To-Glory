@@ -18,7 +18,7 @@ public class Pet {
         sleep = 100;
         fullness = 100;
         happiness = 100;
-        state = "Normal";
+        state = "normal";
         playerScore = 0;
     }
 

@@ -37,9 +37,12 @@ public class GameHomeFrame extends JPanel {
         topPanel.add(ExitGame);
         add(topPanel, BorderLayout.NORTH);
 
+        String petsprite = "sprites/" + pet.getPetType() + "_" + pet.getState() + ".png";
+        System.out.println(petsprite);//REPLACE WITH ACTUAL ICONS
+
         //truck icon in the middle of screen
         JPanel centerPanel = new JPanel();
-        JLabel truckIcon = new JLabel(new ImageIcon("car_icon.png")); //REPLACE WITH ACTUAL ICONS
+        JLabel truckIcon = new JLabel(new ImageIcon(petsprite)); //REPLACE WITH ACTUAL ICONS
         centerPanel.add(truckIcon);
         add(centerPanel, BorderLayout.CENTER);
 
