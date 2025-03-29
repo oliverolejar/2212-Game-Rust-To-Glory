@@ -31,7 +31,7 @@ public class PetSelectionPanel extends JPanel {
             "Beginner Truck",
             "Standard Health, Happiness, Sleep and Hunger\n" +
             "Easy to take care of for a first-time Player",
-            "sprites/delivery_truck_happy.png" // put your actual icon path here
+            "sprites/delivery_truck_happy.png","delivery_truck" // put your actual icon path here
         ));
 
         // 2) Tow Truck column
@@ -41,7 +41,7 @@ public class PetSelectionPanel extends JPanel {
             "Higher Health and Happiness\n" +
             "Lower Sleep and Hunger\n" +
             "More prone to get hungry and sleepy because of worse Mileage",
-            "sprites/food_truck_happy.png" // put your actual icon path here
+            "sprites/food_truck_happy.png","food_truck" // put your actual icon path here
         ));
 
         // 3) Monster Truck column
@@ -51,7 +51,7 @@ public class PetSelectionPanel extends JPanel {
             "Lower Health and Happiness\n" +
             "Higher Sleep and Hunger\n" +
             "Very Easily Angered, but is the most fun to play with",
-            "monster_truck_happy.png" // put your actual icon path here
+            "sprites/monster_truck_happy.png","monster_truck"// put your actual icon path here
         ));
 
         add(centerPanel, BorderLayout.CENTER);
@@ -77,7 +77,7 @@ public class PetSelectionPanel extends JPanel {
     /**
      * Utility method to create a single truck column with a "Select" button.
      */
-    private JPanel createTruckPanel(String truckName, String subtitle, String description, String iconPath) {
+    private JPanel createTruckPanel(String truckName, String subtitle, String description, String iconPath, String truckType) {
         JPanel truckPanel = new JPanel();
         truckPanel.setLayout(new BorderLayout(5, 10));
     
@@ -130,7 +130,7 @@ public class PetSelectionPanel extends JPanel {
         selectButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         selectButton.addActionListener(e -> {
             // Pass the selected pet type to the GameFrame
-            parentFrame.onPetTypeSelected(truckName);
+            parentFrame.onPetTypeSelected(truckType, truckName);
         });
         bottomPanel.add(selectButton);
     

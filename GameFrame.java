@@ -19,7 +19,7 @@ public class GameFrame extends JFrame {
         setSize(800, 600);
 
         // Play background music
-        playBackgroundMusic();
+        //playBackgroundMusic();
 
         // Create the card layout and the main panel
         cardLayout = new CardLayout();
@@ -34,12 +34,12 @@ public class GameFrame extends JFrame {
         // NameInputPanel will be created dynamically when needed
         // ... add more panels like SettingsPanel, GamePanel, etc.
         TutorialPanel tutorialPanel = new TutorialPanel(this);
-        NameInputPanel nameInputPanel = new NameInputPanel(this, "");
+        NameInputPanel nameInputPanel = new NameInputPanel(this, "","");
         MinigamePanel minigamePanel = new MinigamePanel(inventory);
         InventoryPanel inventoryPanel = new InventoryPanel(inventory);
         LoadGamePanel empty_loadGamePanel = new LoadGamePanel(this);
         Pet[] petlist = empty_loadGamePanel.createPets();
-        LoadGamePanel loadGamePanel = new LoadGamePanel(petlist);
+        LoadGamePanel loadGamePanel = new LoadGamePanel(this);
 
 
         // Add each panel to mainPanel with a unique string name
@@ -93,11 +93,8 @@ public class GameFrame extends JFrame {
 }
     
 
-    // New method to show the NameInputPanel dynamically with the chosen pet type
-    public void showNameInputPanel(String chosenPet) {
-        NameInputPanel namePanel = new NameInputPanel(this, chosenPet);
-        mainPanel.add(namePanel, "NameInput");
-        showScreen("NameInput");}
+
+
     // Method to handle the completion of LoadGame
     public void onLoadGameComplete(Pet pet) {
         // Create GameHome and GameHomeFrame dynamically
@@ -138,7 +135,7 @@ private void playBackgroundMusic() {
         backgroundClip = AudioSystem.getClip();
         backgroundClip.open(audioInputStream);
         backgroundClip.loop(Clip.LOOP_CONTINUOUSLY);
-        this.setMusicVolume(68); // Set initial volume to 50%
+        this.setMusicVolume(68); // Set initial volume to 68%
         backgroundClip.start();
     } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
         e.printStackTrace();
@@ -163,9 +160,9 @@ public void setMusicVolume(float volume) {
     }
 }
 
-    public void onPetTypeSelected(String petType) {
+    public void onPetTypeSelected(String petType, String petString) {
         // Create a new NameInputPanel with the selected pet type
-        NameInputPanel nameInputPanel = new NameInputPanel(this, petType);
+        NameInputPanel nameInputPanel = new NameInputPanel(this, petType,petString);
     
         // Replace the existing NameInputPanel in the main panel
         mainPanel.add(nameInputPanel, "NameInput");
