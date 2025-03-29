@@ -35,14 +35,14 @@ public class NameInputPanel extends JPanel {
         try {
             switch (chosenPet) {
                 case "Monster Truck":
-                    truckIcon = new ImageIcon("monster_truck_icon.png");
+                    truckIcon = new ImageIcon("monster_truck_happy.png");
                     break;
                 case "Tow Truck":
-                    truckIcon = new ImageIcon("tow_truck_icon.png");
+                    truckIcon = new ImageIcon("food_truck_happy.png");
                     break;
                 case "Delivery Truck":
                 default:
-                    truckIcon = new ImageIcon("delivery_truck_icon.png");
+                    truckIcon = new ImageIcon("delivery_truck_happy.png");
                     break;
             }
         } catch (Exception e) {

@@ -8,7 +8,7 @@ public class PetToJson {
 
     public void updateJsonPet(String slot, String petType, String name, int health, int sleep, int fullness, int happiness, String state, int playerScore){
         try {
-            jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
+            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
 
             String updatedPet = jsonFileStr.replaceAll(       // VERY CAREFULL WHEN EDITING FILE, REMOVING 1 CHARACTER CAN CURRUPT SAVE FUNCTION
                 "\"" + slot + "\"\\s*:\\s*\\{[^}]*\\}",
@@ -24,7 +24,7 @@ public class PetToJson {
                 "\t}"
             );
 
-            Files.write(Path.of("group83/PetSaveFile.json"), updatedPet.getBytes());
+            Files.write(Path.of("PetSaveFile.json"), updatedPet.getBytes());
 
         } catch (IOException e){
             // FILL ERROR CASE
@@ -33,7 +33,7 @@ public class PetToJson {
 
     public void updateJsonInventory(String inventory, int gasoline, int regularDiesel, int xlDiesel, int tireTuneUp, int windowCleaning, int oilChange){
         try {
-            jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
+            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
 
             String updatedInventory = jsonFileStr.replaceAll(       // VERY CAREFULL WHEN EDITING FILE, REMOVING 1 CHARACTER CAN CURRUPT SAVE FUNCTION
                 "\"" + inventory + "\"\\s*:\\s*\\{[^}]*\\}",
@@ -47,7 +47,7 @@ public class PetToJson {
                 "\t}"
             );
 
-            Files.write(Path.of("group83/PetSaveFile.json"), updatedInventory.getBytes());
+            Files.write(Path.of("PetSaveFile.json"), updatedInventory.getBytes());
 
         } catch (IOException e){
             // FILL ERROR CASE
@@ -56,7 +56,7 @@ public class PetToJson {
 
     public String readJsonPetType(String slot){
         try {
-            jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
+            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
 
             String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"petType\"\\s*:\\s*\"([^\"]+)\".*?\\}";
             Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
@@ -77,7 +77,7 @@ public class PetToJson {
 
     public String readJsonName(String slot){
         try {
-            jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
+            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
 
             String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"name\"\\s*:\\s*\"([^\"]+)\".*?\\}";
             Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
@@ -98,7 +98,7 @@ public class PetToJson {
 
     public int readJsonHealth(String slot){
         try {
-            jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
+            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
 
             String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"health\"\\s*:\\s*(-?\\d+).*?\\}";
             Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
@@ -119,7 +119,7 @@ public class PetToJson {
 
     public int readJsonSleep(String slot){
         try {
-            jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
+            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
 
             String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"sleep\"\\s*:\\s*(-?\\d+).*?\\}";
             Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
@@ -140,7 +140,7 @@ public class PetToJson {
 
     public int readJsonFullness(String slot){
         try {
-            jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
+            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
 
             String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"fullness\"\\s*:\\s*(-?\\d+).*?\\}";
             Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
@@ -161,7 +161,7 @@ public class PetToJson {
 
     public int readJsonHappiness(String slot){
         try {
-            jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
+            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
 
             String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"happiness\"\\s*:\\s*(-?\\d+).*?\\}";
             Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
@@ -182,7 +182,7 @@ public class PetToJson {
 
     public String readJsonState(String slot){
         try {
-            jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
+            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
 
             String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"state\"\\s*:\\s*\"([^\"]+)\".*?\\}";
             Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
@@ -203,7 +203,7 @@ public class PetToJson {
 
     public int readJsonPlayerScore(String slot){
         try {
-            jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
+            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
 
             String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"playerScore\"\\s*:\\s*(-?\\d+).*?\\}";
             Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
