@@ -10,7 +10,7 @@ public class LoadGamePanel extends JPanel {
 
     /**
      * A simple inner class to hold pet/save data.
-   *
+    *
      * Constructor takes in an array of PetSave objects and lays them out.
      */
 

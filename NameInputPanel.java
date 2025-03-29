@@ -6,6 +6,7 @@ public class NameInputPanel extends JPanel {
     private GameFrame parentFrame;
     private String chosenPet;  // This should be passed from the Pet Selection panel
 
+    
     public NameInputPanel(GameFrame parentFrame, String chosenPet) {
         this.parentFrame = parentFrame;
         this.chosenPet = chosenPet;

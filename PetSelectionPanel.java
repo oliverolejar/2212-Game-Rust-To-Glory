@@ -30,17 +30,17 @@ public class PetSelectionPanel extends JPanel {
             "Beginner Truck",
             "Standard Health, Happiness, Sleep and Hunger\n" +
             "Easy to take care of for a first-time Player",
-            "delivery_truck_icon.png" // put your actual icon path here
+            "sprites/delivery_truck_happy.png" // put your actual icon path here
         ));
 
         // 2) Tow Truck column
         centerPanel.add(createTruckPanel(
-            "Tow Truck",
+            "Food Truck",
             "Intermediate Truck",
             "Higher Health and Happiness\n" +
             "Lower Sleep and Hunger\n" +
             "More prone to get hungry and sleepy because of worse Mileage",
-            "tow_truck_icon.png" // put your actual icon path here
+            "sprites/food_truck_happy.png" // put your actual icon path here
         ));
 
         // 3) Monster Truck column
@@ -50,7 +50,7 @@ public class PetSelectionPanel extends JPanel {
             "Lower Health and Happiness\n" +
             "Higher Sleep and Hunger\n" +
             "Very Easily Angered, but is the most fun to play with",
-            "monster_truck_icon.png" // put your actual icon path here
+            "monster_truck_happy.png" // put your actual icon path here
         ));
 
         add(centerPanel, BorderLayout.CENTER);
@@ -71,39 +71,38 @@ public class PetSelectionPanel extends JPanel {
     private JPanel createTruckPanel(String truckName, String subtitle, String description, String iconPath) {
         JPanel truckPanel = new JPanel();
         truckPanel.setLayout(new BorderLayout(5, 10));
-
+    
         // Top icon (if you have an actual image)
         ImageIcon icon = null;
         try {
-            icon = new ImageIcon(iconPath); 
+            icon = new ImageIcon(iconPath);
         } catch (Exception e) {
-            // In case the icon path is invalid
             System.err.println("Could not load icon: " + iconPath);
         }
         JLabel iconLabel = new JLabel(icon, SwingConstants.CENTER);
         iconLabel.setHorizontalAlignment(SwingConstants.CENTER);
         truckPanel.add(iconLabel, BorderLayout.NORTH);
-
+    
         // Center: Truck name in bold
         JLabel nameLabel = new JLabel(truckName, SwingConstants.CENTER);
         nameLabel.setFont(new Font("Arial", Font.BOLD, 16));
         truckPanel.add(nameLabel, BorderLayout.CENTER);
-
+    
         // Bottom panel to hold text info and the Select button
         JPanel bottomPanel = new JPanel();
         bottomPanel.setLayout(new BoxLayout(bottomPanel, BoxLayout.Y_AXIS));
         bottomPanel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
-
+    
         // Text panel for subtitle and description
         JPanel textPanel = new JPanel();
         textPanel.setLayout(new BoxLayout(textPanel, BoxLayout.Y_AXIS));
         textPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
-
+    
         JLabel subtitleLabel = new JLabel(subtitle, SwingConstants.CENTER);
         subtitleLabel.setFont(new Font("Arial", Font.ITALIC, 12));
         subtitleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         textPanel.add(subtitleLabel);
-
+    
         JTextArea descArea = new JTextArea(description);
         descArea.setFont(new Font("Arial", Font.PLAIN, 12));
         descArea.setLineWrap(true);
@@ -113,19 +112,21 @@ public class PetSelectionPanel extends JPanel {
         descArea.setAlignmentX(Component.CENTER_ALIGNMENT);
         textPanel.add(Box.createVerticalStrut(5)); // add spacing
         textPanel.add(descArea);
-        
+    
         bottomPanel.add(textPanel);
         bottomPanel.add(Box.createVerticalStrut(10)); // spacing before button
-
+    
         // Select button
         JButton selectButton = new JButton("Select");
         selectButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        // Instead of handling pet creation here, navigate to the Name Input Panel
-        selectButton.addActionListener(e -> parentFrame.showScreen("NameInput"));
+        selectButton.addActionListener(e -> {
+            // Pass the selected pet type to the GameFrame
+            parentFrame.onPetTypeSelected(truckName);
+        });
         bottomPanel.add(selectButton);
-
+    
         truckPanel.add(bottomPanel, BorderLayout.SOUTH);
-
+    
         return truckPanel;
     }
 }

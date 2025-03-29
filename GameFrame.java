@@ -33,7 +33,6 @@ public class GameFrame extends JFrame {
         NameInputPanel nameInputPanel = new NameInputPanel(this, "");
         MinigamePanel minigamePanel = new MinigamePanel(inventory);
         InventoryPanel inventoryPanel = new InventoryPanel(inventory);
-        LoadGamePanel loadGamePanel = new LoadGamePanel(this);
 
         // Add each panel to mainPanel with a unique string name
         mainPanel.add(mainMenu, "MainMenu");
@@ -43,7 +42,6 @@ public class GameFrame extends JFrame {
         mainPanel.add(nameInputPanel, "NameInput");
         mainPanel.add(minigamePanel, "Minigame");
         mainPanel.add(inventoryPanel, "Inventory");
-        mainPanel.add(loadGamePanel, "LoadGame");
 
         // Add mainPanel to the frame
         setContentPane(mainPanel);
@@ -87,33 +85,52 @@ public class GameFrame extends JFrame {
         showScreen("GameHome");
     }
 
-    // Method to play background music
-    private void playBackgroundMusic() {
-        try {
-            // Specify the path to your audio file (ensure it's a .wav file)
-            File musicFile = new File("background_music.wav");
-            if (!musicFile.exists()) {
-                System.err.println("Music file not found: " + musicFile.getAbsolutePath());
-                return;
-            }
-
-            AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(musicFile);
-            backgroundClip = AudioSystem.getClip();
-            backgroundClip.open(audioInputStream);
-            // Loop continuously
-            backgroundClip.loop(Clip.LOOP_CONTINUOUSLY);
-            backgroundClip.start();
-            System.out.println("Background music is playing...");
-        } catch (UnsupportedAudioFileException e) {
-            System.err.println("Unsupported audio file format.");
-            e.printStackTrace();
-        } catch (IOException e) {
-            System.err.println("Error reading the audio file.");
-            e.printStackTrace();
-        } catch (LineUnavailableException e) {
-            System.err.println("Audio line unavailable.");
-            e.printStackTrace();
+private void playBackgroundMusic() {
+    try {
+        File musicFile = new File("background_music.wav");
+        if (!musicFile.exists()) {
+            System.err.println("Music file not found: " + musicFile.getAbsolutePath());
+            return;
         }
+
+        AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(musicFile);
+        backgroundClip = AudioSystem.getClip();
+        backgroundClip.open(audioInputStream);
+        backgroundClip.loop(Clip.LOOP_CONTINUOUSLY);
+        this.setMusicVolume(68); // Set initial volume to 50%
+        backgroundClip.start();
+    } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+        e.printStackTrace();
+    }
+}
+
+// Method to adjust the volume of the background music
+public void setMusicVolume(float volume) {
+    if (backgroundClip != null && backgroundClip.isOpen()) {
+        try {
+            FloatControl volumeControl = (FloatControl) backgroundClip.getControl(FloatControl.Type.MASTER_GAIN);
+            float min = volumeControl.getMinimum();
+            float max = volumeControl.getMaximum();
+            float gain = min + (volume / 100) * (max - min); // Map volume (0-100) to gain range
+            volumeControl.setValue(gain);
+            System.out.println("Volume set to: " + volume + " (Gain: " + gain + ")");
+        } catch (IllegalArgumentException e) {
+            System.err.println("Volume control not supported for this audio clip.");
+        }
+    } else {
+        System.err.println("Background clip is null or not open.");
+    }
+}
+
+    public void onPetTypeSelected(String petType) {
+        // Create a new NameInputPanel with the selected pet type
+        NameInputPanel nameInputPanel = new NameInputPanel(this, petType);
+    
+        // Replace the existing NameInputPanel in the main panel
+        mainPanel.add(nameInputPanel, "NameInput");
+    
+        // Show the NameInput screen
+        showScreen("NameInput");
     }
 
     public static void main(String[] args) {

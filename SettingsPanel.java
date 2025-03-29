@@ -10,7 +10,10 @@ public class SettingsPanel extends JPanel {
 
         JLabel volumeLabel = new JLabel("Volume:");
         JSlider volumeSlider = new JSlider(0, 100, 50);
-        volumeSlider.addChangeListener(e -> volume = volumeSlider.getValue());
+        volumeSlider.addChangeListener(e -> {
+            volume = volumeSlider.getValue();
+            gameFrame.setMusicVolume(volume); // Adjust the background music volume
+        });
 
         JLabel brightnessLabel = new JLabel("Brightness:");
         JSlider brightnessSlider = new JSlider(0, 100, 50);
