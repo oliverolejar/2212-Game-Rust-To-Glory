@@ -1,6 +1,6 @@
 public class TestPetStatsToJson {
     public static void main(String[] args) {
-        Pet pet = new Pet("slot1", "monsterTruck", "Joe");
+        // Pet pet = new Pet("slot1", "monsterTruck", "Joe");
         PetToJson petToJson = new PetToJson();
         // petToJson.updateJsonPet("slot3", "monsterTruck", "Servos" , 99, 90, 100, 80, "Normal", 1000);
         // petToJson.updateJsonInventory("inventory2", 6, 5, 10,2, 22, 0);
