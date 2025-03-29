@@ -6,9 +6,10 @@ public class Commands {
     private ArrayList<String> useableComs = new ArrayList<String>();
 
     private int playCooldownTimer;
-    public Pet pet = new Pet();
+    public Pet pet;
 
-    public Commands() {
+    public Commands(Pet pett) {
+        this.pet = pett;
         if (pet.getFullness() < 100) {
             useableComs.add("feed");
         }
@@ -64,6 +65,10 @@ public class Commands {
         pet.setFullness(pet.getFullness() - 10);
     }
 
+    public void wash(){
+        pet.setHappiness(pet.getHappiness() + 25);
+        pet.setHealth(pet.getHealth() + 25);
+    }
     private String checkState() {
         return "hello";
     }
