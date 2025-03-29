@@ -3,18 +3,16 @@ import java.awt.*;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-public class InventoryFrame extends JFrame {
+public class InventoryPanel extends JPanel {
 
     private Inventory inventory;
     private static final int ICON_WIDTH = 64;
     private static final int ICON_HEIGHT = 64;
 
-    public InventoryFrame(Inventory inventory) {
+    public InventoryPanel(Inventory inventory) {
         this.inventory = inventory;
-        setTitle("Inventory");
-        setSize(800, 600);
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLayout(new BorderLayout(10, 10));
+        setPreferredSize(new Dimension(800, 600));
 
         // --------------------------------------------------
         // Top Panel: Title + Horizontal Line
@@ -62,12 +60,6 @@ public class InventoryFrame extends JFrame {
         }
 
         add(centerPanel, BorderLayout.CENTER);
-
-        // --------------------------------------------------
-        // Display
-        // --------------------------------------------------
-        setLocationRelativeTo(null);
-        setVisible(true);
     }
 
     /**
@@ -142,7 +134,11 @@ public class InventoryFrame extends JFrame {
         inv.addGiftItem("Window Cleaning");
         inv.addGiftItem("Oil Change");
 
-        // Show the inventory frame
-        new InventoryFrame(inv);
+        JFrame testFrame = new JFrame("Inventory Panel Test");
+        testFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        testFrame.add(new InventoryPanel(inv));
+        testFrame.pack();
+        testFrame.setLocationRelativeTo(null);
+        testFrame.setVisible(true);
     }
 }

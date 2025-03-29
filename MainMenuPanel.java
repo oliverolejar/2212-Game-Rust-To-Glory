@@ -25,6 +25,7 @@ public class MainMenuPanel extends JPanel {
             "<html><center>"
             + "Created by Team 83: Arjun Krishnaty, Oliver Olegir, John Macphie, Max Tallion, Gian Repaso<br>"
             + "Created Fall 2025 as a part of CS2212 at Western University"
+            +"Music by FASSounds on Pixabay<br>"
             + "</center></html>",
             SwingConstants.CENTER
         );
@@ -116,8 +117,4 @@ public class MainMenuPanel extends JPanel {
         }
         return null;
     }
-
-    public void enterTutorial() { /* ... */ }
-    public void enterParentalControls() { /* ... */ }
-    public void enterSettings() { /* ... */ }
 }
