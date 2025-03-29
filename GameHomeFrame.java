@@ -1,0 +1,184 @@
+import java.awt.*;
+import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class GameHomeFrame extends JPanel {
+    //Inits instance variables
+    private GameHome Home;
+    private GameFrame parentframe;
+    private JProgressBar HealthB;
+    private JProgressBar HungerB;
+    private JProgressBar SleepB;
+    private JProgressBar HappyB;
+    private Pet pet;
+
+    public GameHomeFrame(GameHome home, GameFrame parent){
+        //sets gamehome and parentframe objects
+        this.Home = home;
+        this.parentframe = parent; 
+        this.pet = Home.getPet();
+        setLayout(new BorderLayout());
+
+        //Menu buttons located at top of screen
+        JPanel topPanel = new JPanel(new FlowLayout());
+        JButton SettingsButton = new JButton("Settings");
+        SettingsButton.addActionListener(e -> parentframe.showScreen("Settings"));
+        topPanel.add(SettingsButton);
+        JButton InventoryButton = new JButton("Inventory");
+        InventoryButton.addActionListener(e -> parentframe.showScreen("Inventory"));
+        topPanel.add(InventoryButton);
+        JButton MiniGameButton = new JButton("Get Items for your Truck");
+        MiniGameButton.addActionListener(e -> parentframe.showScreen("MiniGame"));
+        topPanel.add(MiniGameButton);
+        JButton ExitGame = new JButton("Exit Game");
+        ExitGame.addActionListener(e -> parentframe.showScreen("Main Menu"));
+        topPanel.add(ExitGame);
+        add(topPanel, BorderLayout.NORTH);
+
+        //truck icon in the middle of screen
+        JPanel centerPanel = new JPanel();
+        JLabel truckIcon = new JLabel(new ImageIcon("car_icon.png")); //REPLACE WITH ACTUAL ICONS
+        centerPanel.add(truckIcon);
+        add(centerPanel, BorderLayout.CENTER);
+
+        //statspanel
+        JPanel stats = new JPanel(new GridLayout(4,1));
+
+        //Health
+        JPanel healthP = new JPanel(new BorderLayout());
+        JLabel healthL = new JLabel("Health");
+        HealthB = new JProgressBar(0, 100);
+        HealthB.setValue(Home.HealthBar());
+        HealthB.setForeground(Color.RED);
+        healthP.add(healthL, BorderLayout.NORTH);
+        healthP.add(HealthB, BorderLayout.CENTER);
+        stats.add(healthP);
+
+
+        //Hunger
+        JPanel HungerP = new JPanel(new BorderLayout());
+        JLabel HungerL = new JLabel("Hunger");
+        HungerB = new JProgressBar(0, 100);
+        HungerB.setValue(Home.HungerBar());
+        HungerB.setForeground(Color.ORANGE);
+        HungerP.add(HungerL, BorderLayout.NORTH);
+        HungerP.add(HungerB, BorderLayout.CENTER);
+        stats.add(HungerP);
+
+
+        //Happy
+        JPanel HappyP = new JPanel(new BorderLayout());
+        JLabel HappyL = new JLabel("Happy");
+        HappyB = new JProgressBar(0, 100);
+        HappyB.setValue(Home.HappinessBar());
+        HappyB.setForeground(Color.GREEN);
+        HappyP.add(HappyL, BorderLayout.NORTH);
+        HappyP.add(HappyB, BorderLayout.CENTER);
+        stats.add(HappyP);
+
+
+        //Sleep
+        JPanel SleepP = new JPanel(new BorderLayout());
+        JLabel SleepL = new JLabel("Happy");
+        JProgressBar SleepB = new JProgressBar(0, 100);
+        SleepB.setValue(Home.SleepBar());
+        SleepB.setForeground(Color.BLUE);
+        SleepP.add(SleepL, BorderLayout.NORTH);
+        SleepP.add(SleepB, BorderLayout.CENTER);
+        stats.add(SleepP);
+        
+        add(stats, BorderLayout.WEST);
+
+
+        //truck interaction menu at the bottom
+        JPanel bottomPanel = new JPanel(new GridLayout(1, 7));
+
+        //Button creations
+        JButton FeedButton = new JButton("Feed");
+        JButton DriveButton = new JButton("Drive");
+        JButton WashButton = new JButton("Wash");
+        JButton GiftButton = new JButton("Gift");
+        JButton RestButton = new JButton("Rest");
+        JButton PlayButton = new JButton("Play");
+        JButton MechanicButton = new JButton("Mechanic");
+
+        //following button actions use placeholders before statupdate i.e feedbutton should use feed() instead of getfullness
+        //LOWER HUNGER ON ALL ACTIONS, MAYBE SLEEP TOO
+        //buttion actions
+        FeedButton.addActionListener(new ActionListener(){ //multi action function
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                pet.getFullness();
+                updateStats(stats, pet.getFullness(), 2); 
+            } 
+        }); //get fullness placeholder for feed command
+        DriveButton.addActionListener(new ActionListener(){ //multi action function
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                pet.getHappiness(); 
+                updateStats(stats, pet.getHappiness(), 3);
+            } 
+        });
+        WashButton.addActionListener(new ActionListener(){ //multi action function
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                pet.getHealth(); 
+                updateStats(stats, pet.getHealth(), 1);
+            } 
+        });
+        GiftButton.addActionListener(new ActionListener(){ //multi action function
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                pet.getHappiness();
+                updateStats(stats, pet.getHappiness(), 3);
+            } 
+        });
+        RestButton.addActionListener(new ActionListener(){ //multi action function
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                pet.getSleep(); 
+                updateStats(stats, pet.getSleep(), 4);
+            } 
+        });
+        PlayButton.addActionListener(new ActionListener(){ //multi action function
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                pet.getHappiness(); 
+                updateStats(stats, pet.getHappiness(), 3);
+            } 
+        });
+        MechanicButton.addActionListener(new ActionListener(){ //multi action function
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                pet.getHealth();
+                updateStats(stats, pet.getHealth(), 2);
+            } 
+        });
+     
+        //adds buttons to panel
+        bottomPanel.add(FeedButton);
+        bottomPanel.add(DriveButton);
+        bottomPanel.add(WashButton);
+        bottomPanel.add(GiftButton);
+        bottomPanel.add(RestButton);
+        bottomPanel.add(PlayButton);
+        bottomPanel.add(MechanicButton);
+        add(bottomPanel, BorderLayout.SOUTH);
+        
+        
+
+
+    }
+    private void updateStats(JPanel stats, int value, int type){ //Function to update the stat bars
+        if (type == 1){ //health
+            HealthB.setValue(value);
+        } else if (type == 2){ //hunger
+            HungerB.setValue(value);
+        } else if (type == 3){ //happy
+            HappyB.setValue(value);
+        } else if (type == 4){ //sleep
+            SleepB.setValue(value);
+        }
+    }
+}
