@@ -100,7 +100,7 @@ public class PetToJson {
         try {
             jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
 
-            String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"health\"\\s*:\\s*\"([^\"]+)\".*?\\}";
+            String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"health\"\\s*:\\s*(-?\\d+).*?\\}";
             Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
             Matcher matcher = pattern.matcher(jsonFileStr);
     
@@ -121,7 +121,7 @@ public class PetToJson {
         try {
             jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
 
-            String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"sleep\"\\s*:\\s*\"([^\"]+)\".*?\\}";
+            String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"sleep\"\\s*:\\s*(-?\\d+).*?\\}";
             Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
             Matcher matcher = pattern.matcher(jsonFileStr);
     
@@ -142,7 +142,7 @@ public class PetToJson {
         try {
             jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
 
-            String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"fullness\"\\s*:\\s*\"([^\"]+)\".*?\\}";
+            String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"fullness\"\\s*:\\s*(-?\\d+).*?\\}";
             Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
             Matcher matcher = pattern.matcher(jsonFileStr);
     
@@ -163,7 +163,7 @@ public class PetToJson {
         try {
             jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
 
-            String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"happiness\"\\s*:\\s*\"([^\"]+)\".*?\\}";
+            String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"happiness\"\\s*:\\s*(-?\\d+).*?\\}";
             Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
             Matcher matcher = pattern.matcher(jsonFileStr);
     
@@ -205,7 +205,7 @@ public class PetToJson {
         try {
             jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
 
-            String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"playerScore\"\\s*:\\s*\"([^\"]+)\".*?\\}";
+            String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"playerScore\"\\s*:\\s*(-?\\d+).*?\\}";
             Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
             Matcher matcher = pattern.matcher(jsonFileStr);
     
