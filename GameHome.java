@@ -9,7 +9,7 @@ public class GameHome {
         this.pet = new Pet();
         this.health = pet.getHealth();
         this.happy = pet.getHappiness();
-        this.hunger = pet.getHunger();
+        this.hunger = pet.getFullness();
         this.sleep = pet.getSleep();
     }
     public void HealthBar(){
@@ -21,11 +21,11 @@ public class GameHome {
         //display happiness as value out of max value in bar
     }
     public void HungerBar(){
-        this.hunger = pet.getHunger();
+        this.hunger = pet.getFullness();
         //display hunger as value out of max value in bar
     }
     public void SleepBar(){
-        this.sleep = pet.getsleep();
+        this.sleep = pet.getSleep();
         //display sleep as value out of max value in bar
     }
     public void actionButtons(){
