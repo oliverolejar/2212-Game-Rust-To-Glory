@@ -29,21 +29,18 @@ public class GameFrame extends JFrame {
         MainMenuPanel mainMenu = new MainMenuPanel(this);
         PetSelectionPanel petSelection = new PetSelectionPanel(this);
         SettingsPanel settingsPanel = new SettingsPanel(this);
-<<<<<<< HEAD
-        // MinigamePanel minigamePanel = new MinigamePanel(this);
+
 
         // NameInputPanel will be created dynamically when needed
         // ... add more panels like SettingsPanel, GamePanel, etc.
-=======
         TutorialPanel tutorialPanel = new TutorialPanel(this);
         NameInputPanel nameInputPanel = new NameInputPanel(this, "");
         MinigamePanel minigamePanel = new MinigamePanel(inventory);
         InventoryPanel inventoryPanel = new InventoryPanel(inventory);
-<<<<<<< HEAD
-=======
-        LoadGamePanel loadGamePanel = new LoadGamePanel(this);
->>>>>>> 77481afb3dd5d159397495f1d38e44d94c0a169f
->>>>>>> fe8aff71818daa61e3738d2dd3756231b857aa54
+        LoadGamePanel empty_loadGamePanel = new LoadGamePanel(this);
+        Pet[] petlist = empty_loadGamePanel.createPets();
+        LoadGamePanel loadGamePanel = new LoadGamePanel(petlist);
+
 
         // Add each panel to mainPanel with a unique string name
         mainPanel.add(mainMenu, "MainMenu");
@@ -53,6 +50,7 @@ public class GameFrame extends JFrame {
         mainPanel.add(nameInputPanel, "NameInput");
         mainPanel.add(minigamePanel, "Minigame");
         mainPanel.add(inventoryPanel, "Inventory");
+        mainPanel.add(loadGamePanel, "LoadGame");
 
         // Add mainPanel to the frame
         setContentPane(mainPanel);
@@ -68,10 +66,9 @@ public class GameFrame extends JFrame {
         cardLayout.show(mainPanel, screenName);
     }
 
-<<<<<<< HEAD
     public void showCommandsPanel(Pet pet) {
     // Create Commands object and assign the pet
-    Commands commands = new Commands();
+    Commands commands = new Commands(pet);
     commands.pet = pet;
     
     // Check if CommandsPanel already exists
@@ -100,8 +97,7 @@ public class GameFrame extends JFrame {
     public void showNameInputPanel(String chosenPet) {
         NameInputPanel namePanel = new NameInputPanel(this, chosenPet);
         mainPanel.add(namePanel, "NameInput");
-        showScreen("NameInput");
-=======
+        showScreen("NameInput");}
     // Method to handle the completion of LoadGame
     public void onLoadGameComplete(Pet pet) {
         // Create GameHome and GameHomeFrame dynamically
@@ -137,7 +133,6 @@ private void playBackgroundMusic() {
             System.err.println("Music file not found: " + musicFile.getAbsolutePath());
             return;
         }
-<<<<<<< HEAD
 
         AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(musicFile);
         backgroundClip = AudioSystem.getClip();
@@ -177,9 +172,6 @@ public void setMusicVolume(float volume) {
     
         // Show the NameInput screen
         showScreen("NameInput");
-=======
->>>>>>> 77481afb3dd5d159397495f1d38e44d94c0a169f
->>>>>>> fe8aff71818daa61e3738d2dd3756231b857aa54
     }
 
     public static void main(String[] args) {

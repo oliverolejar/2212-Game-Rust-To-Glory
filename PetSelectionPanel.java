@@ -4,10 +4,11 @@ import java.awt.*;
 public class PetSelectionPanel extends JPanel {
 
     private GameFrame parentFrame;
+    private Image backgroundImage;
 
     public PetSelectionPanel(GameFrame parentFrame) {
         this.parentFrame = parentFrame;
-        
+        backgroundImage = new ImageIcon("images/background.jpg").getImage();
         // Use a BorderLayout with some spacing
         setLayout(new BorderLayout(20, 20));
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
@@ -59,10 +60,18 @@ public class PetSelectionPanel extends JPanel {
         // Bottom: Back button to return to Main Menu (optional)
         // --------------------------------------------------
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
-        JButton backButton = new JButton("Back to Main Menu");
+        JButton backButton = createStyledButton("Back to Main Menu");
         backButton.addActionListener(e -> parentFrame.showScreen("MainMenu"));
         bottomPanel.add(backButton);
         add(bottomPanel, BorderLayout.SOUTH);
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        if (backgroundImage != null) {
+            g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+        }
     }
 
     /**
@@ -117,7 +126,7 @@ public class PetSelectionPanel extends JPanel {
         bottomPanel.add(Box.createVerticalStrut(10)); // spacing before button
     
         // Select button
-        JButton selectButton = new JButton("Select");
+        JButton selectButton = createStyledButton("Select");
         selectButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         selectButton.addActionListener(e -> {
             // Pass the selected pet type to the GameFrame
@@ -128,5 +137,26 @@ public class PetSelectionPanel extends JPanel {
         truckPanel.add(bottomPanel, BorderLayout.SOUTH);
     
         return truckPanel;
+    }
+
+
+    private JButton createStyledButton(String text) {
+        JButton button = new JButton(text) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2d = (Graphics2D) g.create();
+                g2d.setColor(new Color(0, 0, 0, 128));
+                g2d.fillRect(0, 0, getWidth(), getHeight());
+                g2d.dispose();
+                super.paintComponent(g);
+            }
+        };
+        button.setForeground(Color.WHITE);
+        button.setFocusPainted(false);
+        button.setBorder(BorderFactory.createLineBorder(Color.WHITE));
+        button.setFont(new Font("Arial", Font.BOLD, 14));
+        button.setContentAreaFilled(false);
+        button.setOpaque(false);
+        return button;
     }
 }

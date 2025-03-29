@@ -7,12 +7,35 @@ import java.awt.event.ActionListener;
  * Example panel to display multiple pet saves in a grid layout.
  */
 public class LoadGamePanel extends JPanel {
-
+    PetToJson petToJson = new PetToJson();
+    private GameFrame parentFrame;
     /**
      * A simple inner class to hold pet/save data.
     *
      * Constructor takes in an array of PetSave objects and lays them out.
      */
+
+    public LoadGamePanel(GameFrame parentFrame) {
+        this.parentFrame = parentFrame;
+    }
+
+
+    public Pet[] createPets(){
+        Pet[] pets = new Pet[3];
+        for (int i = 0; i < pets.length; i++) {
+            String string_id = String.valueOf(i);
+            pets[i] = new Pet(string_id,petToJson.readJsonPetType(string_id), 
+                            petToJson.readJsonName(string_id), 
+                            petToJson.readJsonHealth(string_id), 
+                            petToJson.readJsonSleep(string_id), 
+                            petToJson.readJsonFullness(string_id), 
+                            petToJson.readJsonHappiness(string_id), 
+                            petToJson.readJsonState(string_id),
+                            petToJson.readJsonPlayerScore(string_id));
+        }
+        return pets;
+    }
+
 
     public LoadGamePanel(Pet[] petSaves) {
         setLayout(new BorderLayout(10, 10));

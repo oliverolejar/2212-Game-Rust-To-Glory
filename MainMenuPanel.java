@@ -138,6 +138,6 @@ add(rightPanel, BorderLayout.EAST);
     }
 
     public void LoadGame() {
-        // Implement load game functionality
+        parentFrame.showScreen("LoadGame");
     }
 }
