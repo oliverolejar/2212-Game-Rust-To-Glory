@@ -9,33 +9,26 @@ import java.awt.event.ActionListener;
 public class LoadGamePanel extends JPanel {
     PetToJson petToJson = new PetToJson();
     private GameFrame parentFrame;
-    /**
-     * A simple inner class to hold pet/save data.
-    *
-     * Constructor takes in an array of PetSave objects and lays them out.
-     */
 
     public LoadGamePanel(GameFrame parentFrame) {
         this.parentFrame = parentFrame;
     }
 
-
-    public Pet[] createPets(){
+    public Pet[] createPets() {
         Pet[] pets = new Pet[3];
         for (int i = 0; i < pets.length; i++) {
-            String string_id = String.valueOf(i+1);
-            pets[i] = new Pet(string_id,petToJson.readJsonPetType("slot" + string_id), 
-                            petToJson.readJsonName("slot" + string_id), 
-                            petToJson.readJsonHealth("slot" + string_id), 
-                            petToJson.readJsonSleep("slot" + string_id), 
-                            petToJson.readJsonFullness("slot" + string_id), 
-                            petToJson.readJsonHappiness("slot" + string_id), 
-                            petToJson.readJsonState("slot" + string_id),
-                            petToJson.readJsonPlayerScore("slot" + string_id));
+            String string_id = String.valueOf(i + 1);
+            pets[i] = new Pet(string_id, petToJson.readJsonPetType("slot" + string_id),
+                    petToJson.readJsonName("slot" + string_id),
+                    petToJson.readJsonHealth("slot" + string_id),
+                    petToJson.readJsonSleep("slot" + string_id),
+                    petToJson.readJsonFullness("slot" + string_id),
+                    petToJson.readJsonHappiness("slot" + string_id),
+                    petToJson.readJsonState("slot" + string_id),
+                    petToJson.readJsonPlayerScore("slot" + string_id));
         }
         return pets;
     }
-
 
     public LoadGamePanel(Pet[] petSaves) {
         setLayout(new BorderLayout(10, 10));
@@ -46,7 +39,6 @@ public class LoadGamePanel extends JPanel {
         add(titleLabel, BorderLayout.NORTH);
 
         // Main panel to hold each save slot side-by-side
-        // Adjust rows/columns as needed. This example uses 1 row with 'petSaves.length' columns.
         JPanel savesPanel = new JPanel(new GridLayout(1, petSaves.length, 20, 0));
 
         // For each pet save, create a sub-panel
@@ -61,7 +53,6 @@ public class LoadGamePanel extends JPanel {
             try {
                 icon = new ImageIcon(pet.getPetType());
             } catch (Exception e) {
-                // Fallback or handle missing image
                 System.err.println("Could not load icon: " + pet.getPetType());
             }
             JLabel iconLabel = new JLabel(icon, SwingConstants.CENTER);
@@ -129,6 +120,11 @@ public class LoadGamePanel extends JPanel {
 
         // Add the saves panel to the center of the main layout
         add(savesPanel, BorderLayout.CENTER);
-    }
 
+        // Add a "Back" button at the bottom
+        JButton backButton = new JButton("Back");
+        backButton.setFont(new Font("Arial", Font.BOLD, 14));
+        backButton.addActionListener(e -> parentFrame.showScreen("MainMenu")); // Navigate back to the main menu
+        add(backButton, BorderLayout.SOUTH);
+    }
 }
