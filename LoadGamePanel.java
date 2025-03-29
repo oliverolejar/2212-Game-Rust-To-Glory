@@ -23,15 +23,15 @@ public class LoadGamePanel extends JPanel {
     public Pet[] createPets(){
         Pet[] pets = new Pet[3];
         for (int i = 0; i < pets.length; i++) {
-            String string_id = String.valueOf(i);
-            pets[i] = new Pet(string_id,petToJson.readJsonPetType(string_id), 
-                            petToJson.readJsonName(string_id), 
-                            petToJson.readJsonHealth(string_id), 
-                            petToJson.readJsonSleep(string_id), 
-                            petToJson.readJsonFullness(string_id), 
-                            petToJson.readJsonHappiness(string_id), 
-                            petToJson.readJsonState(string_id),
-                            petToJson.readJsonPlayerScore(string_id));
+            String string_id = String.valueOf(i+1);
+            pets[i] = new Pet(string_id,petToJson.readJsonPetType("slot" + string_id), 
+                            petToJson.readJsonName("slot" + string_id), 
+                            petToJson.readJsonHealth("slot" + string_id), 
+                            petToJson.readJsonSleep("slot" + string_id), 
+                            petToJson.readJsonFullness("slot" + string_id), 
+                            petToJson.readJsonHappiness("slot" + string_id), 
+                            petToJson.readJsonState("slot" + string_id),
+                            petToJson.readJsonPlayerScore("slot" + string_id));
         }
         return pets;
     }
