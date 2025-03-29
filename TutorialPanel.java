@@ -24,7 +24,7 @@ public class TutorialPanel extends JPanel {
       + "Monitor vital stats like Health, Sleep, Fullness, and Happiness.\n"
       + "Use commands such as:\n • Feed (increases fullness/fuel)\n • Play (boosts happiness)\n"
       + " • Go To Bed (restores sleep)\n • Take To Mechanic (repairs health)\n"
-      + " • Give Gift (upgrades your truck)\n • Exercize (improves performance)",
+      + " • Give Gift (upgrades your truck)\n • Exercise (improves performance)",
         
         "Mini-Games & Rewards:\n\n"
       + "Race in mini-games by pressing SPACE quickly to beat your opponents. "
