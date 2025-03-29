@@ -1,4 +1,4 @@
-Public Class GameHome {
+public class GameHome {
     private int health;
     private int happy;
     private int hunger;
