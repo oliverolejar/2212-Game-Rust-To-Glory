@@ -1,25 +1,24 @@
+import java.awt.*;
+import javax.swing.*;
 import javax.sound.sampled.*;
 import java.io.File;
 import java.io.IOException;
-import javax.swing.*;
-import java.awt.*;
 
 public class GameFrame extends JFrame {
 
     private CardLayout cardLayout;
-    private JPanel mainPanel;
+    private JPanel mainPanel;  // The container that holds all "screens"
     private Inventory inventory = new Inventory();
-    // ... other fields ...
-
-    // Field to hold the background music clip
-    private Clip backgroundClip;
+    private GameHome gameHome; // GameHome will be created dynamically
+    private GameHomeFrame gameHomeFrame; // GameHomeFrame will also be created dynamically
+    private Clip backgroundClip; // Clip for background music
 
     public GameFrame() {
         super("Truck Game");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(800, 600);
 
-        // Start playing background music
+        // Play background music
         playBackgroundMusic();
 
         // Create the card layout and the main panel
@@ -55,38 +54,69 @@ public class GameFrame extends JFrame {
         setVisible(true);
     }
 
-    // Method to switch to a screen by name
+    // A method to switch to a screen by name
     public void showScreen(String screenName) {
         cardLayout.show(mainPanel, screenName);
     }
 
-    // Plays background music in a continuous loop
+    // Method to handle the completion of LoadGame
+    public void onLoadGameComplete(Pet pet) {
+        // Create GameHome and GameHomeFrame dynamically
+        gameHome = new GameHome(pet); // Pass the loaded pet
+        gameHomeFrame = new GameHomeFrame(gameHome, this);
+
+        // Add GameHomeFrame to the main panel
+        mainPanel.add(gameHomeFrame, "GameHome");
+
+        // Show the GameHome screen
+        showScreen("GameHome");
+    }
+
+    // Method to handle the completion of NameInput
+    public void onNameInputComplete(Pet chosen_pet) {
+        // Create a new Pet object based on the input
+        Pet pet = chosen_pet; // This should be the pet chosen in the PetSelectionPanel
+
+        gameHome = new GameHome(pet); // Pass the newly created pet
+        gameHomeFrame = new GameHomeFrame(gameHome, this);
+
+        // Add GameHomeFrame to the main panel
+        mainPanel.add(gameHomeFrame, "GameHome");
+
+        // Show the GameHome screen
+        showScreen("GameHome");
+    }
+
+    // Method to play background music
     private void playBackgroundMusic() {
         try {
-            // Specify the path to your audio file (preferably a .wav file)
+            // Specify the path to your audio file (ensure it's a .wav file)
             File musicFile = new File("background_music.wav");
+            if (!musicFile.exists()) {
+                System.err.println("Music file not found: " + musicFile.getAbsolutePath());
+                return;
+            }
+
             AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(musicFile);
             backgroundClip = AudioSystem.getClip();
             backgroundClip.open(audioInputStream);
             // Loop continuously
             backgroundClip.loop(Clip.LOOP_CONTINUOUSLY);
             backgroundClip.start();
-        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+            System.out.println("Background music is playing...");
+        } catch (UnsupportedAudioFileException e) {
+            System.err.println("Unsupported audio file format.");
+            e.printStackTrace();
+        } catch (IOException e) {
+            System.err.println("Error reading the audio file.");
+            e.printStackTrace();
+        } catch (LineUnavailableException e) {
+            System.err.println("Audio line unavailable.");
             e.printStackTrace();
         }
     }
 
-    // Optionally, override dispose to stop the music when closing the frame
-    @Override
-    public void dispose() {
-        if (backgroundClip != null && backgroundClip.isRunning()) {
-            backgroundClip.stop();
-        }
-        super.dispose();
-    }
-
     public static void main(String[] args) {
-        
         SwingUtilities.invokeLater(() -> new GameFrame());
     }
 }
