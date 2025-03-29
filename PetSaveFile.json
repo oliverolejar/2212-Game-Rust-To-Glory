@@ -10,7 +10,7 @@
 		"playerScore":1000
 	},
 	"slot2": {
-		"petType":"monsterTruck",
+		"petType":"deliveryTruck",
 		"name":"Servos",
 		"health":99,
 		"sleep":90,

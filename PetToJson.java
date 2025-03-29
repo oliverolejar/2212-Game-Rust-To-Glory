@@ -1,5 +1,6 @@
 import java.nio.file.*;
 import java.io.IOException;
+import java.util.regex.*;
 
 public class PetToJson {
     
@@ -50,6 +51,26 @@ public class PetToJson {
 
         } catch (IOException e){
             // FILL ERROR CASE
+        }
+    }
+
+    public String readJsonPetType(String slot){
+        try {
+            jsonFileStr = Files.readString(Path.of("group83/PetSaveFile.json"));
+
+            String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"petType\"\\s*:\\s*\"([^\"]+)\".*?\\}";
+            Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
+            Matcher matcher = pattern.matcher(jsonFileStr);
+    
+            if (matcher.find()) {
+                return matcher.group(1); 
+            } else {
+                return "Pet type not found!";
+            }
+
+        } catch (Exception e) {
+            // TODO: handle exception
+            return "test";
         }
     }
 

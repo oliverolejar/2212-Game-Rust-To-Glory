@@ -4,5 +4,6 @@ public class TestPetStatsToJson {
         PetToJson petToJson = new PetToJson();
         petToJson.updateJsonPet("slot3", "monsterTruck", "Servos" , 99, 90, 100, 80, "Normal", 1000);
         petToJson.updateJsonInventory("inventory2", 6, 5, 10,2, 22, 0);
+        System.out.println(petToJson.readJsonPetType("slot3"));
     }
 }
