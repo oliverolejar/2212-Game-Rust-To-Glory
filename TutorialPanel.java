@@ -24,7 +24,7 @@ public class TutorialPanel extends JPanel {
       + "Monitor vital stats like Health, Sleep, Fullness, and Happiness.\n"
       + "Use commands such as:\n • Feed (increases fullness/fuel)\n • Play (boosts happiness)\n"
       + " • Go To Bed (restores sleep)\n • Take To Mechanic (repairs health)\n"
-      + " • Give Gift (upgrades your truck)\n • Exercize (improves performance)",
+      + " • Give Gift (upgrades your truck)\n • Exercise (improves performance)",
         
         "Mini-Games & Rewards:\n\n"
       + "Race in mini-games by pressing SPACE quickly to beat your opponents. "
@@ -84,7 +84,8 @@ public class TutorialPanel extends JPanel {
             }
         });
         
-        // Next button: advance to next step, change text to "Finish" on last step
+        // Next button: advance to next step, change text to "Finish" on last step,
+        // and reset tutorial when finished.
         nextButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 if (currentIndex < tutorialSteps.length - 1) {
@@ -94,6 +95,10 @@ public class TutorialPanel extends JPanel {
                         nextButton.setText("Finish");
                     }
                 } else {
+                    // Reset tutorial state before exiting:
+                    currentIndex = 0;
+                    cardLayout.first(cardPanel);
+                    nextButton.setText("Next");
                     // When finished, return to the Main Menu screen
                     parentFrame.showScreen("MainMenu");
                 }
