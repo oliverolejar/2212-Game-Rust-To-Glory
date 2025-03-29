@@ -121,7 +121,7 @@ public class PetSelectionPanel extends JPanel {
         JButton selectButton = new JButton("Select");
         selectButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         // Instead of handling pet creation here, navigate to the Name Input Panel
-        selectButton.addActionListener(e -> parentFrame.showNameInputPanel(truckName));
+        selectButton.addActionListener(e -> parentFrame.showScreen("NameInput"));
         bottomPanel.add(selectButton);
 
         truckPanel.add(bottomPanel, BorderLayout.SOUTH);
