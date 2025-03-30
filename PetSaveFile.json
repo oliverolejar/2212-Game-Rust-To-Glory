@@ -30,36 +30,27 @@
 		"playerScore":1000
 	},
 	"inventory1": {
-		"Gasoline":11,
-		"Regular Diesel":2,
-		"XL Diesel":1,
-		"Tire Tune-up":0,
-		"Window Cleaning":2,
-		"Oil Change":4
+		"gasoline":6,
+		"regularDiesel":5,
+		"xlDiesel":10,
+		"tireTuneUp":2,
+		"windowCleaning":22,
+		"oilChange":0
 	},
 	"inventory2": {
-		"Gasoline":6,
-		"Regular Diesel":5,
-		"XL Diesel":10,
-		"Tire Tune-up":2,
-		"Window Cleaning":22,
-		"Oil Change":0
+		"gasoline":64,
+		"regularDiesel":53,
+		"xlDiesel":101,
+		"tireTuneUp":23,
+		"windowCleaning":224,
+		"oilChange":40
 	},
 	"inventory3": {
-		"Gasoline":0,
-		"Regular Diesel":0,
-		"XL Diesel":0,
-		"Tire Tune-up":0,
-		"Window Cleaning":0,
-		"Oil Change":0
-	},
-	"settings1": {
-
-	},
-	"settings2": {
-
-	},
-	"settings3": {
-
+		"gasoline":7,
+		"regularDiesel":6,
+		"xlDiesel":5,
+		"tireTuneUp":3,
+		"windowCleaning":4,
+		"oilChange":9
 	}
 }

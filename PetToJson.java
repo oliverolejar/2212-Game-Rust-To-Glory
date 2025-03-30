@@ -38,12 +38,12 @@ public class PetToJson {
             String updatedInventory = jsonFileStr.replaceAll(       // VERY CAREFULL WHEN EDITING FILE, REMOVING 1 CHARACTER CAN CURRUPT SAVE FUNCTION
                 "\"" + inventory + "\"\\s*:\\s*\\{[^}]*\\}",
                 "\"" + inventory + "\": {\n" +
-                "\t\t\"Gasoline\":" + gasoline + ",\n" +
-                "\t\t\"Regular Diesel\":" + regularDiesel + ",\n" +
-                "\t\t\"XL Diesel\":" + xlDiesel + ",\n" +
-                "\t\t\"Tire Tune-up\":" + tireTuneUp + ",\n" +
-                "\t\t\"Window Cleaning\":" + windowCleaning + ",\n" +
-                "\t\t\"Oil Change\":" + oilChange + "\n" +
+                "\t\t\"gasoline\":" + gasoline + ",\n" +
+                "\t\t\"regularDiesel\":" + regularDiesel + ",\n" +
+                "\t\t\"xlDiesel\":" + xlDiesel + ",\n" +
+                "\t\t\"tireTuneUp\":" + tireTuneUp + ",\n" +
+                "\t\t\"windowCleaning\":" + windowCleaning + ",\n" +
+                "\t\t\"oilChange\":" + oilChange + "\n" +
                 "\t}"
             );
 
@@ -206,6 +206,132 @@ public class PetToJson {
             jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
 
             String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"playerScore\"\\s*:\\s*(-?\\d+).*?\\}";
+            Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
+            Matcher matcher = pattern.matcher(jsonFileStr);
+    
+            if (matcher.find()) {
+                return Integer.parseInt(matcher.group(1)); 
+            } else {
+                // Fill case
+                return -1;
+            }
+
+        } catch (Exception e) {
+            // TODO: handle exception
+            return -1;
+        }
+    }
+
+    public int readJsonGasoline(String inventory){
+        try {
+            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
+
+            String locateStr = "\"" + inventory + "\"\\s*:\\s*\\{.*?\"gasoline\"\\s*:\\s*(-?\\d+).*?\\}";
+            Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
+            Matcher matcher = pattern.matcher(jsonFileStr);
+    
+            if (matcher.find()) {
+                return Integer.parseInt(matcher.group(1)); 
+            } else {
+                // Fill case
+                return -1;
+            }
+
+        } catch (Exception e) {
+            // TODO: handle exception
+            return -1;
+        }
+    }
+
+    public int readJsonRegularDiesel(String inventory){
+        try {
+            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
+
+            String locateStr = "\"" + inventory + "\"\\s*:\\s*\\{.*?\"regularDiesel\"\\s*:\\s*(-?\\d+).*?\\}";
+            Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
+            Matcher matcher = pattern.matcher(jsonFileStr);
+    
+            if (matcher.find()) {
+                return Integer.parseInt(matcher.group(1)); 
+            } else {
+                // Fill case
+                return -1;
+            }
+
+        } catch (Exception e) {
+            // TODO: handle exception
+            return -1;
+        }
+    }
+
+    public int readJsonXLDiesel(String inventory){
+        try {
+            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
+
+            String locateStr = "\"" + inventory + "\"\\s*:\\s*\\{.*?\"xlDiesel\"\\s*:\\s*(-?\\d+).*?\\}";
+            Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
+            Matcher matcher = pattern.matcher(jsonFileStr);
+    
+            if (matcher.find()) {
+                return Integer.parseInt(matcher.group(1)); 
+            } else {
+                // Fill case
+                return -1;
+            }
+
+        } catch (Exception e) {
+            // TODO: handle exception
+            return -1;
+        }
+    }
+
+    public int readJsonTireTuneUp(String inventory){
+        try {
+            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
+
+            String locateStr = "\"" + inventory + "\"\\s*:\\s*\\{.*?\"tireTuneUp\"\\s*:\\s*(-?\\d+).*?\\}";
+            Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
+            Matcher matcher = pattern.matcher(jsonFileStr);
+    
+            if (matcher.find()) {
+                return Integer.parseInt(matcher.group(1)); 
+            } else {
+                // Fill case
+                return -1;
+            }
+
+        } catch (Exception e) {
+            // TODO: handle exception
+            return -1;
+        }
+    }
+
+    public int readJsonWindowCleaining(String inventory){
+        try {
+            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
+
+            String locateStr = "\"" + inventory + "\"\\s*:\\s*\\{.*?\"windowCleaning\"\\s*:\\s*(-?\\d+).*?\\}";
+            Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
+            Matcher matcher = pattern.matcher(jsonFileStr);
+    
+            if (matcher.find()) {
+                return Integer.parseInt(matcher.group(1)); 
+            } else {
+                // Fill case
+                return -1;
+            }
+
+        } catch (Exception e) {
+            // TODO: handle exception
+            return -1;
+        }
+    }
+
+    public int readJsonOilChange(String inventory){
+        try {
+            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
+
+            String locateStr = "\"" + inventory + "\"\\s*:\\s*\\{.*?\"oilChange\"\\s*:\\s*(-?\\d+).*?\\}";
             Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
             Matcher matcher = pattern.matcher(jsonFileStr);
     
