@@ -348,4 +348,25 @@ public class PetToJson {
         }
     }
 
+    public int readJsonWrench(String inventory){
+        try {
+            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
+
+            String locateStr = "\"" + inventory + "\"\\s*:\\s*\\{.*?\"wrench\"\\s*:\\s*(-?\\d+).*?\\}";
+            Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
+            Matcher matcher = pattern.matcher(jsonFileStr);
+    
+            if (matcher.find()) {
+                return Integer.parseInt(matcher.group(1)); 
+            } else {
+                // Fill case
+                return -1;
+            }
+
+        } catch (Exception e) {
+            // TODO: handle exception
+            return -1;
+        }
+    }
+
 }
