@@ -10,6 +10,18 @@ public class Pet {
     private String state;
     private int playerScore;
 
+    public Pet(String petType, String name){
+        this.slot = "slot0";
+        this.petType = petType;
+        this.name = name;
+        health = 100;
+        sleep = 100;
+        fullness = 100;
+        happiness = 100;
+        state = "normal";
+        playerScore = 0;
+    }
+
     public Pet(String slot, String petType, String name){
         this.slot = slot;
         this.petType = petType;

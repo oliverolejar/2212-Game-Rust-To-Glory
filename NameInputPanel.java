@@ -109,27 +109,8 @@ public class NameInputPanel extends JPanel {
                 return;
             }
 
-            // Determine slot based on chosen pet type
-            String slot;
-            slot = "slot1";
-            // switch (petType) {
-            //     case "Delivery Truck":
-            //         slot = "slot1";
-            //         break;
-            //     case "Tow Truck":
-            //         slot = "slot2";
-            //         break;
-            //     case "Monster Truck":
-            //         slot = "slot3";
-            //         break;
-            //     default:
-            //         JOptionPane.showMessageDialog(NameInputPanel.this,
-            //                 "Invalid pet type selected.");
-            //         return;
-            // }
-
             // Create the Pet object
-            Pet pet = new Pet(slot, chosenPet, petName, 100, 100, 100, 100, "normal", 0);
+            Pet pet = new Pet(chosenPet, petName);
             System.out.println("Pet created: " + pet);
             // Pass the pet to the GameHome and show the GameHomeFrame
             parentFrame.onNameInputComplete(pet); // Pass the pet to the GameHome
