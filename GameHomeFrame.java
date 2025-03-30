@@ -248,7 +248,7 @@ public class GameHomeFrame extends JPanel {
         System.out.println("Saving game...");
         petToJson.updateJsonPet(pet.getSlot(), pet.getPetType(), pet.getName(), pet.getHealth(), pet.getSleep(), pet.getFullness(), pet.getHappiness(), pet.getState(), pet.getScore());
         System.out.println("pet name: " + pet.getName());
-        System.out.println("pet type: " + pet.getPetType());
+        System.out.println("pet slot: " + pet.getSlot());
         
         ArrayList<String> foodItems = inventory.getFoodItems();
         for (String food : foodItems) {
@@ -271,7 +271,7 @@ public class GameHomeFrame extends JPanel {
                 oilChange++;
             }
         }
-        petToJson.updateJsonInventory(pet.getSlot(), gasoline, diesel, xlDiesel, tireTuneUp, windowCleaning, oilChange);
+        petToJson.updateJsonInventory("inventory1", gasoline, diesel, xlDiesel, tireTuneUp, windowCleaning, oilChange);
     }
 
     

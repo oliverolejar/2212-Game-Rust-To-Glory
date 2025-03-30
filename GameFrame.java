@@ -87,7 +87,19 @@ public class GameFrame extends JFrame {
     // Switch to the CommandsPanel
     showScreen("GameHome");
 }
-    
+
+public void openingLoadgame(){
+
+    // Create a new LoadGamePanel
+    LoadGamePanel loadGamePanel = new LoadGamePanel(this);
+    System.out.println("LoadGamePanel created:");
+
+    // Add LoadGameFrame to the main panel
+    mainPanel.add(loadGamePanel, "LoadGame");
+    System.out.println("LoadGameFrame added to main panel");
+    // Show the LoadGame screen
+    showScreen("LoadGame");
+}
 
 
     // Method to handle the completion of LoadGame

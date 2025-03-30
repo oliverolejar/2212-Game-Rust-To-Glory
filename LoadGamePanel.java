@@ -81,6 +81,7 @@ public class LoadGamePanel extends JPanel {
         int i  = 1;
         for (Pet pet : petSaves) {
             String string_id = String.valueOf(i);
+            System.out.println("Pet " + string_id + ": " + pet.getName());
             JPanel petPanel = createPetPanel(string_id, pet, chosenPet);
             i++;
             savesPanel.add(petPanel);
@@ -166,7 +167,6 @@ public class LoadGamePanel extends JPanel {
             // Load the selected pet and switch to the game screen
             pet.setSlot("slot" + slot);
             parentFrame.onLoadGameComplete(pet);
-            parentFrame.showScreen("GameHome");
         });
         petPanel.add(selectButton, BorderLayout.SOUTH);
 
@@ -224,10 +224,10 @@ public class LoadGamePanel extends JPanel {
         JButton selectButton = StyleSheet.createStyledButton("Select");
         selectButton.addActionListener(e -> {
             // Load the selected pet and switch to the game screen
-            pet.setSlot("slot" + slot);
+            chosenPet.setSlot("slot" + slot);
+            System.out.println(chosenPet.getSlot());
             parentFrame.onLoadGameComplete(chosenPet);
             System.out.println("Selected pet: " + chosenPet.getName());
-            parentFrame.showScreen("GameHome");
         });
         petPanel.add(selectButton, BorderLayout.SOUTH);
 
