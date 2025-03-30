@@ -89,7 +89,7 @@ public class GameFrame extends JFrame {
     }
     
     // Switch to the CommandsPanel
-    showScreen("Commands");
+    showScreen("GameHome");
 }
     
 

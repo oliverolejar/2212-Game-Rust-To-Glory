@@ -30,10 +30,10 @@ public class GameHomeFrame extends JPanel {
         InventoryButton.addActionListener(e -> parentframe.showScreen("Inventory"));
         topPanel.add(InventoryButton);
         JButton MiniGameButton = new JButton("Get Items for your Truck");
-        MiniGameButton.addActionListener(e -> parentframe.showScreen("MiniGame"));
+        MiniGameButton.addActionListener(e -> parentframe.showScreen("Minigame"));
         topPanel.add(MiniGameButton);
         JButton ExitGame = new JButton("Exit Game");
-        ExitGame.addActionListener(e -> parentframe.showScreen("Main Menu"));
+        ExitGame.addActionListener(e -> parentframe.showScreen("MainMenu"));
         topPanel.add(ExitGame);
         add(topPanel, BorderLayout.NORTH);
 
@@ -47,18 +47,19 @@ public class GameHomeFrame extends JPanel {
         add(centerPanel, BorderLayout.CENTER);
 
         //statspanel
-        JPanel stats = new JPanel(new GridLayout(4,1));
-
+        JPanel stats = new JPanel(new GridLayout(8,1));
         //Health
         JPanel healthP = new JPanel(new BorderLayout());
         JLabel healthL = new JLabel("Health");
         HealthB = new JProgressBar(0, 100);
         HealthB.setValue(Home.HealthBar());
         HealthB.setForeground(Color.RED);
+        HealthB.setPreferredSize(new Dimension(100, 5));
         healthP.add(healthL, BorderLayout.NORTH);
         healthP.add(HealthB, BorderLayout.CENTER);
         stats.add(healthP);
 
+        stats.add(new JPanel()); //spacer
 
         //Hunger
         JPanel HungerP = new JPanel(new BorderLayout());
@@ -66,10 +67,12 @@ public class GameHomeFrame extends JPanel {
         HungerB = new JProgressBar(0, 100);
         HungerB.setValue(Home.HungerBar());
         HungerB.setForeground(Color.ORANGE);
+        HungerB.setPreferredSize(new Dimension(150, 5));
         HungerP.add(HungerL, BorderLayout.NORTH);
         HungerP.add(HungerB, BorderLayout.CENTER);
         stats.add(HungerP);
 
+        stats.add(new JPanel()); //spacer
 
         //Happy
         JPanel HappyP = new JPanel(new BorderLayout());
@@ -77,10 +80,12 @@ public class GameHomeFrame extends JPanel {
         HappyB = new JProgressBar(0, 100);
         HappyB.setValue(Home.HappinessBar());
         HappyB.setForeground(Color.GREEN);
+        HappyB.setPreferredSize(new Dimension(150,5));
         HappyP.add(HappyL, BorderLayout.NORTH);
         HappyP.add(HappyB, BorderLayout.CENTER);
         stats.add(HappyP);
 
+        stats.add(new JPanel()); //spacer
 
         //Sleep
         JPanel SleepP = new JPanel(new BorderLayout());
@@ -88,12 +93,16 @@ public class GameHomeFrame extends JPanel {
         JProgressBar SleepB = new JProgressBar(0, 100);
         SleepB.setValue(Home.SleepBar());
         SleepB.setForeground(Color.BLUE);
+        SleepB.setPreferredSize(new Dimension(150, 5));
         SleepP.add(SleepL, BorderLayout.NORTH);
         SleepP.add(SleepB, BorderLayout.CENTER);
         stats.add(SleepP);
         
-        add(stats, BorderLayout.WEST);
 
+        stats.add(new JPanel()); //spacer
+
+        
+        add(stats, BorderLayout.WEST);
 
         //truck interaction menu at the bottom
         JPanel bottomPanel = new JPanel(new GridLayout(1, 7));
