@@ -47,7 +47,7 @@ public class GameHomeFrame extends JPanel {
         add(centerPanel, BorderLayout.CENTER);
 
         //statspanel
-        JPanel stats = new JPanel(new GridLayout(8,1));
+        JPanel stats = new JPanel(new GridLayout(8,1)); //extra rows for extra space to make lines smaller
         //Health
         JPanel healthP = new JPanel(new BorderLayout());
         JLabel healthL = new JLabel("Health");
