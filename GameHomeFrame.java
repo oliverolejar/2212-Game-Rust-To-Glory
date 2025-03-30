@@ -38,11 +38,11 @@ public class GameHomeFrame extends JPanel {
         add(topPanel, BorderLayout.NORTH);
 
         String petsprite = "sprites/" + pet.getPetType() + "_" + pet.getState() + ".png";
-        System.out.println(petsprite);//REPLACE WITH ACTUAL ICONS
+        System.out.println(petsprite);
 
         //truck icon in the middle of screen
         JPanel centerPanel = new JPanel();
-        JLabel truckIcon = new JLabel(new ImageIcon(petsprite)); //REPLACE WITH ACTUAL ICONS
+        JLabel truckIcon = new JLabel(new ImageIcon(petsprite));
         centerPanel.add(truckIcon);
         add(centerPanel, BorderLayout.CENTER);
 
@@ -221,4 +221,6 @@ public class GameHomeFrame extends JPanel {
             SleepB.setValue(value);
         }
     }
+
+    
 }
