@@ -109,14 +109,13 @@ public class GameFrame extends JFrame {
         // Create a new Pet object based on the input
         Pet pet = chosen_pet; // This should be the pet chosen in the PetSelectionPanel
 
-        gameHome = new GameHome(pet); // Pass the newly created pet
-        gameHomeFrame = new GameHomeFrame(gameHome, this);
+        LoadGamePanel loadGamePanel = new LoadGamePanel(this);
 
-        // Add GameHomeFrame to the main panel
-        mainPanel.add(gameHomeFrame, "GameHome");
+        // Add LoadGameFrame to the main panel
+        mainPanel.add(loadGamePanel, "LoadGame");
 
-        // Show the GameHome screen
-        showScreen("GameHome");
+        // Show the LoadGame screen
+        showScreen("LoadGame");
     }
 
 private void playBackgroundMusic() {
