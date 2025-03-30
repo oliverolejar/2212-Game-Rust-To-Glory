@@ -1,7 +1,7 @@
 {
 	"slot1": {
-		"petType":"monster_truck",
-		"name":"sdf",
+		"petType":"food_truck",
+		"name":"affa",
 		"health":100,
 		"sleep":100,
 		"fullness":100,
@@ -10,8 +10,8 @@
 		"playerScore":0
 	},
 	"slot2": {
-		"petType":"monster_truck",
-		"name":"d",
+		"petType":"food_truck",
+		"name":"Bartholomew",
 		"health":100,
 		"sleep":100,
 		"fullness":100,
@@ -20,8 +20,8 @@
 		"playerScore":0
 	},
 	"slot3": {
-		"petType":"monster_truck",
-		"name":"f",
+		"petType":"delivery_truck",
+		"name":"fff",
 		"health":100,
 		"sleep":100,
 		"fullness":100,

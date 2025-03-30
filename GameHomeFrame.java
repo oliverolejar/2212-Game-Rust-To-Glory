@@ -32,7 +32,7 @@ public class GameHomeFrame extends JPanel {
         setLayout(new BorderLayout());
         this.inventory = new Inventory();
         this.petToJson = new PetToJson(); // Initialize petToJson
-
+        
         this.SaveGame();
 
         //Menu buttons located at top of screen
@@ -273,6 +273,4 @@ public class GameHomeFrame extends JPanel {
         }
         petToJson.updateJsonInventory("inventory1", gasoline, diesel, xlDiesel, tireTuneUp, windowCleaning, oilChange);
     }
-
-    
 }
