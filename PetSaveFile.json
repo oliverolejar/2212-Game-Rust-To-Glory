@@ -22,36 +22,38 @@
 	"slot3": {
 		"petType":"delivery_truck",
 		"name":"Ooh",
-		"health":100,
+		"health":90,
 		"sleep":100,
-		"fullness":100,
+		"fullness":50,
 		"happiness":100,
 		"state":"normal",
-		"playerScore":0
+		"playerScore":1000
 	},
 	"inventory1": {
-		"gasoline":0,
-		"regularDiesel":0,
-		"xlDiesel":0,
+		"gasoline":1,
+		"regularDiesel":4,
+		"xlDiesel":3,
 		"tireTuneUp":0,
-		"windowCleaning":0,
-		"oilChange":0
+		"windowCleaning":1,
+		"oilChange":0,
+		"wrench":0
 	},
 	"inventory2": {
-		"gasoline":1,
-		"regularDiesel":2,
-		"xlDiesel":2,
-		"tireTuneUp":0,
+		"gasoline":0,
+		"regularDiesel":0,
+		"xlDiesel":1,
+		"tireTuneUp":1,
 		"windowCleaning":0,
-		"oilChange":1
+		"oilChange":0,
+		"wrench":0
 	},
 	"inventory3": {
-		"gasoline":3,
-		"regularDiesel":3,
-		"xlDiesel":3,
-		"tireTuneUp":3,
-		"windowCleaning":3,
-		"oilChange":3,
-		"wrench":3
+		"gasoline":1,
+		"regularDiesel":2,
+		"xlDiesel":1,
+		"tireTuneUp":1,
+		"windowCleaning":1,
+		"oilChange":2,
+		"wrench":1
 	}
 }

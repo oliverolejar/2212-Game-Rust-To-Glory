@@ -31,7 +31,7 @@ public class PetToJson {
         }
     }
 
-    public void updateJsonInventory(String inventory, int gasoline, int regularDiesel, int xlDiesel, int tireTuneUp, int windowCleaning, int oilChange){
+    public void updateJsonInventory(String inventory, int gasoline, int regularDiesel, int xlDiesel, int tireTuneUp, int windowCleaning, int oilChange, int wrench){
         try {
             jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
 
@@ -43,7 +43,8 @@ public class PetToJson {
                 "\t\t\"xlDiesel\":" + xlDiesel + ",\n" +
                 "\t\t\"tireTuneUp\":" + tireTuneUp + ",\n" +
                 "\t\t\"windowCleaning\":" + windowCleaning + ",\n" +
-                "\t\t\"oilChange\":" + oilChange + "\n" +
+                "\t\t\"oilChange\":" + oilChange + ",\n" +
+                "\t\t\"wrench\":" + wrench + "\n" +
                 "\t}"
             );
 

@@ -30,7 +30,7 @@ public class GameHomeFrame extends JPanel {
         this.pet = Home.getPet();
         this.command = new Commands(pet);
         setLayout(new BorderLayout());
-        this.inventory = new Inventory();
+        this.inventory = home.getGameHomeInv();
         this.petToJson = new PetToJson(); // Initialize petToJson
         
         this.SaveGame();
@@ -229,9 +229,8 @@ public class GameHomeFrame extends JPanel {
         add(bottomPanel, BorderLayout.SOUTH);
         
         
-
-
     }
+
     private void updateStats(JPanel stats, int value, int type){ //Function to update the stat bars
         if (type == 1){ //health
             HealthB.setValue(value);
@@ -249,6 +248,15 @@ public class GameHomeFrame extends JPanel {
         petToJson.updateJsonPet(pet.getSlot(), pet.getPetType(), pet.getName(), pet.getHealth(), pet.getSleep(), pet.getFullness(), pet.getHappiness(), pet.getState(), pet.getScore());
         System.out.println("pet name: " + pet.getName());
         System.out.println("pet slot: " + pet.getSlot());
+
+        //
+        gasoline = 0;
+        diesel = 0;
+        xlDiesel = 0;
+        tireTuneUp = 0;
+        windowCleaning = 0;
+        oilChange = 0;
+        //
         
         ArrayList<String> foodItems = inventory.getFoodItems();
         for (String food : foodItems) {
@@ -273,9 +281,9 @@ public class GameHomeFrame extends JPanel {
         }
 
         //
-         String invNum = String.valueOf(pet.getSlot().charAt(4));
+        String invNum = String.valueOf(pet.getSlot().charAt(4));
         //
 
-        petToJson.updateJsonInventory("inventory" + invNum, gasoline, diesel, xlDiesel, tireTuneUp, windowCleaning, oilChange);
+        petToJson.updateJsonInventory("inventory" + invNum, gasoline, diesel, xlDiesel, tireTuneUp, windowCleaning, oilChange, inventory.getNumWrenches());
     }
 }
