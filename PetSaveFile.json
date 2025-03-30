@@ -11,7 +11,7 @@
 	},
 	"slot2": {
 		"petType":"food_truck",
-		"name":"Bartholomew",
+		"name":"Eric",
 		"health":100,
 		"sleep":100,
 		"fullness":100,
