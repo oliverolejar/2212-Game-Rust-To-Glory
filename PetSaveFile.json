@@ -35,25 +35,23 @@
 		"xlDiesel":0,
 		"tireTuneUp":0,
 		"windowCleaning":0,
-		"oilChange":0,
-		"wrench":0
+		"oilChange":0
 	},
 	"inventory2": {
-		"gasoline":0,
-		"regularDiesel":0,
-		"xlDiesel":0,
+		"gasoline":1,
+		"regularDiesel":2,
+		"xlDiesel":2,
 		"tireTuneUp":0,
 		"windowCleaning":0,
-		"oilChange":0,
-		"wrench":0
+		"oilChange":1
 	},
 	"inventory3": {
-		"gasoline":0,
-		"regularDiesel":0,
-		"xlDiesel":0,
-		"tireTuneUp":0,
-		"windowCleaning":0,
-		"oilChange":0,
-		"wrench":0
+		"gasoline":3,
+		"regularDiesel":3,
+		"xlDiesel":3,
+		"tireTuneUp":3,
+		"windowCleaning":3,
+		"oilChange":3,
+		"wrench":3
 	}
 }

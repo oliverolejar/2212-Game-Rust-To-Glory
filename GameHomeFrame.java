@@ -271,6 +271,11 @@ public class GameHomeFrame extends JPanel {
                 oilChange++;
             }
         }
-        petToJson.updateJsonInventory("inventory1", gasoline, diesel, xlDiesel, tireTuneUp, windowCleaning, oilChange);
+
+        //
+         String invNum = String.valueOf(pet.getSlot().charAt(4));
+        //
+
+        petToJson.updateJsonInventory("inventory" + invNum, gasoline, diesel, xlDiesel, tireTuneUp, windowCleaning, oilChange);
     }
 }
