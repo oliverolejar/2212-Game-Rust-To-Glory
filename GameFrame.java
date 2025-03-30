@@ -35,8 +35,6 @@ public class GameFrame extends JFrame {
         // ... add more panels like SettingsPanel, GamePanel, etc.
         TutorialPanel tutorialPanel = new TutorialPanel(this);
         NameInputPanel nameInputPanel = new NameInputPanel(this, "","");
-        MinigamePanel minigamePanel = new MinigamePanel(inventory);
-        InventoryPanel inventoryPanel = new InventoryPanel(inventory);
         LoadGamePanel empty_loadGamePanel = new LoadGamePanel(this);
         Pet[] petlist = empty_loadGamePanel.createPets();
         LoadGamePanel loadGamePanel = new LoadGamePanel(this);
@@ -48,8 +46,6 @@ public class GameFrame extends JFrame {
         mainPanel.add(settingsPanel, "Settings");
         mainPanel.add(tutorialPanel, "Tutorial");
         mainPanel.add(nameInputPanel, "NameInput");
-        mainPanel.add(minigamePanel, "Minigame");
-        mainPanel.add(inventoryPanel, "Inventory");
         mainPanel.add(loadGamePanel, "LoadGame");
 
         // Add mainPanel to the frame
@@ -171,6 +167,18 @@ public void setMusicVolume(float volume) {
         showScreen("NameInput");
     }
 
+    public void enterMinigame(Inventory inventory, Pet pet){
+        MinigamePanel minigamePanel = new MinigamePanel(this,inventory, pet);
+        mainPanel.add(minigamePanel, "Minigame");
+        showScreen("Minigame");
+
+    }
+
+    public void enterInventory(Inventory inventory){
+        InventoryPanel inventoryPanel = new InventoryPanel(this, inventory);
+        mainPanel.add(inventoryPanel, "Inventory");
+        showScreen("Inventory");
+    }
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new GameFrame());
     }

@@ -13,6 +13,8 @@ public class GameHomeFrame extends JPanel {
     private JProgressBar HappyB;
     private Pet pet;
     private Commands command;
+    private Inventory inventory;
+
     public GameHomeFrame(GameHome home, GameFrame parent){
         //sets gamehome and parentframe objects
         this.Home = home;
@@ -20,6 +22,7 @@ public class GameHomeFrame extends JPanel {
         this.pet = Home.getPet();
         this.command = new Commands(pet);
         setLayout(new BorderLayout());
+        this.inventory = new Inventory();
 
         //Menu buttons located at top of screen
         JPanel topPanel = new JPanel(new FlowLayout());
@@ -27,10 +30,10 @@ public class GameHomeFrame extends JPanel {
         SettingsButton.addActionListener(e -> parentframe.showScreen("Settings"));
         topPanel.add(SettingsButton);
         JButton InventoryButton = new JButton("Inventory");
-        InventoryButton.addActionListener(e -> parentframe.showScreen("Inventory"));
+        InventoryButton.addActionListener(e -> parentframe.enterInventory(inventory));
         topPanel.add(InventoryButton);
         JButton MiniGameButton = new JButton("Get Items for your Truck");
-        MiniGameButton.addActionListener(e -> parentframe.showScreen("Minigame"));
+        MiniGameButton.addActionListener(e -> parentframe.enterMinigame(inventory, pet));
         topPanel.add(MiniGameButton);
         JButton ExitGame = new JButton("Exit Game");
         ExitGame.addActionListener(e -> parentframe.showScreen("MainMenu"));
