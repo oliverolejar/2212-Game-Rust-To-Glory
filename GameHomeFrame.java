@@ -2,6 +2,7 @@ import java.awt.*;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
 public class GameHomeFrame extends JPanel {
     //Inits instance variables
@@ -14,6 +15,13 @@ public class GameHomeFrame extends JPanel {
     private Pet pet;
     private Commands command;
     private Inventory inventory;
+    private PetToJson petToJson;
+    int gasoline;
+    int diesel;
+    int xlDiesel;
+    int tireTuneUp;
+    int windowCleaning;
+    int oilChange;
 
     public GameHomeFrame(GameHome home, GameFrame parent){
         //sets gamehome and parentframe objects
@@ -39,6 +47,9 @@ public class GameHomeFrame extends JPanel {
         ExitGame.addActionListener(e -> parentframe.showScreen("MainMenu"));
         topPanel.add(ExitGame);
         add(topPanel, BorderLayout.NORTH);
+        JButton SaveGame = new JButton("Save Game");
+        SaveGame.addActionListener(e -> SaveGame());
+        topPanel.add(SaveGame);
 
         String petsprite = "sprites/" + pet.getPetType() + "_" + pet.getState() + ".png";
         System.out.println(petsprite);
@@ -223,6 +234,34 @@ public class GameHomeFrame extends JPanel {
         } else if (type == 4){ //sleep
             SleepB.setValue(value);
         }
+    }
+
+    private void SaveGame(){
+        petToJson.updateJsonPet(pet.getSlot(), pet.getPetType(), pet.getName(), pet.getHealth(), pet.getSleep(), pet.getFullness(), pet.getHappiness(), pet.getState(), pet.getScore());
+        
+        
+        ArrayList<String> foodItems = inventory.getFoodItems();
+        for (String food : foodItems) {
+            if (food.equals("Gasoline")) {
+                gasoline++;
+            } else if (food.equals("Diesel")) {
+                diesel++;
+            } else if (food.equals("XL Diesel")) {
+                xlDiesel++;
+            }
+        }
+
+        ArrayList<String> giftItems = inventory.getGiftItems();
+        for (String gift : giftItems) {
+            if (gift.equals("Tire Tune-up")) {
+                tireTuneUp++;
+            } else if (gift.equals("Window Cleaning")) {
+                windowCleaning++;
+            } else if (gift.equals("Oil Change")) {
+                oilChange++;
+            }
+        }
+        petToJson.updateJsonInventory(pet.getSlot(), gasoline, diesel, xlDiesel, tireTuneUp, windowCleaning, oilChange);
     }
 
     
