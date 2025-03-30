@@ -33,10 +33,14 @@ public class LoadGamePanel extends JPanel {
 
         // Create pets and populate the saves panel
         Pet[] petSaves = createPets();
+        int i  = 1;
         for (Pet pet : petSaves) {
-            JPanel petPanel = createPetPanel(pet);
+            String string_id = String.valueOf(i);
+            JPanel petPanel = createPetPanel(string_id, pet);
+            i++;
             savesPanel.add(petPanel);
         }
+
 
         add(savesPanel, BorderLayout.CENTER);
 
@@ -74,8 +78,11 @@ public class LoadGamePanel extends JPanel {
 
         // Create pets and populate the saves panel
         Pet[] petSaves = createPets();
+        int i  = 1;
         for (Pet pet : petSaves) {
-            JPanel petPanel = createPetPanel(pet, chosenPet);
+            String string_id = String.valueOf(i);
+            JPanel petPanel = createPetPanel(string_id, pet, chosenPet);
+            i++;
             savesPanel.add(petPanel);
         }
 
@@ -107,7 +114,7 @@ public class LoadGamePanel extends JPanel {
     }
 
     // Method to create a panel for each pet save
-    private JPanel createPetPanel(Pet pet) {
+    private JPanel createPetPanel(String slot, Pet pet) {
         JPanel petPanel = new JPanel(new BorderLayout(5, 5));
         petPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK));
         petPanel.setOpaque(false); // Make the panel transparent
@@ -157,6 +164,7 @@ public class LoadGamePanel extends JPanel {
         JButton selectButton = StyleSheet.createStyledButton("Select");
         selectButton.addActionListener(e -> {
             // Load the selected pet and switch to the game screen
+            pet.setSlot("slot" + slot);
             parentFrame.onLoadGameComplete(pet);
             parentFrame.showScreen("GameHome");
         });
@@ -166,7 +174,7 @@ public class LoadGamePanel extends JPanel {
     }
 
     // Method to create a panel for each pet save
-    private JPanel createPetPanel(Pet pet, Pet chosenPet) {
+    private JPanel createPetPanel(String slot, Pet pet, Pet chosenPet) {
         JPanel petPanel = new JPanel(new BorderLayout(5, 5));
         petPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK));
         petPanel.setOpaque(false); // Make the panel transparent
@@ -216,7 +224,9 @@ public class LoadGamePanel extends JPanel {
         JButton selectButton = StyleSheet.createStyledButton("Select");
         selectButton.addActionListener(e -> {
             // Load the selected pet and switch to the game screen
+            pet.setSlot("slot" + slot);
             parentFrame.onLoadGameComplete(chosenPet);
+            System.out.println("Selected pet: " + chosenPet.getName());
             parentFrame.showScreen("GameHome");
         });
         petPanel.add(selectButton, BorderLayout.SOUTH);

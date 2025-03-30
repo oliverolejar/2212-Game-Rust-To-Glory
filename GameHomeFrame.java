@@ -37,6 +37,11 @@ public class GameHomeFrame extends JPanel {
 
         //Menu buttons located at top of screen
         JPanel topPanel = new JPanel(new FlowLayout());
+
+        // Add pet name label
+        JLabel petNameLabel = new JLabel("Pet Name: " + pet.getName());
+        topPanel.add(petNameLabel);
+
         JButton SettingsButton = new JButton("Settings");
         SettingsButton.addActionListener(e -> parentframe.showScreen("Settings"));
         topPanel.add(SettingsButton);
@@ -242,7 +247,8 @@ public class GameHomeFrame extends JPanel {
     private void SaveGame(){
         System.out.println("Saving game...");
         petToJson.updateJsonPet(pet.getSlot(), pet.getPetType(), pet.getName(), pet.getHealth(), pet.getSleep(), pet.getFullness(), pet.getHappiness(), pet.getState(), pet.getScore());
-        
+        System.out.println("pet name: " + pet.getName());
+        System.out.println("pet type: " + pet.getPetType());
         
         ArrayList<String> foodItems = inventory.getFoodItems();
         for (String food : foodItems) {

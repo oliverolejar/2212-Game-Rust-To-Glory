@@ -107,12 +107,13 @@ public class GameFrame extends JFrame {
     public void onNameInputComplete(Pet chosen_pet) {
         // Create a new Pet object based on the input
         Pet pet = chosen_pet; // This should be the pet chosen in the PetSelectionPanel
-
+        System.out.println("Pet created: " + pet);
         LoadGamePanel loadGamePanel = new LoadGamePanel(this, pet);
+        System.out.println("LoadGamePanel created:");
 
         // Add LoadGameFrame to the main panel
         mainPanel.add(loadGamePanel, "LoadGame");
-
+        System.out.println("LoadGameFrame added to main panel");
         // Show the LoadGame screen
         showScreen("LoadGame");
     }

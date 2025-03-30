@@ -112,7 +112,7 @@ public class NameInputPanel extends JPanel {
             // Create the Pet object
             Pet pet = new Pet(chosenPet, petName);
             System.out.println("Pet created: " + pet);
-            // Pass the pet to the GameHome and show the GameHomeFrame
+            // Pass the pet to the and show the GameHomeFrame
             parentFrame.onNameInputComplete(pet); // Pass the pet to the GameHome
             parentFrame.showCommandsPanel(pet);
         });
