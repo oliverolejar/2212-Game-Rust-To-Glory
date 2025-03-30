@@ -117,4 +117,8 @@ public class Pet {
     public int getScore(){
         return playerScore;
     }
+
+    public boolean isDead(){
+        return health <= 0;
+    }
 }

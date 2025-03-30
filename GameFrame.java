@@ -8,6 +8,7 @@ public class GameFrame extends JFrame {
 
     private CardLayout cardLayout;
     private JPanel mainPanel;  // The container that holds all "screens"
+    private Inventory inventory = new Inventory();
     private GameHome gameHome; // GameHome will be created dynamically
     private GameHomeFrame gameHomeFrame; // GameHomeFrame will also be created dynamically
     private Clip backgroundClip; // Clip for background music
@@ -34,6 +35,9 @@ public class GameFrame extends JFrame {
         // ... add more panels like SettingsPanel, GamePanel, etc.
         TutorialPanel tutorialPanel = new TutorialPanel(this);
         NameInputPanel nameInputPanel = new NameInputPanel(this, "","");
+        LoadGamePanel empty_loadGamePanel = new LoadGamePanel(this);
+        Pet[] petlist = empty_loadGamePanel.createPets();
+        LoadGamePanel loadGamePanel = new LoadGamePanel(this);
 
 
         // Add each panel to mainPanel with a unique string name
@@ -42,6 +46,7 @@ public class GameFrame extends JFrame {
         mainPanel.add(settingsPanel, "Settings");
         mainPanel.add(tutorialPanel, "Tutorial");
         mainPanel.add(nameInputPanel, "NameInput");
+        mainPanel.add(loadGamePanel, "LoadGame");
 
         // Add mainPanel to the frame
         setContentPane(mainPanel);
@@ -83,18 +88,18 @@ public class GameFrame extends JFrame {
     showScreen("GameHome");
 }
 
-    public void openingLoadgame(){
+public void openingLoadgame(){
 
-        // Create a new LoadGamePanel
-        LoadGamePanel loadGamePanel = new LoadGamePanel(this);
-        System.out.println("LoadGamePanel created:");
+    // Create a new LoadGamePanel
+    LoadGamePanel loadGamePanel = new LoadGamePanel(this);
+    System.out.println("LoadGamePanel created:");
 
-        // Add LoadGameFrame to the main panel
-        mainPanel.add(loadGamePanel, "LoadGame");
-        System.out.println("LoadGamePanel added to main panel");
-        // Show the LoadGame screen
-        showScreen("LoadGame");
-    }
+    // Add LoadGameFrame to the main panel
+    mainPanel.add(loadGamePanel, "LoadGame");
+    System.out.println("LoadGameFrame added to main panel");
+    // Show the LoadGame screen
+    showScreen("LoadGame");
+}
 
 
     // Method to handle the completion of LoadGame
@@ -108,7 +113,6 @@ public class GameFrame extends JFrame {
 
         // Show the GameHome screen
         showScreen("GameHome");
-
     }
 
     // Method to handle the completion of NameInput
@@ -116,63 +120,53 @@ public class GameFrame extends JFrame {
         // Create a new Pet object based on the input
         Pet pet = chosen_pet; // This should be the pet chosen in the PetSelectionPanel
         System.out.println("Pet created: " + pet);
-
-                // Remove any existing "LoadGame" panel
-        for (Component comp : mainPanel.getComponents()) {
-            if ("LoadGame".equals(comp.getName())) {
-                mainPanel.remove(comp);
-                break;
-            }
-        }
-
         LoadGamePanel loadGamePanel = new LoadGamePanel(this, pet);
         System.out.println("LoadGamePanel created:");
 
         // Add LoadGameFrame to the main panel
         mainPanel.add(loadGamePanel, "LoadGame");
         System.out.println("LoadGameFrame added to main panel");
-
-        mainPanel.revalidate();
-        mainPanel.repaint();
+        // Show the LoadGame screen
         showScreen("LoadGame");
+        System.out.println("LoadGame screen shown");
     }
 
-    private void playBackgroundMusic() {
+private void playBackgroundMusic() {
+    try {
+        File musicFile = new File("background_music.wav");
+        if (!musicFile.exists()) {
+            System.err.println("Music file not found: " + musicFile.getAbsolutePath());
+            return;
+        }
+
+        AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(musicFile);
+        backgroundClip = AudioSystem.getClip();
+        backgroundClip.open(audioInputStream);
+        backgroundClip.loop(Clip.LOOP_CONTINUOUSLY);
+        this.setMusicVolume(68); // Set initial volume to 68%
+        backgroundClip.start();
+    } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+        e.printStackTrace();
+    }
+}
+
+// Method to adjust the volume of the background music
+public void setMusicVolume(float volume) {
+    if (backgroundClip != null && backgroundClip.isOpen()) {
         try {
-            File musicFile = new File("background_music.wav");
-            if (!musicFile.exists()) {
-                System.err.println("Music file not found: " + musicFile.getAbsolutePath());
-                return;
-            }
-
-            AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(musicFile);
-            backgroundClip = AudioSystem.getClip();
-            backgroundClip.open(audioInputStream);
-            backgroundClip.loop(Clip.LOOP_CONTINUOUSLY);
-            this.setMusicVolume(68); // Set initial volume to 68%
-            backgroundClip.start();
-        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
-            e.printStackTrace();
+            FloatControl volumeControl = (FloatControl) backgroundClip.getControl(FloatControl.Type.MASTER_GAIN);
+            float min = volumeControl.getMinimum();
+            float max = volumeControl.getMaximum();
+            float gain = min + (volume / 100) * (max - min); // Map volume (0-100) to gain range
+            volumeControl.setValue(gain);
+            System.out.println("Volume set to: " + volume + " (Gain: " + gain + ")");
+        } catch (IllegalArgumentException e) {
+            System.err.println("Volume control not supported for this audio clip.");
         }
+    } else {
+        System.err.println("Background clip is null or not open.");
     }
-
-    // Method to adjust the volume of the background music
-    public void setMusicVolume(float volume) {
-        if (backgroundClip != null && backgroundClip.isOpen()) {
-            try {
-                FloatControl volumeControl = (FloatControl) backgroundClip.getControl(FloatControl.Type.MASTER_GAIN);
-                float min = volumeControl.getMinimum();
-                float max = volumeControl.getMaximum();
-                float gain = min + (volume / 100) * (max - min); // Map volume (0-100) to gain range
-                volumeControl.setValue(gain);
-                System.out.println("Volume set to: " + volume + " (Gain: " + gain + ")");
-            } catch (IllegalArgumentException e) {
-                System.err.println("Volume control not supported for this audio clip.");
-            }
-        } else {
-            System.err.println("Background clip is null or not open.");
-        }
-    }
+}
 
     public void onPetTypeSelected(String petType, String petString) {
         // Create a new NameInputPanel with the selected pet type

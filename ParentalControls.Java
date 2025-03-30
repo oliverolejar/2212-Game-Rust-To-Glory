@@ -43,7 +43,6 @@ public class ParentalControls {
             pet.setHappiness(100);
             pet.setSleep(100);
             pet.setHealth(100);
-            pet.setDead(false);
             System.out.println("Pet revived successfully!");
         } else {
             System.out.println("Pet is not dead and does not need revival.");

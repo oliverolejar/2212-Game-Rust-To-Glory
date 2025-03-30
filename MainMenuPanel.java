@@ -26,7 +26,7 @@ public class MainMenuPanel extends JPanel {
             "<html><center>"
             + "<h1 style='color:white;'>Rust to Glory</h1>" // White font for the title
             + "<span style='color:white;'>Created by Team 83: Arjun Krishnaty, Oliver Olegir, John Macphie, Max Tallion, Gian Repaso<br>"
-            + "Created Fall 2025 as a part of CS2212 at Western University<br>"
+            + "Created Winter 2025 as a part of CS2212 at Western University<br>"
             + "Music by FASSounds on Pixabay</span><br>"
             + "</center></html>",
             SwingConstants.CENTER

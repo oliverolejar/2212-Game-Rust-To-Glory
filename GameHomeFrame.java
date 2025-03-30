@@ -129,14 +129,70 @@ public class GameHomeFrame extends JPanel {
         //truck interaction menu at the bottom
         JPanel bottomPanel = new JPanel(new GridLayout(1, 7));
 
-        //Button creations
-        JButton FeedButton = new JButton("Feed");
-        JButton DriveButton = new JButton("Drive");
-        JButton WashButton = new JButton("Wash");
-        JButton GiftButton = new JButton("Gift");
-        JButton RestButton = new JButton("Rest");
-        JButton PlayButton = new JButton("Play");
-        JButton MechanicButton = new JButton("Mechanic");
+        JButton FeedButton = new JButton("Feed (F)");
+        JButton DriveButton = new JButton("Drive (D)");
+        JButton WashButton = new JButton("Wash (W)");
+        JButton GiftButton = new JButton("Gift (G)");
+        JButton RestButton = new JButton("Rest (R)");
+        JButton PlayButton = new JButton("Play (P)");
+        JButton MechanicButton = new JButton("Mechanic (M)");
+        
+        // Add keyboard shortcuts for the action buttons
+        FeedButton.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("F"), "feedAction");
+        FeedButton.getActionMap().put("feedAction", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                FeedButton.doClick();
+            }
+        });
+        
+        DriveButton.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("D"), "driveAction");
+        DriveButton.getActionMap().put("driveAction", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                DriveButton.doClick();
+            }
+        });
+        
+        WashButton.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("W"), "washAction");
+        WashButton.getActionMap().put("washAction", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                WashButton.doClick();
+            }
+        });
+        
+        GiftButton.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("G"), "giftAction");
+        GiftButton.getActionMap().put("giftAction", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                GiftButton.doClick();
+            }
+        });
+        
+        RestButton.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("R"), "restAction");
+        RestButton.getActionMap().put("restAction", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                RestButton.doClick();
+            }
+        });
+        
+        PlayButton.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("P"), "playAction");
+        PlayButton.getActionMap().put("playAction", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                PlayButton.doClick();
+            }
+        });
+        
+        MechanicButton.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("M"), "mechanicAction");
+        MechanicButton.getActionMap().put("mechanicAction", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                MechanicButton.doClick();
+            }
+        });
 
         //following button actions use placeholders before statupdate i.e feedbutton should use feed() instead of getfullness
         //LOWER HUNGER ON ALL ACTIONS, MAYBE SLEEP TOO
