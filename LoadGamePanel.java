@@ -48,6 +48,47 @@ public class LoadGamePanel extends JPanel {
         add(backButton, BorderLayout.SOUTH);
     }
 
+    public LoadGamePanel(GameFrame parentFrame, Pet chosenPet) {
+        this.parentFrame = parentFrame;
+
+        // Load the background image
+        backgroundImage = new ImageIcon("images/background.jpg").getImage();
+
+        // Use a BorderLayout with spacing
+        setLayout(new BorderLayout(10, 10));
+        setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        // --------------------------------------------------
+        // Title at the top
+        // --------------------------------------------------
+        JLabel titleLabel = new JLabel("Load Game", SwingConstants.CENTER);
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
+        titleLabel.setForeground(Color.WHITE); // White text for better visibility
+        add(titleLabel, BorderLayout.NORTH);
+
+        // --------------------------------------------------
+        // Main panel to hold each save slot side-by-side
+        // --------------------------------------------------
+        JPanel savesPanel = new JPanel(new GridLayout(1, 3, 20, 0)); // Adjust grid for 3 saves
+        savesPanel.setOpaque(false); // Make the panel transparent
+
+        // Create pets and populate the saves panel
+        Pet[] petSaves = createPets();
+        for (Pet pet : petSaves) {
+            JPanel petPanel = createPetPanel(pet, chosenPet);
+            savesPanel.add(petPanel);
+        }
+
+        add(savesPanel, BorderLayout.CENTER);
+
+        // --------------------------------------------------
+        // Back button at the bottom
+        // --------------------------------------------------
+        JButton backButton = StyleSheet.createStyledButton("Back");
+        backButton.addActionListener(e -> parentFrame.showScreen("MainMenu")); // Navigate back to the main menu
+        add(backButton, BorderLayout.SOUTH);
+    }
+
     // Method to create pets (mock data)
     public Pet[] createPets() {
         Pet[] pets = new Pet[3];
@@ -115,8 +156,68 @@ public class LoadGamePanel extends JPanel {
         // Bottom: Select button
         JButton selectButton = StyleSheet.createStyledButton("Select");
         selectButton.addActionListener(e -> {
-            System.out.println("Selected: " + pet.getPetType());
-            // Handle pet selection logic here
+            // Load the selected pet and switch to the game screen
+            parentFrame.onLoadGameComplete(pet);
+            parentFrame.showScreen("GameHome");
+        });
+        petPanel.add(selectButton, BorderLayout.SOUTH);
+
+        return petPanel;
+    }
+
+    // Method to create a panel for each pet save
+    private JPanel createPetPanel(Pet pet, Pet chosenPet) {
+        JPanel petPanel = new JPanel(new BorderLayout(5, 5));
+        petPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        petPanel.setOpaque(false); // Make the panel transparent
+
+        // Top: Pet icon
+        ImageIcon icon = null;
+        try {
+            String petType = pet.getPetType();
+            String petState = pet.getState();
+            String iconPath = "sprites/" + petType + "_" + petState + ".png"; // Adjust path as needed
+            icon = new ImageIcon(iconPath);
+        } catch (Exception e) {
+            System.err.println("Could not load icon: " + pet.getPetType());
+        }
+        JLabel iconLabel = new JLabel(icon, SwingConstants.CENTER);
+        petPanel.add(iconLabel, BorderLayout.NORTH);
+
+        // Center: Pet stats
+        JPanel infoPanel = new JPanel();
+        infoPanel.setLayout(new BoxLayout(infoPanel, BoxLayout.Y_AXIS));
+        infoPanel.setOpaque(false); // Make the panel transparent
+
+        JLabel saveLabel = new JLabel("Save: " + pet.getName(), SwingConstants.CENTER);
+        saveLabel.setFont(new Font("Arial", Font.BOLD, 16));
+        saveLabel.setForeground(Color.WHITE);
+        saveLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        infoPanel.add(saveLabel);
+
+        JLabel scoreLabel = new JLabel("Score: " + pet.getScore(), SwingConstants.CENTER);
+        scoreLabel.setForeground(Color.WHITE);
+        scoreLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        infoPanel.add(scoreLabel);
+
+        JLabel healthLabel = new JLabel("Health: " + pet.getHealth() + "/100", SwingConstants.CENTER);
+        healthLabel.setForeground(Color.WHITE);
+        healthLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        infoPanel.add(healthLabel);
+
+        JLabel happinessLabel = new JLabel("Happiness: " + pet.getHappiness() + "/100", SwingConstants.CENTER);
+        happinessLabel.setForeground(Color.WHITE);
+        happinessLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        infoPanel.add(happinessLabel);
+
+        petPanel.add(infoPanel, BorderLayout.CENTER);
+
+        // Bottom: Select button
+        JButton selectButton = StyleSheet.createStyledButton("Select");
+        selectButton.addActionListener(e -> {
+            // Load the selected pet and switch to the game screen
+            parentFrame.onLoadGameComplete(chosenPet);
+            parentFrame.showScreen("GameHome");
         });
         petPanel.add(selectButton, BorderLayout.SOUTH);
 

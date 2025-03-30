@@ -31,6 +31,9 @@ public class GameHomeFrame extends JPanel {
         this.command = new Commands(pet);
         setLayout(new BorderLayout());
         this.inventory = new Inventory();
+        this.petToJson = new PetToJson(); // Initialize petToJson
+
+        this.SaveGame();
 
         //Menu buttons located at top of screen
         JPanel topPanel = new JPanel(new FlowLayout());
@@ -237,6 +240,7 @@ public class GameHomeFrame extends JPanel {
     }
 
     private void SaveGame(){
+        System.out.println("Saving game...");
         petToJson.updateJsonPet(pet.getSlot(), pet.getPetType(), pet.getName(), pet.getHealth(), pet.getSleep(), pet.getFullness(), pet.getHappiness(), pet.getState(), pet.getScore());
         
         

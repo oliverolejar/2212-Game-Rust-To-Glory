@@ -90,7 +90,6 @@ public class GameFrame extends JFrame {
     
 
 
-
     // Method to handle the completion of LoadGame
     public void onLoadGameComplete(Pet pet) {
         // Create GameHome and GameHomeFrame dynamically
@@ -109,7 +108,7 @@ public class GameFrame extends JFrame {
         // Create a new Pet object based on the input
         Pet pet = chosen_pet; // This should be the pet chosen in the PetSelectionPanel
 
-        LoadGamePanel loadGamePanel = new LoadGamePanel(this);
+        LoadGamePanel loadGamePanel = new LoadGamePanel(this, pet);
 
         // Add LoadGameFrame to the main panel
         mainPanel.add(loadGamePanel, "LoadGame");
