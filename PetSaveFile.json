@@ -1,7 +1,7 @@
 {
 	"slot1": {
-		"petType":"food_truck",
-		"name":"affa",
+		"petType":"monster_truck",
+		"name":"oeiufnd",
 		"health":100,
 		"sleep":100,
 		"fullness":100,
@@ -21,7 +21,7 @@
 	},
 	"slot3": {
 		"petType":"delivery_truck",
-		"name":"fff",
+		"name":"Ooh",
 		"health":100,
 		"sleep":100,
 		"fullness":100,
@@ -35,7 +35,8 @@
 		"xlDiesel":0,
 		"tireTuneUp":0,
 		"windowCleaning":0,
-		"oilChange":0
+		"oilChange":0,
+		"wrench":0
 	},
 	"inventory2": {
 		"gasoline":0,
@@ -43,7 +44,8 @@
 		"xlDiesel":0,
 		"tireTuneUp":0,
 		"windowCleaning":0,
-		"oilChange":0
+		"oilChange":0,
+		"wrench":0
 	},
 	"inventory3": {
 		"gasoline":0,
@@ -51,6 +53,7 @@
 		"xlDiesel":0,
 		"tireTuneUp":0,
 		"windowCleaning":0,
-		"oilChange":0
+		"oilChange":0,
+		"wrench":0
 	}
 }
