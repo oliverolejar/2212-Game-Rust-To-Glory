@@ -1,4 +1,6 @@
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.File;
 import java.io.IOException;
 import javax.sound.sampled.*;
@@ -17,8 +19,20 @@ public class GameFrame extends JFrame {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(800, 600);
 
+<<<<<<< HEAD
         // Play background music
         //playBackgroundMusic();
+=======
+        // Set the frame to be undecorated and full screen
+        setUndecorated(true);
+
+        // Apply time decay to pets based on time since last login
+        PetDecay timeDecay = new PetDecay();
+        timeDecay.applyTimeDecay();
+        GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
+        gd.setFullScreenWindow(this);
+>>>>>>> 00c2ddf125d72811ed7436b5aba1cff891b47d8a
+
 
         // Create the card layout and the main panel
         cardLayout = new CardLayout();
@@ -56,6 +70,16 @@ public class GameFrame extends JFrame {
         // Show the window
         setLocationRelativeTo(null);
         setVisible(true);
+
+        // Add a window listener to handle window closing
+        this.addWindowListener(new WindowAdapter() {
+        @Override
+        public void windowClosing(WindowEvent e) {
+            // Update the last login time before exit
+            PetDecay petDecay = new PetDecay();
+            petDecay.updateLastLoginTime();
+            }
+        });
     }
 
     // A method to switch to a screen by name
