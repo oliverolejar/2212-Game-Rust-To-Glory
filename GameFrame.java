@@ -16,10 +16,11 @@ public class GameFrame extends JFrame {
     public GameFrame() {
         super("Truck Game");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(800, 600);
 
-        // Play background music
-        //playBackgroundMusic();
+        // Set the frame to be undecorated and full screen
+        setUndecorated(true);
+        GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
+        gd.setFullScreenWindow(this);
 
         // Create the card layout and the main panel
         cardLayout = new CardLayout();
