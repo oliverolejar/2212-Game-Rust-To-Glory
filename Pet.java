@@ -22,15 +22,15 @@ public class Pet {
             fullness = 100;
             happiness = 100;
         } else if ( petType.equals("food_truck") ){
-            health = 90;
+            health = 120;
             sleep = 90;
             fullness = 90;
-            happiness = 90;
+            happiness = 120;
         } else if ( petType.equals("monster_truck") ){
-            health = 80;
-            sleep = 80;
-            fullness = 80;
-            happiness = 80;
+            health = 90;
+            sleep = 120;
+            fullness = 120;
+            happiness = 90;
         }
     }
 
@@ -46,15 +46,15 @@ public class Pet {
             fullness = 100;
             happiness = 100;
         } else if ( petType.equals("food_truck") ){
-            health = 90;
+            health = 120;
             sleep = 90;
             fullness = 90;
-            happiness = 90;
+            happiness = 120;
         } else if ( petType.equals("monster_truck") ){
-            health = 80;
-            sleep = 80;
-            fullness = 80;
-            happiness = 80;
+            health = 90;
+            sleep = 120;
+            fullness = 120;
+            happiness = 90;
         }
     }
 

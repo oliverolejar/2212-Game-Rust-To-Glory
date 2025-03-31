@@ -22,11 +22,11 @@
 	"slot3": {
 		"petType":"monster_truck",
 		"name":"T2",
-		"health":90,
+		"health":100,
 		"sleep":100,
-		"fullness":50,
+		"fullness":100,
 		"happiness":100,
-		"state":"normal",
+		"state":"happy",
 		"playerScore":1000
 	},
 	"inventory1": {
@@ -42,8 +42,8 @@
 		"gasoline":0,
 		"regularDiesel":0,
 		"xlDiesel":1,
-		"tireTuneUp":1,
-		"windowCleaning":0,
+		"tireTuneUp":2,
+		"windowCleaning":1,
 		"oilChange":0,
 		"wrench":0
 	},
@@ -57,11 +57,12 @@
 		"wrench":1
 	},
 	"settings": {
-		"volume":59,
-		"brightness":18
+		"volume":24,
+		"brightness":37
 	},
 	"parentalControls": {
-		"password":Robert,
-		"time restrictions":None
-	}
+		"password":"Robert",
+		"time restrictions":"None"
+	},
+	"lastLogin": "2025-03-31T15:29:21.313884500"
 }

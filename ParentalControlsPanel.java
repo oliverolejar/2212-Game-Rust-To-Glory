@@ -9,12 +9,12 @@ public class ParentalControlsPanel extends JPanel {
     private static final String PARENTAL_CONTROLS_KEY = "parentalControls";
     private String timeRestrictions = "None";
     private static final Font TITLE_FONT = new Font("Arial", Font.BOLD, 18);
-
+    private boolean isAuthenticated = false;
     public ParentalControlsPanel(GameFrame gameFrame, String previousScreen) {
         this.gameFrame = gameFrame;
         this.previousScreen = previousScreen;
         this.petToJson = new PetToJson();
-
+        
         // Load the background image
         backgroundImage = new ImageIcon("images/background.jpg").getImage();
 
@@ -35,6 +35,29 @@ public class ParentalControlsPanel extends JPanel {
         };
         buttonsPanel.setLayout(new GridBagLayout());
         buttonsPanel.setOpaque(false); // Ensure transparency
+        // Check if password exists and prompt for authentication
+        if (!authenticateUser()) {
+            // If authentication fails, show only back button
+            setLayout(new BorderLayout());
+            JButton backButton = new JButton("Back");
+            backButton.addActionListener(e -> {
+                gameFrame.returnFromParentalControls(previousScreen);
+            });
+            
+            JPanel buttonPanel = new JPanel();
+            buttonPanel.setOpaque(false);
+            buttonPanel.add(backButton);
+            
+            add(buttonPanel, BorderLayout.SOUTH);
+            return;
+        }
+        
+        // If authenticated, load existing settings
+        String savedPassword = petToJson.readJsonPassword(PARENTAL_CONTROLS_KEY);
+        timeRestrictions = petToJson.readJsonTimeRestrictions(PARENTAL_CONTROLS_KEY);
+
+        // Set up the main panel with all controls
+        setLayout(new GridLayout(5, 1, 10, 10));
 
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(10, 10, 10, 10);
@@ -95,10 +118,15 @@ public class ParentalControlsPanel extends JPanel {
         JButton changePasswordButton = StyleSheet.createStyledButton("Change Password"); // Styled button
         changePasswordButton.setFont(TITLE_FONT); // Apply title font
         changePasswordButton.addActionListener(e -> {
-            String newPassword = JOptionPane.showInputDialog(this, "Enter new password:");
-            if (newPassword != null && !newPassword.trim().isEmpty()) {
-                petToJson.updateJsonPControls(PARENTAL_CONTROLS_KEY, newPassword, timeRestrictions);
-                JOptionPane.showMessageDialog(this, "Password changed successfully!");
+            String currentPassword = JOptionPane.showInputDialog(this, "Enter current password:");
+            if (currentPassword != null && validatePassword(currentPassword)) {
+                String newPassword = JOptionPane.showInputDialog(this, "Enter new password:");
+                if (newPassword != null && !newPassword.trim().isEmpty()) {
+                    petToJson.updateJsonPControls(PARENTAL_CONTROLS_KEY, newPassword, timeRestrictions);
+                    JOptionPane.showMessageDialog(this, "Password changed successfully!");
+                }
+            } else {
+                JOptionPane.showMessageDialog(this, "Incorrect password!", "Error", JOptionPane.ERROR_MESSAGE);
             }
         });
         gbc.gridx = 0;
@@ -123,6 +151,49 @@ public class ParentalControlsPanel extends JPanel {
         mainGbc.gridx = 0;
         mainGbc.gridy = 0;
         add(buttonsPanel, mainGbc);
+    }
+
+    /**
+     * Authenticates the user with a password
+     * @return true if authenticated, false otherwise
+     */
+    private boolean authenticateUser() {
+        String savedPassword = petToJson.readJsonPassword(PARENTAL_CONTROLS_KEY);
+        
+        // First-time setup - no password exists yet
+        if (savedPassword == null || savedPassword.isEmpty() || savedPassword.equals("defaultPassword")) {
+            JOptionPane.showMessageDialog(this, 
+                "Welcome to Parental Controls! You'll need to set up a password first.",
+                "First-time Setup", 
+                JOptionPane.INFORMATION_MESSAGE);
+            
+            String newPassword = JOptionPane.showInputDialog(this, "Please create a password:");
+            if (newPassword != null && !newPassword.trim().isEmpty()) {
+                petToJson.updateJsonPControls(PARENTAL_CONTROLS_KEY, newPassword, "None");
+                JOptionPane.showMessageDialog(this, "Password set successfully!");
+                isAuthenticated = true;
+                return true;
+            } else {
+                JOptionPane.showMessageDialog(this, 
+                    "A password is required to use Parental Controls.", 
+                    "Setup Cancelled", 
+                    JOptionPane.WARNING_MESSAGE);
+                return false;
+            }
+        }
+        
+        // Password exists, need to authenticate
+        String enteredPassword = JOptionPane.showInputDialog(this, "Please enter your parental controls password:");
+        if (enteredPassword != null && validatePassword(enteredPassword)) {
+            isAuthenticated = true;
+            return true;
+        } else {
+            JOptionPane.showMessageDialog(this, 
+                "Incorrect password! Access denied.", 
+                "Authentication Failed", 
+                JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
     }
 
     // Validate the entered password

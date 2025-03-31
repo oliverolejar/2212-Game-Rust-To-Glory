@@ -81,8 +81,8 @@ public class PetToJson {
             String updatedpControls = jsonFileStr.replaceAll(       // VERY CAREFULL WHEN EDITING FILE, REMOVING 1 CHARACTER CAN CURRUPT SAVE FUNCTION
                 "\"" + pControls + "\"\\s*:\\s*\\{[^}]*\\}",
                 "\"" + pControls + "\": {\n" +
-                "\t\t\"password\":" + password + ",\n" +
-                "\t\t\"time restrictions\":" + timeRestrictions + "\n" +
+                "\t\t\"password\":\"" + password + "\",\n" +
+                "\t\t\"time restrictions\":\"" + timeRestrictions + "\"\n" +
                 "\t}"
             );
 
@@ -90,6 +90,32 @@ public class PetToJson {
 
         } catch (IOException e){
             // FILL ERROR CASE
+        }
+    }
+
+    public void saveLastLoginTime(String timestamp) {
+    try {
+        jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
+        
+        // Check if lastLogin key already exists
+        if (jsonFileStr.contains("\"lastLogin\"")) {
+            // Replace existing timestamp
+            String updatedJson = jsonFileStr.replaceAll(
+                "\"lastLogin\"\\s*:\\s*\"[^\"]*\"",
+                "\"lastLogin\": \"" + timestamp + "\""
+            );
+            Files.write(Path.of("PetSaveFile.json"), updatedJson.getBytes());
+        } else {
+            // Add new timestamp at the end of the JSON object (before the last })
+            String updatedJson = jsonFileStr.replaceAll(
+                "}\\s*$", 
+                ",\n\t\"lastLogin\": \"" + timestamp + "\"\n}"
+            );
+            Files.write(Path.of("PetSaveFile.json"), updatedJson.getBytes());
+        }
+        
+    } catch (IOException e) {
+        System.err.println("Error saving last login time: " + e.getMessage());
         }
     }
 
@@ -491,4 +517,22 @@ public class PetToJson {
         }
     }
 
+    public String readLastLoginTime() {
+    try {
+        jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
+        
+        // Find the lastLogin timestamp
+        Pattern pattern = Pattern.compile("\"lastLogin\"\\s*:\\s*\"([^\"]+)\"", Pattern.DOTALL);
+        Matcher matcher = pattern.matcher(jsonFileStr);
+        
+        if (matcher.find()) {
+            return matcher.group(1);
+        }
+        
+    } catch (Exception e) {
+        System.err.println("Error reading last login time: " + e.getMessage());
+    }
+    
+    return null;
+    }
 }

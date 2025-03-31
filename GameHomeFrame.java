@@ -28,6 +28,7 @@ public class GameHomeFrame extends JPanel {
     private JLabel truckLabel; // JLabel for the pet sprite
     private Timer bounceTimer; // Timer for bounce animation
     private JPanel centerPanel;
+    private JLabel score;
 
     public GameHomeFrame(GameHome home, GameFrame parent) {
         this.Home = home;
@@ -36,8 +37,8 @@ public class GameHomeFrame extends JPanel {
         setLayout(new BorderLayout());
         this.inventory = home.getGameHomeInv();
         this.command = new Commands(pet, inventory);
-        this.petToJson = new PetToJson();
-
+        this.petToJson = new PetToJson(); // Initialize petToJson
+        score = new JLabel("score: " + pet.getScore());
         backgroundImage = new ImageIcon("images/background.jpg").getImage();
         setLayout(new BorderLayout(20, 20));
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
@@ -108,10 +109,37 @@ public class GameHomeFrame extends JPanel {
 
         //statspanel
         JPanel stats = new JPanel(new GridLayout(8,1)); //extra rows for extra space to make lines smaller
+
+        JPanel scoreP = new JPanel(new BorderLayout());
+        scoreP.add(score);
+        stats.add(scoreP);
+        //stats.add(new JPanel()); //spacer
+        //sets progress bars
+        //HealthB = new JProgressBar(0, 100);
+        //HungerB = new JProgressBar(0, 100);
+        //HappyB = new JProgressBar(0, 100);
+        //SleepB = new JProgressBar(0, 100);
+
+        if (pet.getPetType() == "delivery_truck"){
+            HealthB = new JProgressBar(0, 100);
+            HungerB = new JProgressBar(0, 100);
+            HappyB = new JProgressBar(0, 100);
+            SleepB = new JProgressBar(0, 100);
+        } else if (pet.getPetType() == "food_truck"){
+            HealthB = new JProgressBar(0, 120);
+            HungerB = new JProgressBar(0, 120);
+            HappyB = new JProgressBar(0, 90);
+            SleepB = new JProgressBar(0, 90);
+        } else if (pet.getPetType() == "monster_truck"){
+            HealthB = new JProgressBar(0, 90);
+            HungerB = new JProgressBar(0, 90);
+            HappyB = new JProgressBar(0, 120);
+            SleepB = new JProgressBar(0, 120);
+        }
+
         //Health
         JPanel healthP = new JPanel(new BorderLayout());
         JLabel healthL = new JLabel("Health");
-        HealthB = new JProgressBar(0, 100);
         HealthB.setValue(Home.HealthBar());
         HealthB.setForeground(Color.RED);
         HealthB.setPreferredSize(new Dimension(150, 5));
@@ -125,7 +153,6 @@ public class GameHomeFrame extends JPanel {
         //Hunger
         JPanel HungerP = new JPanel(new BorderLayout());
         JLabel HungerL = new JLabel("Hunger");
-        HungerB = new JProgressBar(0, 100);
         HungerB.setValue(Home.HungerBar());
         HungerB.setForeground(Color.ORANGE);
         HungerB.setPreferredSize(new Dimension(150, 5));
@@ -138,7 +165,6 @@ public class GameHomeFrame extends JPanel {
         //Happy
         JPanel HappyP = new JPanel(new BorderLayout());
         JLabel HappyL = new JLabel("Happy");
-        HappyB = new JProgressBar(0, 100);
         HappyB.setValue(Home.HappinessBar());
         HappyB.setForeground(Color.GREEN);
         HappyB.setPreferredSize(new Dimension(150,5));
@@ -151,7 +177,6 @@ public class GameHomeFrame extends JPanel {
         //Sleep
         JPanel SleepP = new JPanel(new BorderLayout());
         JLabel SleepL = new JLabel("Sleep");
-        SleepB = new JProgressBar(0, 100);
         SleepB.setValue(Home.SleepBar());
         SleepB.setForeground(Color.BLUE);
         SleepB.setPreferredSize(new Dimension(150, 5));
@@ -160,7 +185,7 @@ public class GameHomeFrame extends JPanel {
         stats.add(SleepP);
         
 
-        stats.add(new JPanel()); //spacer
+        
 
         
         add(stats, BorderLayout.WEST);
@@ -244,6 +269,7 @@ public class GameHomeFrame extends JPanel {
                 updateStats(stats, pet.getHappiness(), 3);
                 updateStats(stats, pet.getSleep(), 4);
                 updateTruckImage();
+                score.setText("score: " + pet.getScore());
             } 
         }); //get fullness placeholder for feed command
         DriveButton.addActionListener(new ActionListener(){ //multi action function
@@ -256,6 +282,7 @@ public class GameHomeFrame extends JPanel {
                 updateStats(stats, pet.getHappiness(), 3);
                 updateStats(stats, pet.getSleep(), 4);
                 updateTruckImage();
+                score.setText("score: " + pet.getScore());
             } 
         });
         WashButton.addActionListener(new ActionListener(){ //multi action function
@@ -269,6 +296,7 @@ public class GameHomeFrame extends JPanel {
                 updateStats(stats, pet.getHappiness(), 3);
                 updateStats(stats, pet.getSleep(), 4);
                 updateTruckImage();
+                score.setText("score: " + pet.getScore());
             } 
         });
         GiftButton.addActionListener(new ActionListener(){ //multi action function
@@ -282,6 +310,7 @@ public class GameHomeFrame extends JPanel {
                 updateStats(stats, pet.getHappiness(), 3);
                 updateStats(stats, pet.getSleep(), 4);
                 updateTruckImage();
+                score.setText("score: " + pet.getScore());
             } 
         });
         RestButton.addActionListener(new ActionListener(){ //multi action function
@@ -295,6 +324,7 @@ public class GameHomeFrame extends JPanel {
                 updateStats(stats, pet.getHappiness(), 3);
                 updateStats(stats, pet.getSleep(), 4);
                 updateTruckImage();
+                score.setText("score: " + pet.getScore());
             } 
         });
         PlayButton.addActionListener(new ActionListener(){ //multi action function
@@ -308,6 +338,7 @@ public class GameHomeFrame extends JPanel {
                 updateStats(stats, pet.getHappiness(), 3);
                 updateStats(stats, pet.getSleep(), 4);
                 updateTruckImage();
+                score.setText("score: " + pet.getScore());
             } 
         });
         MechanicButton.addActionListener(new ActionListener(){ //multi action function
@@ -321,6 +352,7 @@ public class GameHomeFrame extends JPanel {
                 updateStats(stats, pet.getHappiness(), 3);
                 updateStats(stats, pet.getSleep(), 4);
                 updateTruckImage();
+                score.setText("score: " + pet.getScore());
             } 
         });
      

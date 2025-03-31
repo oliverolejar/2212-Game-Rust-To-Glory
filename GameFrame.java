@@ -1,9 +1,10 @@
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.File;
 import java.io.IOException;
 import javax.sound.sampled.*;
 import javax.swing.*;
-
 
 public class GameFrame extends JFrame {
 
@@ -16,6 +17,7 @@ public class GameFrame extends JFrame {
     public GameFrame() {
         super("Truck Game");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setSize(800, 600);
 
         // Set the size of the window to match the screen dimensions
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -23,6 +25,15 @@ public class GameFrame extends JFrame {
 
         // Allow the window to be resizable and keep the title bar
         setResizable(true);
+=
+        // Set the frame to be undecorated and full screen
+        setUndecorated(true);
+
+        // Apply time decay to pets based on time since last login
+        PetDecay timeDecay = new PetDecay();
+        timeDecay.applyTimeDecay();
+        GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
+        gd.setFullScreenWindow(this);
 
         // Create the card layout and the main panel
         cardLayout = new CardLayout();
@@ -34,6 +45,7 @@ public class GameFrame extends JFrame {
         SettingsPanel settingsPanel = new SettingsPanel(this);
 
         // NameInputPanel will be created dynamically when needed
+        // ... add more panels like SettingsPanel, GamePanel, etc.
         TutorialPanel tutorialPanel = new TutorialPanel(this);
         NameInputPanel nameInputPanel = new NameInputPanel(this, "","");
         LoadGamePanel loadGamePanel = new LoadGamePanel(this);
@@ -59,6 +71,16 @@ public class GameFrame extends JFrame {
         // Show the window
         setLocationRelativeTo(null);
         setVisible(true);
+
+        // Add a window listener to handle window closing
+        this.addWindowListener(new WindowAdapter() {
+        @Override
+        public void windowClosing(WindowEvent e) {
+            // Update the last login time before exit
+            PetDecay petDecay = new PetDecay();
+            petDecay.updateLastLoginTime();
+            }
+        });
     }
 
     // A method to switch to a screen by name
@@ -66,9 +88,9 @@ public class GameFrame extends JFrame {
         cardLayout.show(mainPanel, screenName);
     }
 
-    public void showCommandsPanel(Pet pet, Inventory inventory) {
+    public void showCommandsPanel(Pet pet) {
     // Create Commands object and assign the pet
-    Commands commands = new Commands(pet, inventory);
+    Commands commands = new Commands(pet);
     commands.pet = pet;
     
     // Check if CommandsPanel already exists
@@ -167,28 +189,6 @@ public void setMusicVolume(float volume) {
         System.err.println("Background clip is null or not open.");
     }
 }
-    public void showParentalControls(String previousScreen) {
-    // Create a new ParentalControlsPanel without a Pet parameter
-    ParentalControlsPanel parentalControlsPanel = new ParentalControlsPanel(this, previousScreen);
-    
-    // Remove any existing panel
-    for (Component comp : mainPanel.getComponents()) {
-        if (comp instanceof ParentalControlsPanel) {
-            mainPanel.remove(comp);
-            break;
-        }
-    }
-    
-    // Add the new panel
-    mainPanel.add(parentalControlsPanel, "ParentalControls");
-    
-    // Show the ParentalControls screen
-    showScreen("ParentalControls");
-}
-    public void returnFromParentalControls(String previousScreen) {
-    // This method shows the previous screen after returning from parental controls
-        showScreen(previousScreen);
-    }
 
     public void onPetTypeSelected(String petType, String petString) {
         // Create a new NameInputPanel with the selected pet type
