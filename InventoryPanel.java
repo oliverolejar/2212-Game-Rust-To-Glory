@@ -97,8 +97,8 @@ public class InventoryPanel extends JPanel {
         iconLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         itemPanel.add(iconLabel);
 
-        // Text label
-        JLabel nameLabel = new JLabel(itemName + " x" + count, SwingConstants.CENTER);
+        // Text label with HTML for word wrapping
+        JLabel nameLabel = new JLabel("<html><div style='text-align: center;'>" + itemName + " x" + count + "</div></html>", SwingConstants.CENTER);
         nameLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         itemPanel.add(nameLabel);
 

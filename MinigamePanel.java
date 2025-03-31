@@ -156,28 +156,33 @@ public class MinigamePanel extends JPanel {
     private void rewardWinner() {
         // Generate a reward message
         StringBuilder rewardMessage = new StringBuilder("YOU WIN\nCongratulations!\n\nRewards:\n");
-    
+
         // List of possible items
         String[] foodItems = {"Diesel", "Gasoline", "XL Diesel"};
         String[] giftItems = {"Tire Tune-up", "Window Cleaning", "Oil Change"};
-    
+
         Random random = new Random();
-    
+
         // Add 2 random items to the inventory
         for (int i = 0; i < 2; i++) {
-            if (random.nextBoolean()) {
+            int rewardType = random.nextInt(3); // 0 = food, 1 = gift, 2 = wrench
+            if (rewardType == 0) {
                 // Add a random food item
                 String food = foodItems[random.nextInt(foodItems.length)];
                 inventory.addFoodItem(food);
                 rewardMessage.append(food).append("\n");
-            } else {
+            } else if (rewardType == 1) {
                 // Add a random gift item
                 String gift = giftItems[random.nextInt(giftItems.length)];
                 inventory.addGiftItem(gift);
                 rewardMessage.append(gift).append("\n");
+            } else {
+                // Add a wrench
+                inventory.addWrench();
+                rewardMessage.append("Wrench").append("\n");
             }
         }
-    
+
         // Show the reward message
         JOptionPane.showMessageDialog(
             this,
@@ -185,7 +190,7 @@ public class MinigamePanel extends JPanel {
             "Winner!",
             JOptionPane.INFORMATION_MESSAGE
         );
-    
+
         // Navigate back to GameHomeFrame
         parentFrame.showScreen("GameHome");
     }
