@@ -23,14 +23,16 @@ public class NameInputPanel extends JPanel {
         JLabel topLabel = new JLabel(topText, SwingConstants.CENTER);
         topLabel.setFont(new Font("Arial", Font.BOLD, 24));
         topLabel.setForeground(Color.WHITE); // White text for better visibility
+        topLabel.setFont(StyleSheet.getPressStartFont(24f));
+        topLabel.setBackground(new Color(0, 0, 0, 150));
+        topLabel.setOpaque(false); // White text for better visibility
         add(topLabel, BorderLayout.NORTH);
 
         // --------------------------------------------------
         // Center: A bordered panel with the truck icon
         // --------------------------------------------------
-        JPanel iconPanel = new JPanel(new GridBagLayout());
-        iconPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2)); // Thick black border
-        iconPanel.setOpaque(false); // Make the panel transparent
+        JPanel iconPanel = StyleSheet.createTransparentPanelWithBorder(Color.BLACK, 2); // Styled panel with black border
+        iconPanel.setLayout(new GridBagLayout()); // Set layout for centering
 
         // Optionally load a specific icon based on chosenPet
         ImageIcon truckIcon = null;
@@ -68,9 +70,11 @@ public class NameInputPanel extends JPanel {
         JPanel bottomPanel = new JPanel();
         bottomPanel.setLayout(new BoxLayout(bottomPanel, BoxLayout.Y_AXIS));
         bottomPanel.setOpaque(false); // Make the panel transparent
+        
+        
 
         // 1) Label for instructions
-        JLabel instructionLabel = new JLabel("Input your new pet's name!");
+        JLabel instructionLabel = StyleSheet.createStyledLabel("Input your new pet's name!", 16f, Color.WHITE);
         instructionLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         instructionLabel.setFont(new Font("Arial", Font.PLAIN, 14));
         instructionLabel.setForeground(Color.WHITE); // White text for better visibility

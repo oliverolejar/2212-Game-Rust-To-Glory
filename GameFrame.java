@@ -17,10 +17,12 @@ public class GameFrame extends JFrame {
         super("Truck Game");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
-        // Set the frame to be undecorated and full screen
-        setUndecorated(true);
-        GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
-        gd.setFullScreenWindow(this);
+        // Set the size of the window to match the screen dimensions
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        setSize(screenSize.width, screenSize.height);
+
+        // Allow the window to be resizable and keep the title bar
+        setResizable(true);
 
         // Create the card layout and the main panel
         cardLayout = new CardLayout();
@@ -121,16 +123,12 @@ public void openingLoadgame(){
     public void onNameInputComplete(Pet chosen_pet) {
         // Create a new Pet object based on the input
         Pet pet = chosen_pet; // This should be the pet chosen in the PetSelectionPanel
-        System.out.println("Pet created: " + pet);
         LoadGamePanel loadGamePanel = new LoadGamePanel(this, pet);
-        System.out.println("LoadGamePanel created:");
 
         // Add LoadGameFrame to the main panel
         mainPanel.add(loadGamePanel, "LoadGame");
-        System.out.println("LoadGameFrame added to main panel");
         // Show the LoadGame screen
         showScreen("LoadGame");
-        System.out.println("LoadGame screen shown");
     }
 
 private void playBackgroundMusic() {

@@ -8,6 +8,7 @@ public class ParentalControlsPanel extends JPanel {
     private PetToJson petToJson;
     private static final String PARENTAL_CONTROLS_KEY = "parentalControls";
     private String timeRestrictions = "None";
+    private static final Font TITLE_FONT = new Font("Arial", Font.BOLD, 18);
 
     public ParentalControlsPanel(GameFrame gameFrame, String previousScreen) {
         this.gameFrame = gameFrame;
@@ -17,15 +18,31 @@ public class ParentalControlsPanel extends JPanel {
         // Load the background image
         backgroundImage = new ImageIcon("images/background.jpg").getImage();
 
-        
         // Load existing settings if available
         String savedPassword = petToJson.readJsonPassword(PARENTAL_CONTROLS_KEY);
         timeRestrictions = petToJson.readJsonTimeRestrictions(PARENTAL_CONTROLS_KEY);
 
-        setLayout(new GridLayout(5, 1, 10, 10));
+        // Transparent Panel for Buttons
+        JPanel buttonsPanel = new JPanel() {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                Graphics2D g2d = (Graphics2D) g.create();
+                g2d.setColor(new Color(0, 0, 0, 128)); // Black with 50% transparency
+                g2d.fillRect(0, 0, getWidth(), getHeight());
+                g2d.dispose();
+            }
+        };
+        buttonsPanel.setLayout(new GridBagLayout());
+        buttonsPanel.setOpaque(false); // Ensure transparency
 
-        // Time Restrictions
-        JButton timeRestrictionsButton = new JButton("Set Time Restrictions");
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(10, 10, 10, 10);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+
+        // Time Restrictions Button
+        JButton timeRestrictionsButton = StyleSheet.createStyledButton("Set Time Restrictions"); // Styled button
+        timeRestrictionsButton.setFont(TITLE_FONT); // Apply title font
         timeRestrictionsButton.addActionListener(e -> {
             String restrictions = JOptionPane.showInputDialog(this, "Enter time restrictions:", timeRestrictions);
             if (restrictions != null && !restrictions.trim().isEmpty()) {
@@ -34,16 +51,24 @@ public class ParentalControlsPanel extends JPanel {
                 JOptionPane.showMessageDialog(this, "Time restrictions set!");
             }
         });
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        buttonsPanel.add(timeRestrictionsButton, gbc);
 
-        // Usage Statistics
-        JButton usageStatisticsButton = new JButton("View Usage Statistics");
+        // Usage Statistics Button
+        JButton usageStatisticsButton = StyleSheet.createStyledButton("View Usage Statistics"); // Styled button
+        usageStatisticsButton.setFont(TITLE_FONT); // Apply title font
         usageStatisticsButton.addActionListener(e -> {
             String stats = getUsageStatistics();
             JOptionPane.showMessageDialog(this, stats);
         });
+        gbc.gridx = 0;
+        gbc.gridy = 1;
+        buttonsPanel.add(usageStatisticsButton, gbc);
 
-        // Pet Revival button (now separated from pet object)
-        JButton petRevivalButton = new JButton("Revive Pet");
+        // Pet Revival Button
+        JButton petRevivalButton = StyleSheet.createStyledButton("Revive Pet"); // Styled button
+        petRevivalButton.setFont(TITLE_FONT); // Apply title font
         petRevivalButton.addActionListener(e -> {
             // Show a dialog to select a pet slot to revive
             String[] options = {"Slot 1", "Slot 2", "Slot 3"};
@@ -62,9 +87,13 @@ public class ParentalControlsPanel extends JPanel {
                 JOptionPane.showMessageDialog(this, "Pet in " + options[slotIndex] + " revived successfully!");
             }
         });
+        gbc.gridx = 0;
+        gbc.gridy = 2;
+        buttonsPanel.add(petRevivalButton, gbc);
 
-        // Password Management
-        JButton changePasswordButton = new JButton("Change Password");
+        // Password Management Button
+        JButton changePasswordButton = StyleSheet.createStyledButton("Change Password"); // Styled button
+        changePasswordButton.setFont(TITLE_FONT); // Apply title font
         changePasswordButton.addActionListener(e -> {
             String newPassword = JOptionPane.showInputDialog(this, "Enter new password:");
             if (newPassword != null && !newPassword.trim().isEmpty()) {
@@ -72,19 +101,28 @@ public class ParentalControlsPanel extends JPanel {
                 JOptionPane.showMessageDialog(this, "Password changed successfully!");
             }
         });
+        gbc.gridx = 0;
+        gbc.gridy = 3;
+        buttonsPanel.add(changePasswordButton, gbc);
 
         // Back Button
-        JButton backButton = new JButton("Back");
+        JButton backButton = StyleSheet.createStyledButton("Back"); // Styled button
+        backButton.setFont(TITLE_FONT); // Apply title font
         backButton.addActionListener(e -> {
             gameFrame.returnFromParentalControls(previousScreen);
         });
+        gbc.gridx = 0;
+        gbc.gridy = 4;
+        buttonsPanel.add(backButton, gbc);
 
-        // Add buttons to the panel
-        add(timeRestrictionsButton);
-        add(usageStatisticsButton);
-        add(petRevivalButton);
-        add(changePasswordButton);
-        add(backButton);
+        // Add the buttons panel to the main layout
+        setLayout(new GridBagLayout());
+        GridBagConstraints mainGbc = new GridBagConstraints();
+        mainGbc.insets = new Insets(10, 10, 10, 10);
+        mainGbc.fill = GridBagConstraints.BOTH;
+        mainGbc.gridx = 0;
+        mainGbc.gridy = 0;
+        add(buttonsPanel, mainGbc);
     }
 
     // Validate the entered password
