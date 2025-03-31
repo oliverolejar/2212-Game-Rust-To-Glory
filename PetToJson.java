@@ -55,6 +55,25 @@ public class PetToJson {
         }
     }
 
+    public void updateJsonSettings(String settings, int volume, int brightness){
+        try {
+            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
+
+            String updatedSettings = jsonFileStr.replaceAll(       // VERY CAREFULL WHEN EDITING FILE, REMOVING 1 CHARACTER CAN CURRUPT SAVE FUNCTION
+                "\"" + settings + "\"\\s*:\\s*\\{[^}]*\\}",
+                "\"" + settings + "\": {\n" +
+                "\t\t\"volume\":" + volume + ",\n" +
+                "\t\t\"brightness\":" + brightness + "\n" +
+                "\t}"
+            );
+
+            Files.write(Path.of("PetSaveFile.json"), updatedSettings.getBytes());
+
+        } catch (IOException e){
+            // FILL ERROR CASE
+        }
+    }
+
     public String readJsonPetType(String slot){
         try {
             jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
@@ -354,6 +373,48 @@ public class PetToJson {
             jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
 
             String locateStr = "\"" + inventory + "\"\\s*:\\s*\\{.*?\"wrench\"\\s*:\\s*(-?\\d+).*?\\}";
+            Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
+            Matcher matcher = pattern.matcher(jsonFileStr);
+    
+            if (matcher.find()) {
+                return Integer.parseInt(matcher.group(1)); 
+            } else {
+                // Fill case
+                return -1;
+            }
+
+        } catch (Exception e) {
+            // TODO: handle exception
+            return -1;
+        }
+    }
+
+    public int readJsonVolume(String settings){
+        try {
+            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
+
+            String locateStr = "\"" + settings + "\"\\s*:\\s*\\{.*?\"volume\"\\s*:\\s*(-?\\d+).*?\\}";
+            Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
+            Matcher matcher = pattern.matcher(jsonFileStr);
+    
+            if (matcher.find()) {
+                return Integer.parseInt(matcher.group(1)); 
+            } else {
+                // Fill case
+                return -1;
+            }
+
+        } catch (Exception e) {
+            // TODO: handle exception
+            return -1;
+        }
+    }
+
+    public int readJsonBrightness(String settings){
+        try {
+            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
+
+            String locateStr = "\"" + settings + "\"\\s*:\\s*\\{.*?\"brightness\"\\s*:\\s*(-?\\d+).*?\\}";
             Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
             Matcher matcher = pattern.matcher(jsonFileStr);
     

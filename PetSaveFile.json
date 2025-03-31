@@ -55,5 +55,9 @@
 		"windowCleaning":1,
 		"oilChange":2,
 		"wrench":1
+	},
+	"settings": {
+		"volume":59,
+		"brightness":18
 	}
 }

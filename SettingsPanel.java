@@ -7,6 +7,12 @@ public class SettingsPanel extends JPanel {
     private Image backgroundImage;
 
     public SettingsPanel(GameFrame gameFrame) {
+
+        // Load previously saved settings
+        PetToJson petToJson = new PetToJson();
+        volume = petToJson.readJsonVolume("settings");
+        brightness = petToJson.readJsonBrightness("settings");
+
         // Load the background image
         backgroundImage = new ImageIcon("images/background.jpg").getImage();
 
@@ -45,7 +51,7 @@ public class SettingsPanel extends JPanel {
         slidersGbc.gridy = 0;
         slidersPanel.add(volumeLabel, slidersGbc);
 
-        JSlider volumeSlider = new JSlider(0, 100, 50);
+        JSlider volumeSlider = new JSlider(0, 100, volume);
         volumeSlider.addChangeListener(e -> {
             volume = volumeSlider.getValue();
             gameFrame.setMusicVolume(volume); // Adjust the background music volume
@@ -63,7 +69,7 @@ public class SettingsPanel extends JPanel {
         slidersGbc.gridy = 1;
         slidersPanel.add(brightnessLabel, slidersGbc);
 
-        JSlider brightnessSlider = new JSlider(0, 100, 50);
+        JSlider brightnessSlider = new JSlider(0, 100, brightness);
         brightnessSlider.addChangeListener(e -> brightness = brightnessSlider.getValue());
         slidersGbc.gridx = 1;
         slidersGbc.gridy = 1;
@@ -79,7 +85,10 @@ public class SettingsPanel extends JPanel {
         // Save Button
         // --------------------------------------------------
         JButton saveButton = StyleSheet.createStyledButton("Save");
-        saveButton.addActionListener(e -> JOptionPane.showMessageDialog(null, "Settings saved!"));
+        saveButton.addActionListener(e -> {
+            petToJson.updateJsonSettings("settings", volume, brightness);
+            JOptionPane.showMessageDialog(null, "Settings saved!");
+        });
         gbc.gridx = 0;
         gbc.gridy = 1;
         gbc.gridwidth = 1;
