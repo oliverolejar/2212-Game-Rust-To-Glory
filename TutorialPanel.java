@@ -14,7 +14,7 @@ public class TutorialPanel extends JPanel {
     private String[] tutorialSteps = {
         "<html><h2>Welcome to Rust To Glory!</h2>"
       + "<p>In this game, you care for your truck pet. Choose from three types:</p>"
-      + "<ul><li>Delivery Truck</li><li>Tow Truck</li><li>Monster Truck</li></ul></html>",
+      + "<ul><li>Delivery Truck</li><li>Food Truck</li><li>Monster Truck</li></ul></html>",
         
         "<html><h2>Getting Started</h2>"
       + "<p>From the Main Menu, you can start a new Truck Journey, load a saved game, "
