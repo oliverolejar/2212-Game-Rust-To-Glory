@@ -120,7 +120,7 @@ public class GameHomeFrame extends JPanel {
         HealthB = new JProgressBar(0, 100);
         HealthB.setValue(Home.HealthBar());
         HealthB.setForeground(Color.RED);
-        HealthB.setPreferredSize(new Dimension(100, 5));
+        HealthB.setPreferredSize(new Dimension(150, 5));
         healthP.add(healthL, BorderLayout.NORTH);
         healthP.add(HealthB, BorderLayout.CENTER);
         stats.add(healthP);
@@ -155,7 +155,7 @@ public class GameHomeFrame extends JPanel {
 
         //Sleep
         JPanel SleepP = new JPanel(new BorderLayout());
-        JLabel SleepL = new JLabel("Happy");
+        JLabel SleepL = new JLabel("Sleep");
         JProgressBar SleepB = new JProgressBar(0, 100);
         SleepB.setValue(Home.SleepBar());
         SleepB.setForeground(Color.BLUE);
@@ -238,8 +238,6 @@ public class GameHomeFrame extends JPanel {
             }
         });
 
-        //following button actions use placeholders before statupdate i.e feedbutton should use feed() instead of getfullness
-        //LOWER HUNGER ON ALL ACTIONS, MAYBE SLEEP TOO
         //buttion actions
         FeedButton.addActionListener(new ActionListener(){ //multi action function
             @Override

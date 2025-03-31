@@ -176,6 +176,7 @@ public class Commands {
                 pet.setHappiness(pet.getHappiness() + 20);
             }
             pet.setFullness(pet.getFullness() - 15);
+            pet.setSleep(pet.getSleep() + 15);
 
         } else if (type == 2){
             if (pet.getHealth() + 30 > 100){
@@ -189,6 +190,7 @@ public class Commands {
                 pet.setHappiness(pet.getHappiness() + 30);
             }
             pet.setFullness(pet.getFullness() - 20);
+            pet.setSleep(pet.getSleep() - 20);
 
         } else if (type == 3){
             if (pet.getHealth() + 10 > 100){
@@ -202,6 +204,7 @@ public class Commands {
                 pet.setHappiness(pet.getHappiness() + 10);
             }
             pet.setFullness(pet.getFullness() - 10);
+            pet.setSleep(pet.getSleep() - 10);
 
         }
     }
