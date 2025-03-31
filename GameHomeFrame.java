@@ -115,10 +115,33 @@ public class GameHomeFrame extends JPanel {
 
         //statspanel
         JPanel stats = new JPanel(new GridLayout(8,1)); //extra rows for extra space to make lines smaller
+
+        //sets progress bars
+        //HealthB = new JProgressBar(0, 100);
+        //HungerB = new JProgressBar(0, 100);
+        //HappyB = new JProgressBar(0, 100);
+        //SleepB = new JProgressBar(0, 100);
+
+        if (pet.getPetType() == "delivery_truck"){
+            HealthB = new JProgressBar(0, 100);
+            HungerB = new JProgressBar(0, 100);
+            HappyB = new JProgressBar(0, 100);
+            SleepB = new JProgressBar(0, 100);
+        } else if (pet.getPetType() == "food_truck"){
+            HealthB = new JProgressBar(0, 120);
+            HungerB = new JProgressBar(0, 120);
+            HappyB = new JProgressBar(0, 90);
+            SleepB = new JProgressBar(0, 90);
+        } else if (pet.getPetType() == "monster_truck"){
+            HealthB = new JProgressBar(0, 90);
+            HungerB = new JProgressBar(0, 90);
+            HappyB = new JProgressBar(0, 120);
+            SleepB = new JProgressBar(0, 120);
+        }
+
         //Health
         JPanel healthP = new JPanel(new BorderLayout());
         JLabel healthL = new JLabel("Health");
-        HealthB = new JProgressBar(0, 100);
         HealthB.setValue(Home.HealthBar());
         HealthB.setForeground(Color.RED);
         HealthB.setPreferredSize(new Dimension(150, 5));
@@ -132,7 +155,6 @@ public class GameHomeFrame extends JPanel {
         //Hunger
         JPanel HungerP = new JPanel(new BorderLayout());
         JLabel HungerL = new JLabel("Hunger");
-        HungerB = new JProgressBar(0, 100);
         HungerB.setValue(Home.HungerBar());
         HungerB.setForeground(Color.ORANGE);
         HungerB.setPreferredSize(new Dimension(150, 5));
@@ -145,7 +167,6 @@ public class GameHomeFrame extends JPanel {
         //Happy
         JPanel HappyP = new JPanel(new BorderLayout());
         JLabel HappyL = new JLabel("Happy");
-        HappyB = new JProgressBar(0, 100);
         HappyB.setValue(Home.HappinessBar());
         HappyB.setForeground(Color.GREEN);
         HappyB.setPreferredSize(new Dimension(150,5));
@@ -158,7 +179,6 @@ public class GameHomeFrame extends JPanel {
         //Sleep
         JPanel SleepP = new JPanel(new BorderLayout());
         JLabel SleepL = new JLabel("Sleep");
-        SleepB = new JProgressBar(0, 100);
         SleepB.setValue(Home.SleepBar());
         SleepB.setForeground(Color.BLUE);
         SleepB.setPreferredSize(new Dimension(150, 5));
