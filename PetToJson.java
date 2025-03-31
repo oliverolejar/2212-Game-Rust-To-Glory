@@ -1,5 +1,5 @@
-import java.nio.file.*;
 import java.io.IOException;
+import java.nio.file.*;
 import java.util.regex.*;
 
 public class PetToJson {
@@ -68,6 +68,25 @@ public class PetToJson {
             );
 
             Files.write(Path.of("PetSaveFile.json"), updatedSettings.getBytes());
+
+        } catch (IOException e){
+            // FILL ERROR CASE
+        }
+    }
+
+    public void updateJsonPControls(String pControls,String password, String timeRestrictions){
+        try {
+            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
+
+            String updatedpControls = jsonFileStr.replaceAll(       // VERY CAREFULL WHEN EDITING FILE, REMOVING 1 CHARACTER CAN CURRUPT SAVE FUNCTION
+                "\"" + pControls + "\"\\s*:\\s*\\{[^}]*\\}",
+                "\"" + pControls + "\": {\n" +
+                "\t\t\"password\":" + password + ",\n" +
+                "\t\t\"time restrictions\":" + timeRestrictions + "\n" +
+                "\t}"
+            );
+
+            Files.write(Path.of("PetSaveFile.json"), updatedpControls.getBytes());
 
         } catch (IOException e){
             // FILL ERROR CASE
@@ -428,6 +447,47 @@ public class PetToJson {
         } catch (Exception e) {
             // TODO: handle exception
             return -1;
+        }
+    }
+    public String readJsonPassword(String pControls) {
+    try {
+        jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
+
+        String locateStr = "\"" + pControls + "\"\\s*:\\s*\\{.*?\"password\"\\s*:\\s*\"([^\"]+)\".*?\\}";
+        Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
+        Matcher matcher = pattern.matcher(jsonFileStr);
+
+        if (matcher.find()) {
+            return matcher.group(1); 
+        } else {
+            // Default password if not found
+            return "defaultPassword";
+        }
+
+    } catch (Exception e) {
+        // Return default on error
+        return "defaultPassword";
+    }
+}
+
+    public String readJsonTimeRestrictions(String pControls) {
+        try {
+            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
+
+            String locateStr = "\"" + pControls + "\"\\s*:\\s*\\{.*?\"timeRestrictions\"\\s*:\\s*\"([^\"]+)\".*?\\}";
+            Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
+            Matcher matcher = pattern.matcher(jsonFileStr);
+
+            if (matcher.find()) {
+                return matcher.group(1); 
+            } else {
+                // Default if not found
+                return "None";
+            }
+
+        } catch (Exception e) {
+            // Return default on error
+            return "None";
         }
     }
 

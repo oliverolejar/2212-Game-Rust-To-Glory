@@ -4,6 +4,7 @@ import java.io.IOException;
 import javax.sound.sampled.*;
 import javax.swing.*;
 
+
 public class GameFrame extends JFrame {
 
     private CardLayout cardLayout;
@@ -167,6 +168,28 @@ public void setMusicVolume(float volume) {
         System.err.println("Background clip is null or not open.");
     }
 }
+    public void showParentalControls(String previousScreen) {
+    // Create a new ParentalControlsPanel without a Pet parameter
+    ParentalControlsPanel parentalControlsPanel = new ParentalControlsPanel(this, previousScreen);
+    
+    // Remove any existing panel
+    for (Component comp : mainPanel.getComponents()) {
+        if (comp instanceof ParentalControlsPanel) {
+            mainPanel.remove(comp);
+            break;
+        }
+    }
+    
+    // Add the new panel
+    mainPanel.add(parentalControlsPanel, "ParentalControls");
+    
+    // Show the ParentalControls screen
+    showScreen("ParentalControls");
+}
+    public void returnFromParentalControls(String previousScreen) {
+    // This method shows the previous screen after returning from parental controls
+        showScreen(previousScreen);
+    }
 
     public void onPetTypeSelected(String petType, String petString) {
         // Create a new NameInputPanel with the selected pet type
