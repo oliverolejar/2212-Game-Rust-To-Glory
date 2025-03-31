@@ -30,7 +30,6 @@ public class StyleSheet {
         return new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
-                super.paintComponent(g);
                 Graphics2D g2d = (Graphics2D) g.create();
                 g2d.setColor(new Color(0, 0, 0, 128)); // Black with 50% transparency
                 g2d.fillRect(0, 0, getWidth(), getHeight());

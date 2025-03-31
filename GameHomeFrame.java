@@ -33,9 +33,9 @@ public class GameHomeFrame extends JPanel {
         this.Home = home;
         this.parentframe = parent; 
         this.pet = Home.getPet();
-        this.command = new Commands(pet);
         setLayout(new BorderLayout());
         this.inventory = home.getGameHomeInv();
+        this.command = new Commands(pet, inventory);
         this.petToJson = new PetToJson(); // Initialize petToJson
         
         backgroundImage = new ImageIcon("images/background.jpg").getImage();

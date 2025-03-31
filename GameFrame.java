@@ -18,14 +18,16 @@ public class GameFrame extends JFrame {
     public GameFrame() {
         super("Truck Game");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(800, 600);
+
+        // Set the frame to be undecorated and full screen
+        setUndecorated(true);
 
         // Apply time decay to pets based on time since last login
         PetDecay timeDecay = new PetDecay();
         timeDecay.applyTimeDecay();
+        GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
+        gd.setFullScreenWindow(this);
 
-        // Play background music
-        //playBackgroundMusic();
 
         // Create the card layout and the main panel
         cardLayout = new CardLayout();
@@ -79,9 +81,9 @@ public class GameFrame extends JFrame {
         cardLayout.show(mainPanel, screenName);
     }
 
-    public void showCommandsPanel(Pet pet) {
+    public void showCommandsPanel(Pet pet, Inventory inventory) {
     // Create Commands object and assign the pet
-    Commands commands = new Commands(pet);
+    Commands commands = new Commands(pet, inventory);
     commands.pet = pet;
     
     // Check if CommandsPanel already exists
