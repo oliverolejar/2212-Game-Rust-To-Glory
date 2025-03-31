@@ -4,12 +4,13 @@ import javax.swing.*;
 public class NameInputPanel extends JPanel {
 
     private GameFrame parentFrame;
-    private String chosenPet;  // This should be passed from the Pet Selection panel
+    private Image backgroundImage;
 
-    
-    public NameInputPanel(GameFrame parentFrame, String chosenPet) {
+    public NameInputPanel(GameFrame parentFrame, String chosenPet, String petType) {
         this.parentFrame = parentFrame;
-        this.chosenPet = chosenPet;
+
+        // Load the background image
+        backgroundImage = new ImageIcon("images/background.jpg").getImage();
 
         // Use a BorderLayout with spacing
         setLayout(new BorderLayout(20, 20));
@@ -18,31 +19,38 @@ public class NameInputPanel extends JPanel {
         // --------------------------------------------------
         // Top: "You picked the X" label
         // --------------------------------------------------
-        String topText = "You picked the " + chosenPet;
+        String topText = "You picked the " + petType + "!";
         JLabel topLabel = new JLabel(topText, SwingConstants.CENTER);
         topLabel.setFont(new Font("Arial", Font.BOLD, 24));
+        topLabel.setForeground(Color.WHITE); // White text for better visibility
         add(topLabel, BorderLayout.NORTH);
 
         // --------------------------------------------------
         // Center: A bordered panel with the truck icon
         // --------------------------------------------------
         JPanel iconPanel = new JPanel(new GridBagLayout());
-        iconPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2)); // thick black border
+        iconPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2)); // Thick black border
+        iconPanel.setOpaque(false); // Make the panel transparent
 
         // Optionally load a specific icon based on chosenPet
-        // For demonstration, use a placeholder or load different icons if you have them
         ImageIcon truckIcon = null;
         try {
             switch (chosenPet) {
-                case "Monster Truck":
-                    truckIcon = new ImageIcon("monster_truck_happy.png");
+                case "monster_truck":
+                    truckIcon = new ImageIcon(new ImageIcon("sprites/monster_truck_happy.png")
+                            .getImage().getScaledInstance(300, 300, Image.SCALE_SMOOTH));
                     break;
-                case "Tow Truck":
-                    truckIcon = new ImageIcon("food_truck_happy.png");
+                case "food_truck":
+                    truckIcon = new ImageIcon(new ImageIcon("sprites/food_truck_happy.png")
+                            .getImage().getScaledInstance(300, 300, Image.SCALE_SMOOTH));
                     break;
-                case "Delivery Truck":
+                case "delivery_truck":
+                    truckIcon = new ImageIcon(new ImageIcon("sprites/delivery_truck_happy.png")
+                            .getImage().getScaledInstance(450, 300, Image.SCALE_SMOOTH));
+                    break;
                 default:
-                    truckIcon = new ImageIcon("delivery_truck_happy.png");
+                    truckIcon = new ImageIcon(new ImageIcon("sprites/delivery_truck_happy.png")
+                            .getImage().getScaledInstance(300, 300, Image.SCALE_SMOOTH));
                     break;
             }
         } catch (Exception e) {
@@ -57,15 +65,15 @@ public class NameInputPanel extends JPanel {
         // --------------------------------------------------
         // Bottom: Name input + buttons
         // --------------------------------------------------
-        // We'll use a vertical BoxLayout for the bottom section
         JPanel bottomPanel = new JPanel();
         bottomPanel.setLayout(new BoxLayout(bottomPanel, BoxLayout.Y_AXIS));
-        bottomPanel.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        bottomPanel.setOpaque(false); // Make the panel transparent
 
         // 1) Label for instructions
         JLabel instructionLabel = new JLabel("Input your new pet's name!");
         instructionLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         instructionLabel.setFont(new Font("Arial", Font.PLAIN, 14));
+        instructionLabel.setForeground(Color.WHITE); // White text for better visibility
         bottomPanel.add(instructionLabel);
 
         // Small vertical gap
@@ -73,7 +81,7 @@ public class NameInputPanel extends JPanel {
 
         // 2) Text field
         JTextField nameField = new JTextField(20);
-        nameField.setMaximumSize(new Dimension(250, 30)); // so it doesn't expand too wide
+        nameField.setMaximumSize(new Dimension(250, 30)); // Limit the width
         nameField.setAlignmentX(Component.CENTER_ALIGNMENT);
         bottomPanel.add(nameField);
 
@@ -82,8 +90,10 @@ public class NameInputPanel extends JPanel {
 
         // 3) Buttons (Back & Confirm) in a FlowLayout
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
-        JButton backButton = new JButton("Back");
-        JButton confirmButton = new JButton("Confirm");
+        buttonPanel.setOpaque(false); // Make the panel transparent
+
+        JButton backButton = StyleSheet.createStyledButton("Back");
+        JButton confirmButton = StyleSheet.createStyledButton("Confirm");
         buttonPanel.add(backButton);
         buttonPanel.add(confirmButton);
 
@@ -103,33 +113,25 @@ public class NameInputPanel extends JPanel {
                 return;
             }
 
-            // Determine slot based on chosen pet type
-            String slot;
-            switch (chosenPet) {
-                case "Delivery Truck":
-                    slot = "Slot1";
-                    break;
-                case "Tow Truck":
-                    slot = "Slot2";
-                    break;
-                case "Monster Truck":
-                    slot = "Slot3";
-                    break;
-                default:
-                    JOptionPane.showMessageDialog(NameInputPanel.this,
-                            "Invalid pet type selected.");
-                    return;
-            }
-
             // Create the Pet object
-            Pet pet = new Pet(slot, chosenPet, petName, 100, 100, 100, 100, "Normal", 0);
-            System.out.println("Pet created: " + pet);
-            // Pass the pet to the GameHome and show the GameHomeFrame
+            Pet pet = new Pet(chosenPet, petName);
+            System.out.println("Pet created: " + pet.getName());
+            // Pass the pet to the and show the GameHomeFrame
             parentFrame.onNameInputComplete(pet); // Pass the pet to the GameHome
-            parentFrame.showCommandsPanel(pet);            
         });
 
         // Back Button: Return to the Pet Selection Panel
         backButton.addActionListener(e -> parentFrame.showScreen("PetSelection"));
+    }
+
+    // Override paintComponent to draw the background image
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
+        // Draw the background image
+        if (backgroundImage != null) {
+            g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+        }
     }
 }

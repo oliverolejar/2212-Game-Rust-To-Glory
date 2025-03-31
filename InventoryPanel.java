@@ -1,5 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -8,19 +9,37 @@ public class InventoryPanel extends JPanel {
     private Inventory inventory;
     private static final int ICON_WIDTH = 64;
     private static final int ICON_HEIGHT = 64;
+    private GameFrame parentFrame; // Reference to the parent frame
+    private Image backgroundImage;
 
-    public InventoryPanel(Inventory inventory) {
+    public InventoryPanel(GameFrame parentFrame, Inventory inventory) {
+        this.parentFrame = parentFrame;
         this.inventory = inventory;
         setLayout(new BorderLayout(10, 10));
         setPreferredSize(new Dimension(800, 600));
 
+
+        backgroundImage = new ImageIcon("images/background.jpg").getImage();
+        // Use a BorderLayout with some spacing
+        setLayout(new BorderLayout(20, 20));
+        setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
+
         // --------------------------------------------------
-        // Top Panel: Title + Horizontal Line
+        // Top Panel: Title + Back Button + Horizontal Line
         // --------------------------------------------------
         JPanel topPanel = new JPanel(new BorderLayout());
+
+        // Title label
         JLabel titleLabel = new JLabel("Inventory", SwingConstants.LEFT);
         titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
-        topPanel.add(titleLabel, BorderLayout.NORTH);
+        topPanel.add(titleLabel, BorderLayout.WEST);
+
+        // Back button
+        JButton backButton = new JButton("Back");
+        backButton.setFont(new Font("Arial", Font.PLAIN, 14));
+        backButton.addActionListener((ActionEvent e) -> parentFrame.showScreen("GameHome")); // Navigate back to GameHome
+        topPanel.add(backButton, BorderLayout.EAST);
 
         // Horizontal separator
         JSeparator separator = new JSeparator(SwingConstants.HORIZONTAL);
@@ -120,25 +139,12 @@ public class InventoryPanel extends JPanel {
         return new ImageIcon(scaledImage);
     }
 
-    // Optional main method for testing:
-    public static void main(String[] args) {
-        // Create a sample inventory
-        Inventory inv = new Inventory();
-        inv.addWrench();
-        inv.addWrench();
-        inv.addFoodItem("XL Diesel");
-        inv.addFoodItem("XL Diesel");
-        inv.addFoodItem("Regular Diesel");
-        inv.addFoodItem("Gasoline");
-        inv.addGiftItem("Tire Tune-up");
-        inv.addGiftItem("Window Cleaning");
-        inv.addGiftItem("Oil Change");
-
-        JFrame testFrame = new JFrame("Inventory Panel Test");
-        testFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        testFrame.add(new InventoryPanel(inv));
-        testFrame.pack();
-        testFrame.setLocationRelativeTo(null);
-        testFrame.setVisible(true);
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        if (backgroundImage != null) {
+            g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+        }
     }
+
 }

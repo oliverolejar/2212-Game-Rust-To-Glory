@@ -1,7 +1,6 @@
 import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
 import java.util.Random;
 import javax.swing.*;
 
@@ -11,10 +10,11 @@ public class MinigamePanel extends JPanel {
     private int computer2Score = 0;
     private Timer timer;
     private Inventory inventory;
+    private GameFrame parentFrame; // Reference to the parent frame
 
     // Icons for each vehicle
     private ImageIcon opponentCarIcon;
-    private ImageIcon monsterTruckIcon;
+    private ImageIcon petCarIcon;
 
     // JLabels for each lane
     private JLabel opponent1Label;
@@ -31,19 +31,29 @@ public class MinigamePanel extends JPanel {
 
     // The left and right bounds for the race
     private final int START_X = 50;
-    private final int END_X   = 700; // Where they'll end up at 50 points
+    private final int END_X = 700; // Where they'll end up at 50 points
 
+    private Image backgroundImage;
 
-    public MinigamePanel(Inventory inventory) {
+    public MinigamePanel(GameFrame parentFrame, Inventory inventory, Pet pet) {
+        this.parentFrame = parentFrame; // Store reference to the parent frame
         this.inventory = inventory;
+
+        backgroundImage = new ImageIcon("images/background.jpg").getImage();
+        // Use a BorderLayout with some spacing
+        setLayout(new BorderLayout(20, 20));
+        setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
+
+
+        // Dummy pet sprite for testing
+        String petSprite = "images/car_icon.png";
+
         setLayout(null); // Using absolute positioning for a custom layout
 
         // Load icons (adjust paths or use getResource as needed)
-        // For a smaller car icon (e.g., 60x60 pixels)
         opponentCarIcon = loadScaledIcon("images/car_icon.png", 60, 60);
-
-        // For a smaller monster truck icon (e.g., 80x80 pixels)
-        monsterTruckIcon = loadScaledIcon("images/monster_truck.png", 80, 80);
+        petCarIcon = loadScaledIcon(petSprite, 80, 80);
 
         // Create labels for Opponent 1, User Truck, Opponent 2
         opponent1Label = new JLabel("Opponent 1", opponentCarIcon, JLabel.CENTER);
@@ -51,7 +61,7 @@ public class MinigamePanel extends JPanel {
         opponent1Label.setVerticalTextPosition(JLabel.BOTTOM);
         add(opponent1Label);
 
-        userTruckLabel = new JLabel("Your Truck", monsterTruckIcon, JLabel.CENTER);
+        userTruckLabel = new JLabel("Your Truck", petCarIcon, JLabel.CENTER);
         userTruckLabel.setHorizontalTextPosition(JLabel.CENTER);
         userTruckLabel.setVerticalTextPosition(JLabel.BOTTOM);
         add(userTruckLabel);
@@ -77,7 +87,6 @@ public class MinigamePanel extends JPanel {
 
         // Make this panel focusable so it can receive key events
         setFocusable(true);
-        requestFocusInWindow();
 
         // Key listener for SPACE presses (increments userScore)
         addKeyListener(new KeyAdapter() {
@@ -102,19 +111,25 @@ public class MinigamePanel extends JPanel {
         timer.start();
     }
 
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        requestFocusInWindow(); // Request focus when the panel is added to the container
+    }
+
     /**
      * Moves each label horizontally based on how close its score is to 50.
      */
     private void updatePositions() {
         // Convert each score to a fraction of the race distance (0.0 to 1.0)
-        double userFraction  = Math.min(userScore, 50) / 50.0;
-        double opp1Fraction  = Math.min(computer1Score, 50) / 50.0;
-        double opp2Fraction  = Math.min(computer2Score, 50) / 50.0;
+        double userFraction = Math.min(userScore, 50) / 50.0;
+        double opp1Fraction = Math.min(computer1Score, 50) / 50.0;
+        double opp2Fraction = Math.min(computer2Score, 50) / 50.0;
 
         // Calculate each label's x-position
-        userX = START_X + (int)((END_X - START_X) * userFraction);
-        opp1X = START_X + (int)((END_X - START_X) * opp1Fraction);
-        opp2X = START_X + (int)((END_X - START_X) * opp2Fraction);
+        userX = START_X + (int) ((END_X - START_X) * userFraction);
+        opp1X = START_X + (int) ((END_X - START_X) * opp1Fraction);
+        opp2X = START_X + (int) ((END_X - START_X) * opp2Fraction);
 
         // Update label bounds (y-coordinates are fixed for each lane)
         opponent1Label.setBounds(opp1X, 50, 100, 100);
@@ -123,20 +138,6 @@ public class MinigamePanel extends JPanel {
 
         // Repaint so we see the movement
         repaint();
-    }
-
-    @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-
-        // Draw horizontal lanes
-        int topLineY = 100;   // Opponent 1 lane
-        int middleLineY = 250; // Your Truck lane
-        int bottomLineY = 400; // Opponent 2 lane
-
-        g.drawLine(0, topLineY, getWidth(), topLineY);
-        g.drawLine(0, middleLineY, getWidth(), middleLineY);
-        g.drawLine(0, bottomLineY, getWidth(), bottomLineY);
     }
 
     private void checkForWinner() {
@@ -149,43 +150,44 @@ public class MinigamePanel extends JPanel {
                 // Opponent wins
                 showLoseOverlay();
             }
-            // Remove the key listener so the game cannot continue
-            for (KeyListener kl : getKeyListeners()) {
-                removeKeyListener(kl);
-            }
         }
     }
 
     private void rewardWinner() {
+        // Generate a reward message
+        StringBuilder rewardMessage = new StringBuilder("YOU WIN\nCongratulations!\n\nRewards:\n");
+    
+        // List of possible items
+        String[] foodItems = {"Diesel", "Gasoline", "XL Diesel"};
+        String[] giftItems = {"Tire Tune-up", "Window Cleaning", "Oil Change"};
+    
         Random random = new Random();
-        String rewardMessage = "YOU WIN\n\nRewards:\n";
-
-        // Example: 10% chance to get a "Wrench"
-        if (random.nextInt(10) == 0) {
-            rewardMessage += "Wrench\n";
-            inventory.addWrench();
+    
+        // Add 2 random items to the inventory
+        for (int i = 0; i < 2; i++) {
+            if (random.nextBoolean()) {
+                // Add a random food item
+                String food = foodItems[random.nextInt(foodItems.length)];
+                inventory.addFoodItem(food);
+                rewardMessage.append(food).append("\n");
+            } else {
+                // Add a random gift item
+                String gift = giftItems[random.nextInt(giftItems.length)];
+                inventory.addGiftItem(gift);
+                rewardMessage.append(gift).append("\n");
+            }
         }
-
-        // Randomly select a gift or food
-        String[] giftList = {"Tire Tune-up", "Window Cleaning", "Oil Change"};
-        String[] foodList = {"XL Diesel", "Diesel", "Gasoline"};
-        if (random.nextBoolean()) {
-            String gift = giftList[random.nextInt(giftList.length)];
-            rewardMessage += gift + "\n";
-            inventory.addGiftItem(gift);
-        } else {
-            String food = foodList[random.nextInt(foodList.length)];
-            rewardMessage += food + "\n";
-            inventory.addFoodItem(food);
-        }
-
-        // Show the 'YOU WIN' overlay with rewards
+    
+        // Show the reward message
         JOptionPane.showMessageDialog(
             this,
-            rewardMessage,
+            rewardMessage.toString(),
             "Winner!",
             JOptionPane.INFORMATION_MESSAGE
         );
+    
+        // Navigate back to GameHomeFrame
+        parentFrame.showScreen("GameHome");
     }
 
     private void showLoseOverlay() {
@@ -195,9 +197,12 @@ public class MinigamePanel extends JPanel {
             "Defeat!",
             JOptionPane.INFORMATION_MESSAGE
         );
+
+        // Navigate back to GameHomeFrame
+        parentFrame.showScreen("GameHome");
     }
 
-     // Helper method to load and scale an image
+    // Helper method to load and scale an image
     private ImageIcon loadScaledIcon(String path, int width, int height) {
         ImageIcon originalIcon = new ImageIcon(path);
         Image originalImage = originalIcon.getImage();
@@ -206,4 +211,11 @@ public class MinigamePanel extends JPanel {
         return new ImageIcon(scaledImage);
     }
 
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        if (backgroundImage != null) {
+            g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+        }
+    }
 }

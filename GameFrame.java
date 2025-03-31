@@ -8,7 +8,6 @@ public class GameFrame extends JFrame {
 
     private CardLayout cardLayout;
     private JPanel mainPanel;  // The container that holds all "screens"
-    private Inventory inventory = new Inventory();
     private GameHome gameHome; // GameHome will be created dynamically
     private GameHomeFrame gameHomeFrame; // GameHomeFrame will also be created dynamically
     private Clip backgroundClip; // Clip for background music
@@ -19,7 +18,7 @@ public class GameFrame extends JFrame {
         setSize(800, 600);
 
         // Play background music
-        playBackgroundMusic();
+        //playBackgroundMusic();
 
         // Create the card layout and the main panel
         cardLayout = new CardLayout();
@@ -30,17 +29,14 @@ public class GameFrame extends JFrame {
         PetSelectionPanel petSelection = new PetSelectionPanel(this);
         SettingsPanel settingsPanel = new SettingsPanel(this);
 
-
         // NameInputPanel will be created dynamically when needed
         // ... add more panels like SettingsPanel, GamePanel, etc.
         TutorialPanel tutorialPanel = new TutorialPanel(this);
-        NameInputPanel nameInputPanel = new NameInputPanel(this, "");
-        MinigamePanel minigamePanel = new MinigamePanel(inventory);
-        InventoryPanel inventoryPanel = new InventoryPanel(inventory);
-        LoadGamePanel empty_loadGamePanel = new LoadGamePanel(this);
-        Pet[] petlist = empty_loadGamePanel.createPets();
-        LoadGamePanel loadGamePanel = new LoadGamePanel(petlist);
+        NameInputPanel nameInputPanel = new NameInputPanel(this, "","");
+        LoadGamePanel loadGamePanel = new LoadGamePanel(this);
 
+        // Create CreditsPanel
+        CreditsPanel creditsPanel = new CreditsPanel();
 
         // Add each panel to mainPanel with a unique string name
         mainPanel.add(mainMenu, "MainMenu");
@@ -48,9 +44,10 @@ public class GameFrame extends JFrame {
         mainPanel.add(settingsPanel, "Settings");
         mainPanel.add(tutorialPanel, "Tutorial");
         mainPanel.add(nameInputPanel, "NameInput");
-        mainPanel.add(minigamePanel, "Minigame");
-        mainPanel.add(inventoryPanel, "Inventory");
         mainPanel.add(loadGamePanel, "LoadGame");
+        mainPanel.add(creditsPanel, "Credits");
+
+     
 
         // Add mainPanel to the frame
         setContentPane(mainPanel);
@@ -89,15 +86,23 @@ public class GameFrame extends JFrame {
     }
     
     // Switch to the CommandsPanel
-    showScreen("Commands");
+    showScreen("GameHome");
 }
-    
 
-    // New method to show the NameInputPanel dynamically with the chosen pet type
-    public void showNameInputPanel(String chosenPet) {
-        NameInputPanel namePanel = new NameInputPanel(this, chosenPet);
-        mainPanel.add(namePanel, "NameInput");
-        showScreen("NameInput");}
+public void openingLoadgame(){
+
+    // Create a new LoadGamePanel
+    LoadGamePanel loadGamePanel = new LoadGamePanel(this);
+    System.out.println("LoadGamePanel created:");
+
+    // Add LoadGameFrame to the main panel
+    mainPanel.add(loadGamePanel, "LoadGame");
+    System.out.println("LoadGameFrame added to main panel");
+    // Show the LoadGame screen
+    showScreen("LoadGame");
+}
+
+
     // Method to handle the completion of LoadGame
     public void onLoadGameComplete(Pet pet) {
         // Create GameHome and GameHomeFrame dynamically
@@ -115,15 +120,16 @@ public class GameFrame extends JFrame {
     public void onNameInputComplete(Pet chosen_pet) {
         // Create a new Pet object based on the input
         Pet pet = chosen_pet; // This should be the pet chosen in the PetSelectionPanel
+        System.out.println("Pet created: " + pet);
+        LoadGamePanel loadGamePanel = new LoadGamePanel(this, pet);
+        System.out.println("LoadGamePanel created:");
 
-        gameHome = new GameHome(pet); // Pass the newly created pet
-        gameHomeFrame = new GameHomeFrame(gameHome, this);
-
-        // Add GameHomeFrame to the main panel
-        mainPanel.add(gameHomeFrame, "GameHome");
-
-        // Show the GameHome screen
-        showScreen("GameHome");
+        // Add LoadGameFrame to the main panel
+        mainPanel.add(loadGamePanel, "LoadGame");
+        System.out.println("LoadGameFrame added to main panel");
+        // Show the LoadGame screen
+        showScreen("LoadGame");
+        System.out.println("LoadGame screen shown");
     }
 
 private void playBackgroundMusic() {
@@ -138,7 +144,7 @@ private void playBackgroundMusic() {
         backgroundClip = AudioSystem.getClip();
         backgroundClip.open(audioInputStream);
         backgroundClip.loop(Clip.LOOP_CONTINUOUSLY);
-        this.setMusicVolume(68); // Set initial volume to 50%
+        this.setMusicVolume(68); // Set initial volume to 68%
         backgroundClip.start();
     } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
         e.printStackTrace();
@@ -163,9 +169,9 @@ public void setMusicVolume(float volume) {
     }
 }
 
-    public void onPetTypeSelected(String petType) {
+    public void onPetTypeSelected(String petType, String petString) {
         // Create a new NameInputPanel with the selected pet type
-        NameInputPanel nameInputPanel = new NameInputPanel(this, petType);
+        NameInputPanel nameInputPanel = new NameInputPanel(this, petType,petString);
     
         // Replace the existing NameInputPanel in the main panel
         mainPanel.add(nameInputPanel, "NameInput");
@@ -174,6 +180,18 @@ public void setMusicVolume(float volume) {
         showScreen("NameInput");
     }
 
+    public void enterMinigame(Inventory inventory, Pet pet){
+        MinigamePanel minigamePanel = new MinigamePanel(this,inventory, pet);
+        mainPanel.add(minigamePanel, "Minigame");
+        showScreen("Minigame");
+
+    }
+
+    public void enterInventory(Inventory inventory){
+        InventoryPanel inventoryPanel = new InventoryPanel(this, inventory);
+        mainPanel.add(inventoryPanel, "Inventory");
+        showScreen("Inventory");
+    }
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new GameFrame());
     }

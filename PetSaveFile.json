@@ -1,65 +1,59 @@
 {
 	"slot1": {
-		"petType":"monsterTruck",
-		"name":"Servos",
-		"health":99,
-		"sleep":90,
+		"petType":"delivery_truck",
+		"name":"Bro",
+		"health":100,
+		"sleep":100,
 		"fullness":100,
-		"happiness":80,
-		"state":"Normal",
-		"playerScore":1000
+		"happiness":100,
+		"state":"normal",
+		"playerScore":0
 	},
 	"slot2": {
-		"petType":"deliveryTruck",
-		"name":"Servos",
-		"health":99,
-		"sleep":90,
+		"petType":"food_truck",
+		"name":"New Pet",
+		"health":100,
+		"sleep":100,
 		"fullness":100,
-		"happiness":80,
-		"state":"Normal",
-		"playerScore":1000
+		"happiness":100,
+		"state":"normal",
+		"playerScore":0
 	},
 	"slot3": {
-		"petType":"monsterTruck",
-		"name":"Servos",
-		"health":99,
-		"sleep":90,
-		"fullness":100,
-		"happiness":80,
-		"state":"Normal",
+		"petType":"monster_truck",
+		"name":"New Pet",
+		"health":90,
+		"sleep":100,
+		"fullness":50,
+		"happiness":100,
+		"state":"normal",
 		"playerScore":1000
 	},
 	"inventory1": {
-		"Gasoline":11,
-		"Regular Diesel":2,
-		"XL Diesel":1,
-		"Tire Tune-up":0,
-		"Window Cleaning":2,
-		"Oil Change":4
+		"gasoline":1,
+		"regularDiesel":4,
+		"xlDiesel":3,
+		"tireTuneUp":0,
+		"windowCleaning":1,
+		"oilChange":0,
+		"wrench":0
 	},
 	"inventory2": {
-		"Gasoline":6,
-		"Regular Diesel":5,
-		"XL Diesel":10,
-		"Tire Tune-up":2,
-		"Window Cleaning":22,
-		"Oil Change":0
+		"gasoline":0,
+		"regularDiesel":0,
+		"xlDiesel":1,
+		"tireTuneUp":1,
+		"windowCleaning":0,
+		"oilChange":0,
+		"wrench":0
 	},
 	"inventory3": {
-		"Gasoline":0,
-		"Regular Diesel":0,
-		"XL Diesel":0,
-		"Tire Tune-up":0,
-		"Window Cleaning":0,
-		"Oil Change":0
-	},
-	"settings1": {
-
-	},
-	"settings2": {
-
-	},
-	"settings3": {
-
+		"gasoline":1,
+		"regularDiesel":2,
+		"xlDiesel":1,
+		"tireTuneUp":1,
+		"windowCleaning":1,
+		"oilChange":2,
+		"wrench":1
 	}
 }
