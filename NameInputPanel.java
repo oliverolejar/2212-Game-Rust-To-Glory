@@ -37,16 +37,20 @@ public class NameInputPanel extends JPanel {
         try {
             switch (chosenPet) {
                 case "monster_truck":
-                    truckIcon = new ImageIcon("sprites/monster_truck_happy.png");
+                    truckIcon = new ImageIcon(new ImageIcon("sprites/monster_truck_happy.png")
+                            .getImage().getScaledInstance(300, 300, Image.SCALE_SMOOTH));
                     break;
                 case "food_truck":
-                    truckIcon = new ImageIcon("sprites/food_truck_happy.png");
+                    truckIcon = new ImageIcon(new ImageIcon("sprites/food_truck_happy.png")
+                            .getImage().getScaledInstance(300, 300, Image.SCALE_SMOOTH));
                     break;
                 case "delivery_truck":
-                    truckIcon = new ImageIcon("sprites/delivery_truck_happy.png");
+                    truckIcon = new ImageIcon(new ImageIcon("sprites/delivery_truck_happy.png")
+                            .getImage().getScaledInstance(450, 300, Image.SCALE_SMOOTH));
                     break;
                 default:
-                    truckIcon = new ImageIcon("sprites/delivery_truck_happy.png");
+                    truckIcon = new ImageIcon(new ImageIcon("sprites/delivery_truck_happy.png")
+                            .getImage().getScaledInstance(300, 300, Image.SCALE_SMOOTH));
                     break;
             }
         } catch (Exception e) {

@@ -10,12 +10,20 @@ public class InventoryPanel extends JPanel {
     private static final int ICON_WIDTH = 64;
     private static final int ICON_HEIGHT = 64;
     private GameFrame parentFrame; // Reference to the parent frame
+    private Image backgroundImage;
 
     public InventoryPanel(GameFrame parentFrame, Inventory inventory) {
         this.parentFrame = parentFrame;
         this.inventory = inventory;
         setLayout(new BorderLayout(10, 10));
         setPreferredSize(new Dimension(800, 600));
+
+
+        backgroundImage = new ImageIcon("images/background.jpg").getImage();
+        // Use a BorderLayout with some spacing
+        setLayout(new BorderLayout(20, 20));
+        setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
 
         // --------------------------------------------------
         // Top Panel: Title + Back Button + Horizontal Line
@@ -129,6 +137,14 @@ public class InventoryPanel extends JPanel {
         // Scale the image
         Image scaledImage = originalImage.getScaledInstance(ICON_WIDTH, ICON_HEIGHT, Image.SCALE_SMOOTH);
         return new ImageIcon(scaledImage);
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        if (backgroundImage != null) {
+            g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+        }
     }
 
 }

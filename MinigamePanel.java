@@ -33,9 +33,18 @@ public class MinigamePanel extends JPanel {
     private final int START_X = 50;
     private final int END_X = 700; // Where they'll end up at 50 points
 
+    private Image backgroundImage;
+
     public MinigamePanel(GameFrame parentFrame, Inventory inventory, Pet pet) {
         this.parentFrame = parentFrame; // Store reference to the parent frame
         this.inventory = inventory;
+
+        backgroundImage = new ImageIcon("images/background.jpg").getImage();
+        // Use a BorderLayout with some spacing
+        setLayout(new BorderLayout(20, 20));
+        setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
+
 
         // Dummy pet sprite for testing
         String petSprite = "images/car_icon.png";
@@ -200,5 +209,13 @@ public class MinigamePanel extends JPanel {
         // Scale the image smoothly
         Image scaledImage = originalImage.getScaledInstance(width, height, Image.SCALE_SMOOTH);
         return new ImageIcon(scaledImage);
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        if (backgroundImage != null) {
+            g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+        }
     }
 }

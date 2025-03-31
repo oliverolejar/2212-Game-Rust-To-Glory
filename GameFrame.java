@@ -8,7 +8,6 @@ public class GameFrame extends JFrame {
 
     private CardLayout cardLayout;
     private JPanel mainPanel;  // The container that holds all "screens"
-    private Inventory inventory = new Inventory();
     private GameHome gameHome; // GameHome will be created dynamically
     private GameHomeFrame gameHomeFrame; // GameHomeFrame will also be created dynamically
     private Clip backgroundClip; // Clip for background music
@@ -30,15 +29,14 @@ public class GameFrame extends JFrame {
         PetSelectionPanel petSelection = new PetSelectionPanel(this);
         SettingsPanel settingsPanel = new SettingsPanel(this);
 
-
         // NameInputPanel will be created dynamically when needed
         // ... add more panels like SettingsPanel, GamePanel, etc.
         TutorialPanel tutorialPanel = new TutorialPanel(this);
         NameInputPanel nameInputPanel = new NameInputPanel(this, "","");
-        LoadGamePanel empty_loadGamePanel = new LoadGamePanel(this);
-        Pet[] petlist = empty_loadGamePanel.createPets();
         LoadGamePanel loadGamePanel = new LoadGamePanel(this);
 
+        // Create CreditsPanel
+        CreditsPanel creditsPanel = new CreditsPanel();
 
         // Add each panel to mainPanel with a unique string name
         mainPanel.add(mainMenu, "MainMenu");
@@ -47,6 +45,9 @@ public class GameFrame extends JFrame {
         mainPanel.add(tutorialPanel, "Tutorial");
         mainPanel.add(nameInputPanel, "NameInput");
         mainPanel.add(loadGamePanel, "LoadGame");
+        mainPanel.add(creditsPanel, "Credits");
+
+     
 
         // Add mainPanel to the frame
         setContentPane(mainPanel);

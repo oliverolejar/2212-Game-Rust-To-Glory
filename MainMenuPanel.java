@@ -25,9 +25,8 @@ public class MainMenuPanel extends JPanel {
         JLabel topLabel = new JLabel(
             "<html><center>"
             + "<h1 style='color:white;'>Rust to Glory</h1>" // White font for the title
-            + "<span style='color:white;'>Created by Team 83: Arjun Krishnaty, Oliver Olegir, John Macphie, Max Tallion, Gian Repaso<br>"
+            + "<span style='color:white;'>Created by Team 83: Arjun Krishnaty, Oliver Olejar, John Macphie, Max Tallion, Gian Repaso<br>"
             + "Created Winter 2025 as a part of CS2212 at Western University<br>"
-            + "Music by FASSounds on Pixabay</span><br>"
             + "</center></html>",
             SwingConstants.CENTER
         );
@@ -69,12 +68,17 @@ public class MainMenuPanel extends JPanel {
 
         JButton settingsButton = StyleSheet.createStyledButton("Settings");
         JButton parentalControlsButton = StyleSheet.createStyledButton("Parental Controls");
+        JButton creditsButton = StyleSheet.createStyledButton("Credits");
 
         rightPanel.add(settingsButton);
         rightPanel.add(Box.createVerticalStrut(10)); // Add spacing between buttons
         rightPanel.add(parentalControlsButton);
+        leftPanel.add(creditsButton, BorderLayout.SOUTH);
+
+        // Add a "Credits" button to the bottom-right corner of the main screen
 
         add(rightPanel, BorderLayout.EAST);
+
 
         // --------------------------------------------------
         // Hook up button actions
@@ -85,6 +89,7 @@ public class MainMenuPanel extends JPanel {
         newGameButton.addActionListener(e -> parentFrame.showScreen("PetSelection"));
         settingsButton.addActionListener(e -> parentFrame.showScreen("Settings"));
         parentalControlsButton.addActionListener(e -> parentFrame.showScreen("ParentalControls"));
+        creditsButton.addActionListener(e -> parentFrame.showScreen("Credits"));
     }
 
     // Override paintComponent to draw the background image

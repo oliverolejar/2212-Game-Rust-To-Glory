@@ -22,6 +22,9 @@ public class GameHomeFrame extends JPanel {
     int tireTuneUp;
     int windowCleaning;
     int oilChange;
+    private Image backgroundImage;
+    private int truckWidth;  // Declare truck dimensions as instance variables
+    private int truckHeight;
 
     public GameHomeFrame(GameHome home, GameFrame parent){
         //sets gamehome and parentframe objects
@@ -33,6 +36,20 @@ public class GameHomeFrame extends JPanel {
         this.inventory = home.getGameHomeInv();
         this.petToJson = new PetToJson(); // Initialize petToJson
         
+        backgroundImage = new ImageIcon("images/background.jpg").getImage();
+        // Use a BorderLayout with some spacing
+        setLayout(new BorderLayout(20, 20));
+        setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
+        // Set truck dimensions based on pet type
+        if (pet.getPetType().equals("delivery_truck")) {
+            truckWidth = 600;
+            truckHeight = 400;
+        } else {
+            truckWidth = 400;
+            truckHeight = 400;
+        }
+
         this.SaveGame();
 
         //Menu buttons located at top of screen
@@ -54,18 +71,45 @@ public class GameHomeFrame extends JPanel {
         JButton ExitGame = new JButton("Exit Game");
         ExitGame.addActionListener(e -> parentframe.showScreen("MainMenu"));
         topPanel.add(ExitGame);
-        add(topPanel, BorderLayout.NORTH);
+        add(topPanel, BorderLayout.NORTH);{
         JButton SaveGame = new JButton("Save Game");
         SaveGame.addActionListener(e -> SaveGame());
         topPanel.add(SaveGame);
 
-        String petsprite = "sprites/" + pet.getPetType() + "_" + pet.getState() + ".png";
-        System.out.println(petsprite);
-
         //truck icon in the middle of screen
-        JPanel centerPanel = new JPanel();
-        JLabel truckIcon = new JLabel(new ImageIcon(petsprite));
-        centerPanel.add(truckIcon);
+        JPanel centerPanel = new JPanel() {
+            private Image truckImage;
+            private double angle = 0; // Used for sine wave calculation
+
+            {
+                // Load and scale the image
+                String petsprite = "sprites/" + pet.getPetType() + "_" + pet.getState() + ".png";
+                ImageIcon icon = new ImageIcon(petsprite);
+                truckImage = icon.getImage().getScaledInstance(truckWidth, truckHeight, Image.SCALE_SMOOTH);
+
+                // Timer for bounce animation
+                Timer timer = new Timer(30, new ActionListener() {
+                    @Override
+                    public void actionPerformed(ActionEvent e) {
+                        angle += 0.05; // Adjust to change bounce speed
+                        repaint();
+                    }
+                });
+                timer.start();
+            }
+
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                // Calculate vertical offset using sine wave
+                int offsetY = (int) (10 * Math.sin(angle));
+                // Center the image with the bounce offset
+                int x = (getWidth() - truckWidth) / 2;
+                int y = (getHeight() - truckHeight) / 2 + offsetY;
+                g.drawImage(truckImage, x, y, truckWidth, truckHeight, this);
+            }
+        };
+        centerPanel.setOpaque(false); // Make panel transparent
         add(centerPanel, BorderLayout.CENTER);
 
         //statspanel
@@ -283,6 +327,7 @@ public class GameHomeFrame extends JPanel {
         bottomPanel.add(PlayButton);
         bottomPanel.add(MechanicButton);
         add(bottomPanel, BorderLayout.SOUTH);
+    }
         
         
     }
@@ -341,5 +386,13 @@ public class GameHomeFrame extends JPanel {
         //
 
         petToJson.updateJsonInventory("inventory" + invNum, gasoline, diesel, xlDiesel, tireTuneUp, windowCleaning, oilChange, inventory.getNumWrenches());
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        if (backgroundImage != null) {
+            g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+        }
     }
 }
