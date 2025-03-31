@@ -19,15 +19,6 @@ public class GameFrame extends JFrame {
         super("Truck Game");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
-<<<<<<< HEAD
-        // Set the size of the window to match the screen dimensions
-        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-        setSize(screenSize.width, screenSize.height);
-
-        // Allow the window to be resizable and keep the title bar
-        setResizable(true);
-=======
->>>>>>> 9cd2489231e85462a9a3edee28cd2d5ece250585
         // Set the frame to be undecorated and full screen
         setUndecorated(true);
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -89,36 +80,21 @@ public class GameFrame extends JFrame {
         cardLayout.show(mainPanel, screenName);
     }
 
-<<<<<<< HEAD
-
-
-    public void openingLoadgame(){
-
-        // Create a new LoadGamePanel
-        LoadGamePanel loadGamePanel = new LoadGamePanel(this);
-        System.out.println("LoadGamePanel created:");
-
-        // Add LoadGameFrame to the main panel
-        mainPanel.add(loadGamePanel, "LoadGame");
-        System.out.println("LoadGameFrame added to main panel");
-        // Show the LoadGame screen
-        showScreen("LoadGame");
-=======
     public void showCommandsPanel(Pet pet, Inventory inventory) {
-    // Create Commands object and assign the pet
-    Commands commands = new Commands(pet, inventory);
-    commands.pet = pet;
-    
-    // Check if CommandsPanel already exists
-    boolean commandsPanelExists = false;
-    for (Component comp : mainPanel.getComponents()) {
-        if (comp instanceof CommandsPanel) {
-            commandsPanelExists = true;
-            // Update the existing CommandsPanel
-            ((CommandsPanel) comp).updatePet(pet);
-            break;
+        // Create Commands object and assign the pet
+        Commands commands = new Commands(pet, inventory);
+        commands.pet = pet;
+        
+        // Check if CommandsPanel already exists
+        boolean commandsPanelExists = false;
+        for (Component comp : mainPanel.getComponents()) {
+            if (comp instanceof CommandsPanel) {
+                commandsPanelExists = true;
+                // Update the existing CommandsPanel
+                ((CommandsPanel) comp).updatePet(pet);
+                break;
+            }
         }
->>>>>>> 9cd2489231e85462a9a3edee28cd2d5ece250585
     }
 
 
@@ -187,32 +163,29 @@ public class GameFrame extends JFrame {
             System.err.println("Background clip is null or not open.");
         }
     }
-<<<<<<< HEAD
-=======
-}
+
     public void showParentalControls(String previousScreen) {
-    // Create a new ParentalControlsPanel without a Pet parameter
-    ParentalControlsPanel parentalControlsPanel = new ParentalControlsPanel(this, previousScreen);
-    
-    // Remove any existing panel
-    for (Component comp : mainPanel.getComponents()) {
-        if (comp instanceof ParentalControlsPanel) {
-            mainPanel.remove(comp);
-            break;
+        // Create a new ParentalControlsPanel without a Pet parameter
+        ParentalControlsPanel parentalControlsPanel = new ParentalControlsPanel(this, previousScreen);
+        
+        // Remove any existing panel
+        for (Component comp : mainPanel.getComponents()) {
+            if (comp instanceof ParentalControlsPanel) {
+                mainPanel.remove(comp);
+                break;
+            }
         }
+        
+        // Add the new panel
+        mainPanel.add(parentalControlsPanel, "ParentalControls");
+        
+        // Show the ParentalControls screen
+        showScreen("ParentalControls");
     }
-    
-    // Add the new panel
-    mainPanel.add(parentalControlsPanel, "ParentalControls");
-    
-    // Show the ParentalControls screen
-    showScreen("ParentalControls");
-}
     public void returnFromParentalControls(String previousScreen) {
     // This method shows the previous screen after returning from parental controls
         showScreen(previousScreen);
     }
->>>>>>> 9cd2489231e85462a9a3edee28cd2d5ece250585
 
     public void onPetTypeSelected(String petType, String petString) {
         // Create a new NameInputPanel with the selected pet type
@@ -238,16 +211,19 @@ public class GameFrame extends JFrame {
         showScreen("Inventory");
     }
 
-    public void showParentalControls(String screenName) {
-        // Create a new ParentalControlsPanel
-        ParentalControlsPanel parentalControlsPanel = new ParentalControlsPanel(this, screenName);
+    public void openingLoadgame(){
+
+        // Create a new LoadGamePanel
+        LoadGamePanel loadGamePanel = new LoadGamePanel(this);
+        System.out.println("LoadGamePanel created:");
     
-        // Add the ParentalControlsPanel to the main panel
-        mainPanel.add(parentalControlsPanel, "ParentalControls");
-    
-        // Show the Parental Controls screen
-        showScreen("ParentalControls");
+        // Add LoadGameFrame to the main panel
+        mainPanel.add(loadGamePanel, "LoadGame");
+        System.out.println("LoadGameFrame added to main panel");
+        // Show the LoadGame screen
+        showScreen("LoadGame");
     }
+
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new GameFrame());
     }
