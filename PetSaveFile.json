@@ -61,9 +61,8 @@
 		"brightness":18
 	},
 	"parentalControls": {
-		"password":Robert,
-		"time restrictions":None
-	}
-,
+		"password":"Robert",
+		"time restrictions":"None"
+	},
 	"lastLogin": "2025-03-31T15:29:21.313884500"
 }

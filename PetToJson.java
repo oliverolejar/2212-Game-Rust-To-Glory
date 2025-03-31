@@ -81,8 +81,8 @@ public class PetToJson {
             String updatedpControls = jsonFileStr.replaceAll(       // VERY CAREFULL WHEN EDITING FILE, REMOVING 1 CHARACTER CAN CURRUPT SAVE FUNCTION
                 "\"" + pControls + "\"\\s*:\\s*\\{[^}]*\\}",
                 "\"" + pControls + "\": {\n" +
-                "\t\t\"password\":" + password + ",\n" +
-                "\t\t\"time restrictions\":" + timeRestrictions + "\n" +
+                "\t\t\"password\":\"" + password + "\",\n" +
+                "\t\t\"time restrictions\":\"" + timeRestrictions + "\"\n" +
                 "\t}"
             );
 
