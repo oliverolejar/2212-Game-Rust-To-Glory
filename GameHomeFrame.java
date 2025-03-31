@@ -156,7 +156,7 @@ public class GameHomeFrame extends JPanel {
         //Sleep
         JPanel SleepP = new JPanel(new BorderLayout());
         JLabel SleepL = new JLabel("Sleep");
-        JProgressBar SleepB = new JProgressBar(0, 100);
+        SleepB = new JProgressBar(0, 100);
         SleepB.setValue(Home.SleepBar());
         SleepB.setForeground(Color.BLUE);
         SleepB.setPreferredSize(new Dimension(150, 5));

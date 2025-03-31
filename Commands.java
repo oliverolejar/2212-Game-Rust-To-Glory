@@ -161,6 +161,7 @@ public class Commands {
                 pet.setFullness(pet.getFullness() - 5);
             }
         }
+        pet.setHealth(pet.getHealth() - 10);
     }
 
     public void exercize() {
@@ -191,6 +192,7 @@ public class Commands {
             }
             pet.setFullness(pet.getFullness() - 20);
             pet.setSleep(pet.getSleep() - 20);
+            
 
         } else if (type == 3){
             if (pet.getHealth() + 10 > 100){
