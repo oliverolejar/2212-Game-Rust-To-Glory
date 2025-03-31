@@ -80,8 +80,10 @@ public class Commands {
             }
         }
         }
+        pet.setScore(pet.getScore() + 10);
         if (pet.getState() == "mad"){
             pet.setSleep(pet.getSleep() - 15); //less sleep if mad
+            pet.setScore(pet.getScore() - 5);
         }
         
         
@@ -125,6 +127,7 @@ public class Commands {
                     pet.setSleep(pet.getSleep() - 5);
             }
         }
+        pet.setScore(pet.getScore() + 10);
         
     }
 
@@ -162,6 +165,10 @@ public class Commands {
                 }
             }
         }
+        pet.setScore(pet.getScore() + 20);
+        if (pet.getState() == "mad"){
+            pet.setScore(pet.getScore() + 5);
+        }
     }
 
     public void takeToMechanic() {
@@ -179,6 +186,9 @@ public class Commands {
                 this.inventory.removeWrench();
                 JOptionPane.showMessageDialog(null, "You took your pet to the mechanic and used a wrench" ,"Mechanic", JOptionPane.INFORMATION_MESSAGE);
             }
+            if (pet.getHealth() <= 50){
+                pet.setScore(pet.getScore() + 15);
+            }
             if (type == 1){
                 if (pet.getHealth() + 75 > 100){
                     pet.setHealth(100);
@@ -193,6 +203,8 @@ public class Commands {
                 }
             }
         }
+        pet.setScore(pet.getScore() + 10);
+        
     }
 
     public void play() {
@@ -249,8 +261,10 @@ public class Commands {
             }
         }
         }
+        pet.setScore(pet.getScore() + 10);
         if (pet.getState() == "mad"){
             pet.setHappiness(pet.getHappiness() - 7); //slightly worse give pet gift if he angry
+            pet.setScore(pet.getScore() - 10);
         }
         
     }
@@ -322,12 +336,14 @@ public class Commands {
 
         }
         }
+        pet.setScore(pet.getScore() + 10);
         if (pet.getState() == "mad"){ //additional chance to get hurt or more mad, give him gift
             if (randomcheck <= 10){ 
                 pet.setHappiness(pet.getHappiness() - 8);
             } else if (randomcheck >= 90){
                 pet.setHealth(pet.getHealth() - 8);
             }
+            pet.setScore(pet.getScore() - 10);
         }
         
     }
@@ -373,25 +389,34 @@ public class Commands {
                 }
             }
         }
+        pet.setScore(pet.getScore() + 10);
     }
 
 
     public void UpdateState(){
         if (pet.getFullness() <= 0){
             pet.setHealth(pet.getHealth() - 10);
+            pet.setScore(pet.getScore() - 25);
         }
         if (pet.getHealth() <= 0){
             pet.setHealth(0);
             pet.setState("dead");
+            pet.setScore(pet.getScore()/2);
         } else if (pet.getSleep() <= 0){
             pet.setSleep(0);
             pet.setState("sleeping");
+            pet.setScore(pet.getScore() - 100);
         }
         else if (pet.getHappiness() >= 85){
             pet.setState("happy");
+            pet.setScore(pet.getScore() + 15);
         } else if (pet.getHappiness() < 85 && pet.getHappiness() > 35){
             pet.setState("normal");
-        } else {pet.setState("mad");}
+            pet.setScore(pet.getScore() + 10);
+        } else {
+            pet.setState("mad");
+            pet.setScore(pet.getScore() - 20);
+        }
     }
     private String checkState() {
         return "hello";

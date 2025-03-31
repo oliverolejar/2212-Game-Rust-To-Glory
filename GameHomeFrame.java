@@ -27,6 +27,7 @@ public class GameHomeFrame extends JPanel {
     private int truckHeight;
     private Image truckImage;
     private JPanel centerPanel;
+    private JLabel score;
 
     public GameHomeFrame(GameHome home, GameFrame parent){
         //sets gamehome and parentframe objects
@@ -37,7 +38,7 @@ public class GameHomeFrame extends JPanel {
         this.inventory = home.getGameHomeInv();
         this.command = new Commands(pet, inventory);
         this.petToJson = new PetToJson(); // Initialize petToJson
-        
+        score = new JLabel("score: " + pet.getScore());
         backgroundImage = new ImageIcon("images/background.jpg").getImage();
         // Use a BorderLayout with some spacing
         setLayout(new BorderLayout(20, 20));
@@ -116,6 +117,10 @@ public class GameHomeFrame extends JPanel {
         //statspanel
         JPanel stats = new JPanel(new GridLayout(8,1)); //extra rows for extra space to make lines smaller
 
+        JPanel scoreP = new JPanel(new BorderLayout());
+        scoreP.add(score);
+        stats.add(scoreP);
+        //stats.add(new JPanel()); //spacer
         //sets progress bars
         //HealthB = new JProgressBar(0, 100);
         //HungerB = new JProgressBar(0, 100);
@@ -187,7 +192,7 @@ public class GameHomeFrame extends JPanel {
         stats.add(SleepP);
         
 
-        stats.add(new JPanel()); //spacer
+        
 
         
         add(stats, BorderLayout.WEST);
@@ -271,6 +276,7 @@ public class GameHomeFrame extends JPanel {
                 updateStats(stats, pet.getHappiness(), 3);
                 updateStats(stats, pet.getSleep(), 4);
                 updateTruckImage();
+                score.setText("score: " + pet.getScore());
             } 
         }); //get fullness placeholder for feed command
         DriveButton.addActionListener(new ActionListener(){ //multi action function
@@ -283,6 +289,7 @@ public class GameHomeFrame extends JPanel {
                 updateStats(stats, pet.getHappiness(), 3);
                 updateStats(stats, pet.getSleep(), 4);
                 updateTruckImage();
+                score.setText("score: " + pet.getScore());
             } 
         });
         WashButton.addActionListener(new ActionListener(){ //multi action function
@@ -296,6 +303,7 @@ public class GameHomeFrame extends JPanel {
                 updateStats(stats, pet.getHappiness(), 3);
                 updateStats(stats, pet.getSleep(), 4);
                 updateTruckImage();
+                score.setText("score: " + pet.getScore());
             } 
         });
         GiftButton.addActionListener(new ActionListener(){ //multi action function
@@ -309,6 +317,7 @@ public class GameHomeFrame extends JPanel {
                 updateStats(stats, pet.getHappiness(), 3);
                 updateStats(stats, pet.getSleep(), 4);
                 updateTruckImage();
+                score.setText("score: " + pet.getScore());
             } 
         });
         RestButton.addActionListener(new ActionListener(){ //multi action function
@@ -322,6 +331,7 @@ public class GameHomeFrame extends JPanel {
                 updateStats(stats, pet.getHappiness(), 3);
                 updateStats(stats, pet.getSleep(), 4);
                 updateTruckImage();
+                score.setText("score: " + pet.getScore());
             } 
         });
         PlayButton.addActionListener(new ActionListener(){ //multi action function
@@ -335,6 +345,7 @@ public class GameHomeFrame extends JPanel {
                 updateStats(stats, pet.getHappiness(), 3);
                 updateStats(stats, pet.getSleep(), 4);
                 updateTruckImage();
+                score.setText("score: " + pet.getScore());
             } 
         });
         MechanicButton.addActionListener(new ActionListener(){ //multi action function
@@ -348,6 +359,7 @@ public class GameHomeFrame extends JPanel {
                 updateStats(stats, pet.getHappiness(), 3);
                 updateStats(stats, pet.getSleep(), 4);
                 updateTruckImage();
+                score.setText("score: " + pet.getScore());
             } 
         });
      
