@@ -38,6 +38,7 @@ public class GameHomeFrame extends JPanel {
         this.inventory = home.getGameHomeInv();
         this.command = new Commands(pet, inventory);
         this.petToJson = new PetToJson(); // Initialize petToJson
+        
         score = new JLabel("score: " + pet.getScore());
         backgroundImage = new ImageIcon("images/background.jpg").getImage();
         setLayout(new BorderLayout(20, 20));
