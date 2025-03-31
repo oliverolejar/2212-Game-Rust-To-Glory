@@ -1,7 +1,7 @@
 {
 	"slot1": {
-		"petType":"monster_truck",
-		"name":"oeiufnd",
+		"petType":"delivery_truck",
+		"name":"Bro",
 		"health":100,
 		"sleep":100,
 		"fullness":100,
@@ -11,7 +11,7 @@
 	},
 	"slot2": {
 		"petType":"food_truck",
-		"name":"pp",
+		"name":"New Pet",
 		"health":100,
 		"sleep":100,
 		"fullness":100,
@@ -20,8 +20,8 @@
 		"playerScore":0
 	},
 	"slot3": {
-		"petType":"delivery_truck",
-		"name":"Ooh",
+		"petType":"monster_truck",
+		"name":"New Pet",
 		"health":90,
 		"sleep":100,
 		"fullness":50,

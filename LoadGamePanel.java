@@ -223,6 +223,18 @@ public class LoadGamePanel extends JPanel {
         // Bottom: Select button
         JButton selectButton = StyleSheet.createStyledButton("Select");
         selectButton.addActionListener(e -> {
+
+            // Confirmation Pop Up
+            PetToJson petToJson = new PetToJson();
+            if ( !(petToJson.readJsonName("slot" + slot)).equals("New Pet") ){
+                int option = JOptionPane.showConfirmDialog(null, "Are you sure you want to replace pet?", "New Pet", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+                if ( option == JOptionPane.NO_OPTION ){
+                    System.out.println("Did not add new pet");
+                    return;
+                }
+            }
+            //
+
             // Load the selected pet and switch to the game screen
             chosenPet.setSlot("slot" + slot);
             System.out.println(chosenPet.getSlot());
