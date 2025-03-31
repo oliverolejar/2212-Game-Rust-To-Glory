@@ -21,7 +21,7 @@
 	},
 	"slot3": {
 		"petType":"monster_truck",
-		"name":"New Pet",
+		"name":"T2",
 		"health":90,
 		"sleep":100,
 		"fullness":50,
