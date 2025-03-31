@@ -116,8 +116,8 @@ public class PetToJson {
         
     } catch (IOException e) {
         System.err.println("Error saving last login time: " + e.getMessage());
+        }
     }
-}
 
     public String readJsonPetType(String slot){
         try {
