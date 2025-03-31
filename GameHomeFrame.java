@@ -25,6 +25,8 @@ public class GameHomeFrame extends JPanel {
     private Image backgroundImage;
     private int truckWidth;  // Declare truck dimensions as instance variables
     private int truckHeight;
+    private Image truckImage;
+    private JPanel centerPanel;
 
     public GameHomeFrame(GameHome home, GameFrame parent){
         //sets gamehome and parentframe objects
@@ -77,10 +79,8 @@ public class GameHomeFrame extends JPanel {
         topPanel.add(SaveGame);
 
         //truck icon in the middle of screen
-        JPanel centerPanel = new JPanel() {
-            private Image truckImage;
+        centerPanel = new JPanel() {
             private double angle = 0; // Used for sine wave calculation
-
             {
                 // Load and scale the image
                 String petsprite = "sprites/" + pet.getPetType() + "_" + pet.getState() + ".png";
@@ -243,21 +243,24 @@ public class GameHomeFrame extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 command.feed();
-                //pet.getFullness();
+                command.UpdateState();
                 updateStats(stats, pet.getHealth(), 1);
                 updateStats(stats, pet.getFullness(), 2);
                 updateStats(stats, pet.getHappiness(), 3);
                 updateStats(stats, pet.getSleep(), 4);
+                updateTruckImage();
             } 
         }); //get fullness placeholder for feed command
         DriveButton.addActionListener(new ActionListener(){ //multi action function
             @Override
             public void actionPerformed(ActionEvent e) {
                 command.exercize();
+                command.UpdateState();
                 updateStats(stats, pet.getHealth(), 1);
                 updateStats(stats, pet.getFullness(), 2);
                 updateStats(stats, pet.getHappiness(), 3);
                 updateStats(stats, pet.getSleep(), 4);
+                updateTruckImage();
             } 
         });
         WashButton.addActionListener(new ActionListener(){ //multi action function
@@ -265,10 +268,12 @@ public class GameHomeFrame extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 //pet.getHealth(); 
                 command.wash();
+                command.UpdateState();
                 updateStats(stats, pet.getHealth(), 1);
                 updateStats(stats, pet.getFullness(), 2);
                 updateStats(stats, pet.getHappiness(), 3);
                 updateStats(stats, pet.getSleep(), 4);
+                updateTruckImage();
             } 
         });
         GiftButton.addActionListener(new ActionListener(){ //multi action function
@@ -276,10 +281,12 @@ public class GameHomeFrame extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 //pet.getHappiness();
                 command.giveGift();
+                command.UpdateState();
                 updateStats(stats, pet.getHealth(), 1);
                 updateStats(stats, pet.getFullness(), 2);
                 updateStats(stats, pet.getHappiness(), 3);
                 updateStats(stats, pet.getSleep(), 4);
+                updateTruckImage();
             } 
         });
         RestButton.addActionListener(new ActionListener(){ //multi action function
@@ -287,10 +294,12 @@ public class GameHomeFrame extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 //pet.getSleep(); 
                 command.goToBed();
+                command.UpdateState();
                 updateStats(stats, pet.getHealth(), 1);
                 updateStats(stats, pet.getFullness(), 2);
                 updateStats(stats, pet.getHappiness(), 3);
                 updateStats(stats, pet.getSleep(), 4);
+                updateTruckImage();
             } 
         });
         PlayButton.addActionListener(new ActionListener(){ //multi action function
@@ -298,10 +307,12 @@ public class GameHomeFrame extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 //pet.getHappiness(); 
                 command.play();
+                command.UpdateState();
                 updateStats(stats, pet.getHealth(), 1);
                 updateStats(stats, pet.getFullness(), 2);
                 updateStats(stats, pet.getHappiness(), 3);
                 updateStats(stats, pet.getSleep(), 4);
+                updateTruckImage();
             } 
         });
         MechanicButton.addActionListener(new ActionListener(){ //multi action function
@@ -309,10 +320,12 @@ public class GameHomeFrame extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 //pet.getHealth();
                 command.takeToMechanic();
+                command.UpdateState();
                 updateStats(stats, pet.getHealth(), 1);
                 updateStats(stats, pet.getFullness(), 2);
                 updateStats(stats, pet.getHappiness(), 3);
                 updateStats(stats, pet.getSleep(), 4);
+                updateTruckImage();
             } 
         });
      
@@ -341,7 +354,12 @@ public class GameHomeFrame extends JPanel {
             SleepB.setValue(value);
         }
     }
-
+    private void updateTruckImage() {
+        String petsprite = "sprites/" + pet.getPetType() + "_" + pet.getState() + ".png";
+        truckImage = new ImageIcon(petsprite).getImage().getScaledInstance(truckWidth, truckHeight, Image.SCALE_SMOOTH);
+    
+        centerPanel.repaint(); // Force the panel to repaint with the new image
+    }
     private void SaveGame(){
         System.out.println("Saving game...");
         petToJson.updateJsonPet(pet.getSlot(), pet.getPetType(), pet.getName(), pet.getHealth(), pet.getSleep(), pet.getFullness(), pet.getHappiness(), pet.getState(), pet.getScore());

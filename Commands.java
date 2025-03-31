@@ -1,4 +1,4 @@
-
+import java.util.Random;
 import java.util.ArrayList;
 
 public class Commands {
@@ -8,7 +8,8 @@ public class Commands {
     private int playCooldownTimer;
     public Pet pet;
     public int type;
-
+    private int randomcheck;
+    private Random random;
     public Commands(Pet pett) {
         this.pet = pett;
         if (pet.getPetType() == "delivery_truck"){
@@ -41,6 +42,7 @@ public class Commands {
     }
 
     public void goToBed() {
+        randomcheck = RandomLostValue();
         if (type == 1){
             if (pet.getSleep() + 75 > 100){
                 pet.setSleep(100);
@@ -48,6 +50,9 @@ public class Commands {
             } else {
                 pet.setSleep(pet.getSleep() + 75);
                 pet.setFullness(pet.getFullness() - 10);
+            }
+            if (randomcheck < 20){ // bad dream
+                pet.setHappiness(pet.getHappiness() - 15);
             }
         } else if (type == 2){
             if (pet.getSleep() + 50> 100){
@@ -57,10 +62,17 @@ public class Commands {
                 pet.setSleep(pet.getSleep() + 50);
                 pet.setFullness(pet.getFullness() - 20);
             }
+            if (randomcheck < 20){ // bad dream
+                pet.setHappiness(pet.getHappiness() - 10);
+            }
         } else if (type == 3){
             pet.setSleep(100);
             pet.setFullness(pet.getFullness() - 5);
+            if (randomcheck < 25){ // bad dream
+                pet.setHappiness(pet.getHappiness() - 20);
+            }
         }
+        
         
         
     }
@@ -130,6 +142,7 @@ public class Commands {
     }
 
     public void play() {
+        randomcheck = RandomLostValue();
         if (type == 1){
             if (pet.getHappiness() + 25 > 100) {
                 pet.setHappiness(100);
@@ -139,6 +152,11 @@ public class Commands {
                 pet.setHappiness(pet.getHappiness() + 25);
                 pet.setSleep(pet.getSleep() - 10);
                 pet.setFullness(pet.getFullness() - 10);
+            }
+            if (randomcheck < 25){ //idk hurt itself or someone was mean or smth
+                pet.setHappiness(pet.getHappiness() - 15);
+            } else if (randomcheck > 85){
+                pet.setHealth(pet.getHealth() - 15);
             }
         } else if (type == 2){
             if (pet.getHappiness() + 35 > 100) {
@@ -150,6 +168,11 @@ public class Commands {
                 pet.setSleep(pet.getSleep() - 15);
                 pet.setFullness(pet.getFullness() - 15);
             }
+            if (randomcheck < 25){ //idk hurt itself or someone was mean or smth
+                pet.setHappiness(pet.getHappiness() - 10);
+            } else if (randomcheck > 85){
+                pet.setHealth(pet.getHealth() - 10);
+            }
         } else if (type == 3){
             if (pet.getHappiness() + 15 > 100) {
                 pet.setHappiness(100);
@@ -160,11 +183,18 @@ public class Commands {
                 pet.setSleep(pet.getSleep() - 5);
                 pet.setFullness(pet.getFullness() - 5);
             }
+            if (randomcheck < 30){ //idk hurt itself or someone was mean or smth
+                pet.setHappiness(pet.getHappiness() - 20);
+            } else if (randomcheck > 80){
+                pet.setHealth(pet.getHealth() - 20);
+            }
         }
-        pet.setHealth(pet.getHealth() - 10);
+        
+        
     }
 
     public void exercize() {
+        randomcheck = RandomLostValue();
         if (type == 1){
             if (pet.getHealth() + 20 > 100){
                 pet.setHealth(100);
@@ -178,6 +208,11 @@ public class Commands {
             }
             pet.setFullness(pet.getFullness() - 15);
             pet.setSleep(pet.getSleep() + 15);
+            if (randomcheck < 25){ //hurt itself or msth
+                pet.setHappiness(pet.getHappiness() - 15);
+            } else if (randomcheck > 85){
+                pet.setHealth(pet.getHealth() - 15);
+            }
 
         } else if (type == 2){
             if (pet.getHealth() + 30 > 100){
@@ -192,6 +227,11 @@ public class Commands {
             }
             pet.setFullness(pet.getFullness() - 20);
             pet.setSleep(pet.getSleep() - 20);
+            if (randomcheck < 25){ //hurt itself or msth
+                pet.setHappiness(pet.getHappiness() - 10);
+            } else if (randomcheck > 85){
+                pet.setHealth(pet.getHealth() - 10);
+            }
             
 
         } else if (type == 3){
@@ -207,8 +247,15 @@ public class Commands {
             }
             pet.setFullness(pet.getFullness() - 10);
             pet.setSleep(pet.getSleep() - 10);
+            if (randomcheck < 30){ //hurt itself or msth
+                pet.setHappiness(pet.getHappiness() - 20);
+            } else if (randomcheck > 80){
+                pet.setHealth(pet.getHealth() - 20);
+            }
 
         }
+        
+        
     }
 
     public void wash(){
@@ -247,7 +294,28 @@ public class Commands {
             }
         }
     }
+
+
+    public void UpdateState(){
+        if (pet.getHealth() <= 0){
+            pet.setHealth(0);
+            pet.setState("dead");
+        } else if (pet.getSleep() <= 0){
+            pet.setSleep(0);
+            pet.setState("sleeping");
+        }
+        else if (pet.getHappiness() > 85){
+            pet.setState("happy");
+        } else if (pet.getHappiness() < 85 && pet.getHappiness() > 35){
+            pet.setState("normal");
+        } else {pet.setState("mad");}
+    }
     private String checkState() {
         return "hello";
     }
+    private int RandomLostValue() {
+        random = new Random();
+        return random.nextInt(100);
+    }
+
 }
