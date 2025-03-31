@@ -10,13 +10,13 @@
 		"playerScore":0
 	},
 	"slot2": {
-		"petType":"delivery_truck",
-		"name":"Pierre",
-		"health":98,
-		"sleep":96,
-		"fullness":94,
-		"happiness":96,
-		"state":"happy",
+		"petType":"monster_truck",
+		"name":"Hello",
+		"health":90,
+		"sleep":120,
+		"fullness":120,
+		"happiness":90,
+		"state":"normal",
 		"playerScore":0
 	},
 	"slot3": {
@@ -64,5 +64,5 @@
 		"password":"Robert",
 		"time restrictions":"None"
 	},
-	"lastLogin": "2025-03-31T18:19:08.971137300"
+	"lastLogin": "2025-03-31T18:49:59.968540400"
 }

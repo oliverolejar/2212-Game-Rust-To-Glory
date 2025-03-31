@@ -21,13 +21,12 @@ public class GameFrame extends JFrame {
 
         // Set the frame to be undecorated and full screen
         setUndecorated(true);
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        setSize(screenSize.width, screenSize.height);
 
         // Apply time decay to pets based on time since last login
         PetDecay timeDecay = new PetDecay();
         timeDecay.applyTimeDecay();
-        GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
-        gd.setFullScreenWindow(this);
-
 
         // Create the card layout and the main panel
         cardLayout = new CardLayout();
