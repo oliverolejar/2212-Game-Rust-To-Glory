@@ -1,33 +1,33 @@
 {
 	"slot1": {
-		"petType":"food_truck",
-		"name":"roger",
-		"health":98,
-		"sleep":96,
-		"fullness":94,
-		"happiness":96,
+		"petType":"delivery_truck",
+		"name":"P1",
+		"health":100,
+		"sleep":100,
+		"fullness":100,
+		"happiness":100,
 		"state":"normal",
 		"playerScore":0
 	},
 	"slot2": {
+		"petType":"food_truck",
+		"name":"P2",
+		"health":120,
+		"sleep":90,
+		"fullness":90,
+		"happiness":120,
+		"state":"normal",
+		"playerScore":0
+	},
+	"slot3": {
 		"petType":"monster_truck",
-		"name":"Hello",
+		"name":"P3",
 		"health":90,
 		"sleep":120,
 		"fullness":120,
 		"happiness":90,
 		"state":"normal",
 		"playerScore":0
-	},
-	"slot3": {
-		"petType":"monster_truck",
-		"name":"T2",
-		"health":98,
-		"sleep":96,
-		"fullness":94,
-		"happiness":96,
-		"state":"happy",
-		"playerScore":1000
 	},
 	"inventory1": {
 		"gasoline":1,
