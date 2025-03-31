@@ -19,6 +19,15 @@ public class GameFrame extends JFrame {
         super("Truck Game");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
+<<<<<<< HEAD
+        // Set the size of the window to match the screen dimensions
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        setSize(screenSize.width, screenSize.height);
+
+        // Allow the window to be resizable and keep the title bar
+        setResizable(true);
+=======
+>>>>>>> 9cd2489231e85462a9a3edee28cd2d5ece250585
         // Set the frame to be undecorated and full screen
         setUndecorated(true);
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -80,6 +89,21 @@ public class GameFrame extends JFrame {
         cardLayout.show(mainPanel, screenName);
     }
 
+<<<<<<< HEAD
+
+
+    public void openingLoadgame(){
+
+        // Create a new LoadGamePanel
+        LoadGamePanel loadGamePanel = new LoadGamePanel(this);
+        System.out.println("LoadGamePanel created:");
+
+        // Add LoadGameFrame to the main panel
+        mainPanel.add(loadGamePanel, "LoadGame");
+        System.out.println("LoadGameFrame added to main panel");
+        // Show the LoadGame screen
+        showScreen("LoadGame");
+=======
     public void showCommandsPanel(Pet pet, Inventory inventory) {
     // Create Commands object and assign the pet
     Commands commands = new Commands(pet, inventory);
@@ -94,30 +118,8 @@ public class GameFrame extends JFrame {
             ((CommandsPanel) comp).updatePet(pet);
             break;
         }
+>>>>>>> 9cd2489231e85462a9a3edee28cd2d5ece250585
     }
-    
-    // Create the CommandsPanel only if it doesn't exist
-    if (!commandsPanelExists) {
-        CommandsPanel commandsPanel = new CommandsPanel(commands, this);
-        mainPanel.add(commandsPanel, "Commands");
-    }
-    
-    // Switch to the CommandsPanel
-    showScreen("GameHome");
-}
-
-public void openingLoadgame(){
-
-    // Create a new LoadGamePanel
-    LoadGamePanel loadGamePanel = new LoadGamePanel(this);
-    System.out.println("LoadGamePanel created:");
-
-    // Add LoadGameFrame to the main panel
-    mainPanel.add(loadGamePanel, "LoadGame");
-    System.out.println("LoadGameFrame added to main panel");
-    // Show the LoadGame screen
-    showScreen("LoadGame");
-}
 
 
     // Method to handle the completion of LoadGame
@@ -149,41 +151,44 @@ public void openingLoadgame(){
         System.out.println("LoadGame screen shown");
     }
 
-private void playBackgroundMusic() {
-    try {
-        File musicFile = new File("background_music.wav");
-        if (!musicFile.exists()) {
-            System.err.println("Music file not found: " + musicFile.getAbsolutePath());
-            return;
-        }
-
-        AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(musicFile);
-        backgroundClip = AudioSystem.getClip();
-        backgroundClip.open(audioInputStream);
-        backgroundClip.loop(Clip.LOOP_CONTINUOUSLY);
-        this.setMusicVolume(68); // Set initial volume to 68%
-        backgroundClip.start();
-    } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
-        e.printStackTrace();
-    }
-}
-
-// Method to adjust the volume of the background music
-public void setMusicVolume(float volume) {
-    if (backgroundClip != null && backgroundClip.isOpen()) {
+    private void playBackgroundMusic() {
         try {
-            FloatControl volumeControl = (FloatControl) backgroundClip.getControl(FloatControl.Type.MASTER_GAIN);
-            float min = volumeControl.getMinimum();
-            float max = volumeControl.getMaximum();
-            float gain = min + (volume / 100) * (max - min); // Map volume (0-100) to gain range
-            volumeControl.setValue(gain);
-            System.out.println("Volume set to: " + volume + " (Gain: " + gain + ")");
-        } catch (IllegalArgumentException e) {
-            System.err.println("Volume control not supported for this audio clip.");
+            File musicFile = new File("background_music.wav");
+            if (!musicFile.exists()) {
+                System.err.println("Music file not found: " + musicFile.getAbsolutePath());
+                return;
+            }
+
+            AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(musicFile);
+            backgroundClip = AudioSystem.getClip();
+            backgroundClip.open(audioInputStream);
+            backgroundClip.loop(Clip.LOOP_CONTINUOUSLY);
+            this.setMusicVolume(68); // Set initial volume to 68%
+            backgroundClip.start();
+        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+            e.printStackTrace();
         }
-    } else {
-        System.err.println("Background clip is null or not open.");
     }
+
+    // Method to adjust the volume of the background music
+    public void setMusicVolume(float volume) {
+        if (backgroundClip != null && backgroundClip.isOpen()) {
+            try {
+                FloatControl volumeControl = (FloatControl) backgroundClip.getControl(FloatControl.Type.MASTER_GAIN);
+                float min = volumeControl.getMinimum();
+                float max = volumeControl.getMaximum();
+                float gain = min + (volume / 100) * (max - min); // Map volume (0-100) to gain range
+                volumeControl.setValue(gain);
+                System.out.println("Volume set to: " + volume + " (Gain: " + gain + ")");
+            } catch (IllegalArgumentException e) {
+                System.err.println("Volume control not supported for this audio clip.");
+            }
+        } else {
+            System.err.println("Background clip is null or not open.");
+        }
+    }
+<<<<<<< HEAD
+=======
 }
     public void showParentalControls(String previousScreen) {
     // Create a new ParentalControlsPanel without a Pet parameter
@@ -207,6 +212,7 @@ public void setMusicVolume(float volume) {
     // This method shows the previous screen after returning from parental controls
         showScreen(previousScreen);
     }
+>>>>>>> 9cd2489231e85462a9a3edee28cd2d5ece250585
 
     public void onPetTypeSelected(String petType, String petString) {
         // Create a new NameInputPanel with the selected pet type
@@ -230,6 +236,17 @@ public void setMusicVolume(float volume) {
         InventoryPanel inventoryPanel = new InventoryPanel(this, inventory);
         mainPanel.add(inventoryPanel, "Inventory");
         showScreen("Inventory");
+    }
+
+    public void showParentalControls(String screenName) {
+        // Create a new ParentalControlsPanel
+        ParentalControlsPanel parentalControlsPanel = new ParentalControlsPanel(this, screenName);
+    
+        // Add the ParentalControlsPanel to the main panel
+        mainPanel.add(parentalControlsPanel, "ParentalControls");
+    
+        // Show the Parental Controls screen
+        showScreen("ParentalControls");
     }
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new GameFrame());
