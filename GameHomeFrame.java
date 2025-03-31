@@ -25,14 +25,14 @@ public class GameHomeFrame extends JPanel {
     private Image backgroundImage;
     private int truckWidth;  // Declare truck dimensions as instance variables
     private int truckHeight;
-    private Image truckImage;
+    private JLabel truckLabel; // JLabel for the pet sprite
+    private Timer bounceTimer; // Timer for bounce animation
     private JPanel centerPanel;
     private JLabel score;
 
-    public GameHomeFrame(GameHome home, GameFrame parent){
-        //sets gamehome and parentframe objects
+    public GameHomeFrame(GameHome home, GameFrame parent) {
         this.Home = home;
-        this.parentframe = parent; 
+        this.parentframe = parent;
         this.pet = Home.getPet();
         setLayout(new BorderLayout());
         this.inventory = home.getGameHomeInv();
@@ -40,9 +40,40 @@ public class GameHomeFrame extends JPanel {
         this.petToJson = new PetToJson(); // Initialize petToJson
         score = new JLabel("score: " + pet.getScore());
         backgroundImage = new ImageIcon("images/background.jpg").getImage();
-        // Use a BorderLayout with some spacing
         setLayout(new BorderLayout(20, 20));
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
+        // Top panel with pet name and buttons
+        JPanel topPanel = new JPanel(new FlowLayout());
+        JLabel petNameLabel = StyleSheet.createStyledLabel("Pet Name: " + pet.getName(), 16f, Color.WHITE);
+        topPanel.add(petNameLabel);
+
+        JButton settingsButton = StyleSheet.createStyledButton("Settings");
+        settingsButton.addActionListener(e -> parentframe.showScreen("Settings"));
+        topPanel.add(settingsButton);
+
+        JButton inventoryButton = StyleSheet.createStyledButton("Inventory");
+        inventoryButton.addActionListener(e -> parentframe.enterInventory(inventory));
+        topPanel.add(inventoryButton);
+
+        JButton miniGameButton = StyleSheet.createStyledButton("Get Items for your Truck");
+        miniGameButton.addActionListener(e -> parentframe.enterMinigame(inventory, pet));
+        topPanel.add(miniGameButton);
+
+        JButton exitGameButton = StyleSheet.createStyledButton("Exit Game");
+        exitGameButton.addActionListener(e -> parentframe.showScreen("MainMenu"));
+        topPanel.add(exitGameButton);
+
+        add(topPanel, BorderLayout.NORTH);
+
+        JButton saveGameButton = StyleSheet.createStyledButton("Save Game");
+        saveGameButton.addActionListener(e -> SaveGame());
+        topPanel.setOpaque(false);
+        topPanel.add(saveGameButton);
+
+        //truck icon in the middle of screen
+        centerPanel = new JPanel(new GridBagLayout());
+        centerPanel.setOpaque(false); // Make panel transparent
 
         // Set truck dimensions based on pet type
         if (pet.getPetType().equals("delivery_truck")) {
@@ -55,63 +86,25 @@ public class GameHomeFrame extends JPanel {
 
         this.SaveGame();
 
-        //Menu buttons located at top of screen
-        JPanel topPanel = new JPanel(new FlowLayout());
+        // Load and scale the pet sprite
+        String petsprite = "sprites/" + pet.getPetType() + "_" + pet.getState() + ".png";
+        ImageIcon truckIcon = new ImageIcon(new ImageIcon(petsprite).getImage().getScaledInstance(truckWidth, truckHeight, Image.SCALE_SMOOTH));
+        truckLabel = new JLabel(truckIcon);
 
-        // Add pet name label
-        JLabel petNameLabel = new JLabel("Pet Name: " + pet.getName());
-        topPanel.add(petNameLabel);
-
-        JButton SettingsButton = new JButton("Settings");
-        SettingsButton.addActionListener(e -> parentframe.showScreen("Settings"));
-        topPanel.add(SettingsButton);
-        JButton InventoryButton = new JButton("Inventory");
-        InventoryButton.addActionListener(e -> parentframe.enterInventory(inventory));
-        topPanel.add(InventoryButton);
-        JButton MiniGameButton = new JButton("Get Items for your Truck");
-        MiniGameButton.addActionListener(e -> parentframe.enterMinigame(inventory, pet));
-        topPanel.add(MiniGameButton);
-        JButton ExitGame = new JButton("Exit Game");
-        ExitGame.addActionListener(e -> parentframe.showScreen("MainMenu"));
-        topPanel.add(ExitGame);
-        add(topPanel, BorderLayout.NORTH);{
-        JButton SaveGame = new JButton("Save Game");
-        SaveGame.addActionListener(e -> SaveGame());
-        topPanel.setOpaque(false);
-        topPanel.add(SaveGame);
-
-        //truck icon in the middle of screen
-        centerPanel = new JPanel() {
+        // Add bounce animation using a Swing Timer
+        bounceTimer = new Timer(30, new ActionListener() {
             private double angle = 0; // Used for sine wave calculation
-            {
-                // Load and scale the image
-                String petsprite = "sprites/" + pet.getPetType() + "_" + pet.getState() + ".png";
-                ImageIcon icon = new ImageIcon(petsprite);
-                truckImage = icon.getImage().getScaledInstance(truckWidth, truckHeight, Image.SCALE_SMOOTH);
-
-                // Timer for bounce animation
-                Timer timer = new Timer(30, new ActionListener() {
-                    @Override
-                    public void actionPerformed(ActionEvent e) {
-                        angle += 0.05; // Adjust to change bounce speed
-                        repaint();
-                    }
-                });
-                timer.start();
-            }
 
             @Override
-            protected void paintComponent(Graphics g) {
-                super.paintComponent(g);
-                // Calculate vertical offset using sine wave
-                int offsetY = (int) (10 * Math.sin(angle));
-                // Center the image with the bounce offset
-                int x = (getWidth() - truckWidth) / 2;
-                int y = (getHeight() - truckHeight) / 2 + offsetY;
-                g.drawImage(truckImage, x, y, truckWidth, truckHeight, this);
+            public void actionPerformed(ActionEvent e) {
+                angle += 0.05; // Adjust to change bounce speed
+                int offsetY = (int) (20 * Math.sin(angle)); // Calculate vertical offset
+                truckLabel.setLocation(truckLabel.getX(), centerPanel.getHeight() / 2 - truckHeight / 2 + offsetY);
             }
-        };
-        centerPanel.setOpaque(false); // Make panel transparent
+        });
+        bounceTimer.start();
+
+        centerPanel.add(truckLabel);
         add(centerPanel, BorderLayout.CENTER);
 
         //statspanel
@@ -200,13 +193,13 @@ public class GameHomeFrame extends JPanel {
         //truck interaction menu at the bottom
         JPanel bottomPanel = new JPanel(new GridLayout(1, 7));
 
-        JButton FeedButton = new JButton("Feed (F)");
-        JButton DriveButton = new JButton("Drive (D)");
-        JButton WashButton = new JButton("Wash (W)");
-        JButton GiftButton = new JButton("Gift (G)");
-        JButton RestButton = new JButton("Rest (R)");
-        JButton PlayButton = new JButton("Play (P)");
-        JButton MechanicButton = new JButton("Mechanic (M)");
+        JButton FeedButton = StyleSheet.createStyledButton("Feed (F)");
+        JButton DriveButton = StyleSheet.createStyledButton("Drive (D)");
+        JButton WashButton = StyleSheet.createStyledButton("Wash (W)");
+        JButton GiftButton = StyleSheet.createStyledButton("Gift (G)");
+        JButton RestButton = StyleSheet.createStyledButton("Rest (R)");
+        JButton PlayButton = StyleSheet.createStyledButton("Play (P)");
+        JButton MechanicButton = StyleSheet.createStyledButton("Mechanic (M)");
         
         // Add keyboard shortcuts for the action buttons
         FeedButton.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("F"), "feedAction");
@@ -374,9 +367,6 @@ public class GameHomeFrame extends JPanel {
         bottomPanel.setOpaque(false);
         add(bottomPanel, BorderLayout.SOUTH);
     }
-        
-        
-    }
 
     private void updateStats(JPanel stats, int value, int type){ //Function to update the stat bars
         if (type == 1){ //health
@@ -391,9 +381,8 @@ public class GameHomeFrame extends JPanel {
     }
     private void updateTruckImage() {
         String petsprite = "sprites/" + pet.getPetType() + "_" + pet.getState() + ".png";
-        truckImage = new ImageIcon(petsprite).getImage().getScaledInstance(truckWidth, truckHeight, Image.SCALE_SMOOTH);
-    
-        centerPanel.repaint(); // Force the panel to repaint with the new image
+        ImageIcon truckIcon = new ImageIcon(new ImageIcon(petsprite).getImage().getScaledInstance(truckWidth, truckHeight, Image.SCALE_SMOOTH));
+        truckLabel.setIcon(truckIcon); // Update the JLabel's icon
     }
     private void SaveGame(){
         System.out.println("Saving game...");
@@ -443,7 +432,7 @@ public class GameHomeFrame extends JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         if (backgroundImage != null) {
-            g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+            g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), new Color(255, 255, 255, 200), this); // Opaque background
         }
     }
 }
