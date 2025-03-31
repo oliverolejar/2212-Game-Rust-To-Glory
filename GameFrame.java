@@ -6,6 +6,7 @@ import java.io.IOException;
 import javax.sound.sampled.*;
 import javax.swing.*;
 
+
 public class GameFrame extends JFrame {
 
     private CardLayout cardLayout;
@@ -17,12 +18,7 @@ public class GameFrame extends JFrame {
     public GameFrame() {
         super("Truck Game");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(800, 600);
 
-<<<<<<< HEAD
-        // Play background music
-        //playBackgroundMusic();
-=======
         // Set the frame to be undecorated and full screen
         setUndecorated(true);
 
@@ -31,7 +27,6 @@ public class GameFrame extends JFrame {
         timeDecay.applyTimeDecay();
         GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
         gd.setFullScreenWindow(this);
->>>>>>> 00c2ddf125d72811ed7436b5aba1cff891b47d8a
 
 
         // Create the card layout and the main panel
@@ -44,7 +39,6 @@ public class GameFrame extends JFrame {
         SettingsPanel settingsPanel = new SettingsPanel(this);
 
         // NameInputPanel will be created dynamically when needed
-        // ... add more panels like SettingsPanel, GamePanel, etc.
         TutorialPanel tutorialPanel = new TutorialPanel(this);
         NameInputPanel nameInputPanel = new NameInputPanel(this, "","");
         LoadGamePanel loadGamePanel = new LoadGamePanel(this);
@@ -87,9 +81,9 @@ public class GameFrame extends JFrame {
         cardLayout.show(mainPanel, screenName);
     }
 
-    public void showCommandsPanel(Pet pet) {
+    public void showCommandsPanel(Pet pet, Inventory inventory) {
     // Create Commands object and assign the pet
-    Commands commands = new Commands(pet);
+    Commands commands = new Commands(pet, inventory);
     commands.pet = pet;
     
     // Check if CommandsPanel already exists
@@ -192,6 +186,28 @@ public void setMusicVolume(float volume) {
         System.err.println("Background clip is null or not open.");
     }
 }
+    public void showParentalControls(String previousScreen) {
+    // Create a new ParentalControlsPanel without a Pet parameter
+    ParentalControlsPanel parentalControlsPanel = new ParentalControlsPanel(this, previousScreen);
+    
+    // Remove any existing panel
+    for (Component comp : mainPanel.getComponents()) {
+        if (comp instanceof ParentalControlsPanel) {
+            mainPanel.remove(comp);
+            break;
+        }
+    }
+    
+    // Add the new panel
+    mainPanel.add(parentalControlsPanel, "ParentalControls");
+    
+    // Show the ParentalControls screen
+    showScreen("ParentalControls");
+}
+    public void returnFromParentalControls(String previousScreen) {
+    // This method shows the previous screen after returning from parental controls
+        showScreen(previousScreen);
+    }
 
     public void onPetTypeSelected(String petType, String petString) {
         // Create a new NameInputPanel with the selected pet type
