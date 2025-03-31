@@ -1,5 +1,6 @@
 import java.util.Random;
 import java.util.ArrayList;
+import javax.swing.JOptionPane;
 
 public class Commands {
 
@@ -10,8 +11,11 @@ public class Commands {
     public int type;
     private int randomcheck;
     private Random random;
-    public Commands(Pet pett) {
+    private Inventory inventory;
+    public Commands(Pet pett, Inventory inventory) {
         this.pet = pett;
+        this.inventory = inventory;
+
         if (pet.getPetType() == "delivery_truck"){
             this.type = 1;
         } else if (pet.getPetType() == "food_truck"){
@@ -78,6 +82,14 @@ public class Commands {
     }
 
     public void feed() {
+        if (this.inventory.getFoodItems().isEmpty()) {
+            JOptionPane.showMessageDialog(null, "You have no food to feed your pet", "No Food", JOptionPane.WARNING_MESSAGE);
+            return;
+        } else {
+            String food = this.inventory.getFoodItems().get(0);
+            this.inventory.removeFoodItem(food);
+            JOptionPane.showMessageDialog(null, "You fed your pet " + food, "Feeding", JOptionPane.INFORMATION_MESSAGE);
+        }
         if (type == 1){
             if (pet.getFullness() + 25 > 100) {
                 pet.setFullness(100);
@@ -104,6 +116,14 @@ public class Commands {
     }
 
     public void giveGift() {
+        if (this.inventory.getGiftItems().isEmpty()) {
+            JOptionPane.showMessageDialog(null, "You have no gifts to give your pet", "No Gifts", JOptionPane.WARNING_MESSAGE);
+            return;
+        } else {
+            String food = this.inventory.getGiftItems().get(0);
+            this.inventory.removeFoodItem(food);
+            JOptionPane.showMessageDialog(null, "You gave your pet " + food, "Gift", JOptionPane.INFORMATION_MESSAGE);
+        }
         if (type == 1){
             if (pet.getHappiness() + 50 > 100){
                 pet.setHappiness(100);
@@ -126,6 +146,13 @@ public class Commands {
     }
 
     public void takeToMechanic() {
+        if (!this.inventory.removeWrench()) {
+            JOptionPane.showMessageDialog(null, "You have no wrenches to take your pet to the mechanic", "No wrenches", JOptionPane.WARNING_MESSAGE);
+            return;
+        } else {
+            this.inventory.removeWrench();
+            JOptionPane.showMessageDialog(null, "You took your pet to the mechanic and used a wrench" ,"Mechanic", JOptionPane.INFORMATION_MESSAGE);
+        }
         if (type == 1){
             if (pet.getHealth() + 75 > 100){
                 pet.setHealth(100);
