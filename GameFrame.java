@@ -1,4 +1,6 @@
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.File;
 import java.io.IOException;
 import javax.sound.sampled.*;
@@ -17,6 +19,10 @@ public class GameFrame extends JFrame {
         super("Truck Game");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(800, 600);
+
+        // Apply time decay to pets based on time since last login
+        PetDecay timeDecay = new PetDecay();
+        timeDecay.applyTimeDecay();
 
         // Play background music
         //playBackgroundMusic();
@@ -56,6 +62,16 @@ public class GameFrame extends JFrame {
         // Show the window
         setLocationRelativeTo(null);
         setVisible(true);
+
+        // Add a window listener to handle window closing
+        this.addWindowListener(new WindowAdapter() {
+        @Override
+        public void windowClosing(WindowEvent e) {
+            // Update the last login time before exit
+            PetDecay petDecay = new PetDecay();
+            petDecay.updateLastLoginTime();
+            }
+        });
     }
 
     // A method to switch to a screen by name
