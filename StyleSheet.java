@@ -35,6 +35,7 @@ public class StyleSheet {
                 g2d.setColor(new Color(0, 0, 0, 128)); // Black with 50% transparency
                 g2d.fillRect(0, 0, getWidth(), getHeight());
                 g2d.dispose();
+                super.paintComponent(g); // Paint the panel
             }
         };
     }

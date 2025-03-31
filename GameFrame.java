@@ -30,7 +30,6 @@ public class GameFrame extends JFrame {
         SettingsPanel settingsPanel = new SettingsPanel(this);
 
         // NameInputPanel will be created dynamically when needed
-        // ... add more panels like SettingsPanel, GamePanel, etc.
         TutorialPanel tutorialPanel = new TutorialPanel(this);
         NameInputPanel nameInputPanel = new NameInputPanel(this, "","");
         LoadGamePanel loadGamePanel = new LoadGamePanel(this);

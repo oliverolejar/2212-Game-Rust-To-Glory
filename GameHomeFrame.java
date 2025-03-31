@@ -76,6 +76,7 @@ public class GameHomeFrame extends JPanel {
         add(topPanel, BorderLayout.NORTH);{
         JButton SaveGame = new JButton("Save Game");
         SaveGame.addActionListener(e -> SaveGame());
+        topPanel.setOpaque(false);
         topPanel.add(SaveGame);
 
         //truck icon in the middle of screen
@@ -123,6 +124,7 @@ public class GameHomeFrame extends JPanel {
         HealthB.setPreferredSize(new Dimension(150, 5));
         healthP.add(healthL, BorderLayout.NORTH);
         healthP.add(HealthB, BorderLayout.CENTER);
+        stats.setOpaque(false);
         stats.add(healthP);
 
         stats.add(new JPanel()); //spacer
@@ -337,6 +339,7 @@ public class GameHomeFrame extends JPanel {
         bottomPanel.add(RestButton);
         bottomPanel.add(PlayButton);
         bottomPanel.add(MechanicButton);
+        bottomPanel.setOpaque(false);
         add(bottomPanel, BorderLayout.SOUTH);
     }
         
