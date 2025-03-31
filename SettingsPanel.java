@@ -6,9 +6,6 @@ public class SettingsPanel extends JPanel {
     private int brightness;
     private Image backgroundImage;
 
-    // Add a new font for titles
-    private static final Font TITLE_FONT = new Font("Arial", Font.BOLD, 18);
-
     public SettingsPanel(GameFrame gameFrame) {
 
         // Load previously saved settings
@@ -49,7 +46,6 @@ public class SettingsPanel extends JPanel {
         // Volume Slider
         // --------------------------------------------------
         JLabel volumeLabel = new JLabel("Volume:");
-        volumeLabel.setFont(TITLE_FONT); // Apply title font
         volumeLabel.setForeground(Color.WHITE); // White text for better visibility
         slidersGbc.gridx = 0;
         slidersGbc.gridy = 0;
@@ -68,7 +64,6 @@ public class SettingsPanel extends JPanel {
         // Brightness Slider
         // --------------------------------------------------
         JLabel brightnessLabel = new JLabel("Brightness:");
-        brightnessLabel.setFont(TITLE_FONT); // Apply title font
         brightnessLabel.setForeground(Color.WHITE); // White text for better visibility
         slidersGbc.gridx = 0;
         slidersGbc.gridy = 1;
@@ -89,7 +84,7 @@ public class SettingsPanel extends JPanel {
         // --------------------------------------------------
         // Save Button
         // --------------------------------------------------
-        JButton saveButton = StyleSheet.createStyledButton("Save"); // Styled button
+        JButton saveButton = StyleSheet.createStyledButton("Save");
         saveButton.addActionListener(e -> {
             petToJson.updateJsonSettings("settings", volume, brightness);
             JOptionPane.showMessageDialog(null, "Settings saved!");
@@ -102,7 +97,7 @@ public class SettingsPanel extends JPanel {
         // --------------------------------------------------
         // Back Button
         // --------------------------------------------------
-        JButton backButton = StyleSheet.createStyledButton("Back"); // Styled button
+        JButton backButton = StyleSheet.createStyledButton("Back");
         backButton.addActionListener(e -> gameFrame.showScreen("MainMenu"));
         gbc.gridx = 1;
         gbc.gridy = 1;
