@@ -1,12 +1,12 @@
 # Rust to Glory
 
-Rust to Glory is a pet game created as a final project for CS2212 at Western University. It was created by **Arjun Krishnatry**, **Oliver Olejar**, **John Macphie**, **Max Tallie**, and **Gian Repaso** in the Winter 2025 term. In the game, you can select a truck to keep as a pet and you have to keep it alive by doing various actions to increase its happiness, fullness, health, and sleep. You use some items acquired from a minigame in the game to use in certain actions, however, others do not require these items. You can save and load previously made pets to continue your journey. Parental Controls are available to control and monitor your child's usage of the game.
+Rust to Glory is a pet game created as a final project for CS2212 at Western University. It was created by **Arjun Krishnatry**, **Oliver Olejar**, **John Macphie**, **Max Taillon**, and **Gian Repaso** in the Winter 2025 term. In the game, you can select a truck to keep as a pet and you have to keep it alive by doing various actions to increase its happiness, fullness, health, and sleep. You use some items acquired from a minigame in the game to use in certain actions, however, others do not require these items. You can save and load previously made pets to continue your journey. Parental Controls are available to control and monitor your child's usage of the game.
 
 ---
 
 ## Required Libraries
 
-No external libraries are required for the game as all of the libraries used are part of the Java language itself. The game is built using **Java SE 17**. Ensure you have the correct version of Java installed before proceeding.
+No external libraries are required for the game as all of the libraries used are part of the Java language itself. The game is built using **Java SE 23+**. Ensure you have the correct version of Java installed before proceeding.
 
 ---
 
@@ -101,7 +101,7 @@ To open up Parental Controls, the initial password is `Robert`. From inside the 
 ## Additional Notes for the TA
 
 **Testing the Game:**
-   - Ensure that Java SE 17 or higher is installed on your machine.
+   - Ensure that Java SE 23 or higher is installed on your machine.
    - Follow the instructions in the "Running the Software" section to run the game.
 
 ## Credits
@@ -109,7 +109,7 @@ To open up Parental Controls, the initial password is `Robert`. From inside the 
 - **Arjun Krishnatry** 
 - **Oliver Olejar** 
 - **John Macphie**
-- **Max Tallie** 
+- **Max Taillon** 
 - **Gian Repaso** 
 
 
