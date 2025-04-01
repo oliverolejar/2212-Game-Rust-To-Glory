@@ -16,11 +16,11 @@ public class Commands {
         this.pet = pett;
         this.inventory = inventory;
 
-        if (pet.getPetType() == "delivery_truck"){
+        if ( (pet.getPetType()).equals("delivery_truck") ){
             this.type = 1;
-        } else if (pet.getPetType() == "food_truck"){
+        } else if ( (pet.getPetType()).equals("food_truck") ){
             this.type = 2;
-        } else if (pet.getPetType() == "monster_truck"){
+        } else if ( (pet.getPetType()).equals("monster_truck") ){
             this.type = 3;
         }
         if (pet.getFullness() < 120) {
