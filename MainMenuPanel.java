@@ -142,7 +142,7 @@ public class MainMenuPanel extends JPanel {
         tutorialButton.addActionListener(e -> parentFrame.showScreen("Tutorial"));
         loadGameButton.addActionListener(e -> parentFrame.openingLoadgame());
         newGameButton.addActionListener(e -> parentFrame.showScreen("PetSelection"));
-        settingsButton.addActionListener(e -> parentFrame.showScreen("Settings"));
+        settingsButton.addActionListener(e -> parentFrame.showSettings("MainMenu"));
         parentalControlsButton.addActionListener(e -> parentFrame.showParentalControls("MainMenu"));
         creditsButton.addActionListener(e -> parentFrame.showScreen("Credits"));
     }
