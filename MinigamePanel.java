@@ -11,6 +11,8 @@ public class MinigamePanel extends JPanel {
     private Timer timer;
     private Inventory inventory;
     private GameFrame parentFrame; // Reference to the parent frame
+    private int truckWidth;  // Declare truck dimensions as instance variables
+    private int truckHeight;
 
     // Icons for each vehicle
     private ImageIcon opponentCarIcon;
@@ -36,24 +38,26 @@ public class MinigamePanel extends JPanel {
     private Image backgroundImage;
 
     public MinigamePanel(GameFrame parentFrame, Inventory inventory, Pet pet) {
-        this.parentFrame = parentFrame; // Store reference to the parent frame
+        this.parentFrame = parentFrame;
         this.inventory = inventory;
 
         backgroundImage = new ImageIcon("images/background.jpg").getImage();
-        // Use a BorderLayout with some spacing
-        setLayout(new BorderLayout(20, 20));
-        setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
-
-
-
-        // Dummy pet sprite for testing
-        String petSprite = "images/car_icon.png";
-
         setLayout(null); // Using absolute positioning for a custom layout
 
-        // Load icons (adjust paths or use getResource as needed)
-        opponentCarIcon = loadScaledIcon("images/car_icon.png", 60, 60);
-        petCarIcon = loadScaledIcon(petSprite, 80, 80);
+        // Dummy pet sprite for testing
+        String petSprite = "sprites/" + pet.getPetType() + "_" + pet.getState() + ".png";
+
+        // Load icons with larger dimensions
+        opponentCarIcon = loadScaledIcon("sprites/food_truck_mad.png", 300, 300); // Increased size
+         // Set truck dimensions based on pet type
+         if (pet.getPetType().equals("delivery_truck")) {
+            truckWidth = 550;
+            truckHeight = 300;
+        } else {
+            truckWidth = 300;
+            truckHeight = 300;
+        }
+        petCarIcon = loadScaledIcon(petSprite, truckWidth, truckHeight); // Increased size
 
         // Create labels for Opponent 1, User Truck, Opponent 2
         opponent1Label = new JLabel("Opponent 1", opponentCarIcon, JLabel.CENTER);
@@ -74,7 +78,6 @@ public class MinigamePanel extends JPanel {
         // Label at the bottom with instructions
         instructionLabel = new JLabel("Press SPACE Fast and beat the other cars!", JLabel.CENTER);
         instructionLabel.setFont(new Font("Arial", Font.BOLD, 16));
-        instructionLabel.setBounds(0, 480, 800, 30); // Adjust size as needed
         add(instructionLabel);
 
         // Initialize positions (so they start at the left)
@@ -82,10 +85,6 @@ public class MinigamePanel extends JPanel {
         opp1X = START_X;
         opp2X = START_X;
 
-        // Position the labels
-        updatePositions();
-
-        // Make this panel focusable so it can receive key events
         setFocusable(true);
 
         // Key listener for SPACE presses (increments userScore)
@@ -102,7 +101,6 @@ public class MinigamePanel extends JPanel {
 
         // Timer that increments the computers' scores every second
         timer = new Timer(1000, e -> {
-            // Each opponent randomly gains 0–2 points
             computer1Score += new Random().nextInt(3);
             computer2Score += new Random().nextInt(3);
             updatePositions();
@@ -111,39 +109,47 @@ public class MinigamePanel extends JPanel {
         timer.start();
     }
 
+    private void updatePositions() {
+        int panelWidth = getWidth();
+        int panelHeight = getHeight();
+
+        int scaledStartX = (int) (panelWidth * 0.05);
+        int scaledEndX = (int) (panelWidth * 0.9);
+
+        // Update fractions based on the new winning condition (25 presses)
+        double userFraction = Math.min(userScore, 25) / 25.0;
+        double opp1Fraction = Math.min(computer1Score, 25) / 25.0;
+        double opp2Fraction = Math.min(computer2Score, 25) / 25.0;
+
+        userX = scaledStartX + (int) ((scaledEndX - scaledStartX) * userFraction);
+        opp1X = scaledStartX + (int) ((scaledEndX - scaledStartX) * opp1Fraction);
+        opp2X = scaledStartX + (int) ((scaledEndX - scaledStartX) * opp2Fraction);
+
+        int laneHeight = panelHeight / 5;
+
+        // Update label bounds with larger sizes
+        opponent1Label.setBounds(opp1X, laneHeight, 300, 300); // Increased size
+        userTruckLabel.setBounds(userX, laneHeight * 2, 600, 300); // Increased size
+        opponent2Label.setBounds(opp2X, laneHeight * 3, 300, 300); // Increased size
+
+        instructionLabel.setBounds(0, panelHeight - 50, panelWidth, 30);
+
+        repaint();
+    }
+    
     @Override
     public void addNotify() {
         super.addNotify();
         requestFocusInWindow(); // Request focus when the panel is added to the container
     }
 
-    /**
-     * Moves each label horizontally based on how close its score is to 50.
-     */
-    private void updatePositions() {
-        // Convert each score to a fraction of the race distance (0.0 to 1.0)
-        double userFraction = Math.min(userScore, 50) / 50.0;
-        double opp1Fraction = Math.min(computer1Score, 50) / 50.0;
-        double opp2Fraction = Math.min(computer2Score, 50) / 50.0;
-
-        // Calculate each label's x-position
-        userX = START_X + (int) ((END_X - START_X) * userFraction);
-        opp1X = START_X + (int) ((END_X - START_X) * opp1Fraction);
-        opp2X = START_X + (int) ((END_X - START_X) * opp2Fraction);
-
-        // Update label bounds (y-coordinates are fixed for each lane)
-        opponent1Label.setBounds(opp1X, 50, 100, 100);
-        userTruckLabel.setBounds(userX, 200, 100, 100);
-        opponent2Label.setBounds(opp2X, 350, 100, 100);
-
-        // Repaint so we see the movement
-        repaint();
-    }
+ 
 
     private void checkForWinner() {
-        if (userScore >= 50 || computer1Score >= 50 || computer2Score >= 50) {
+        // Update the winning condition to 25 presses
+        if (userScore >= 25 || computer1Score >= 25 || computer2Score >= 25) {
             timer.stop();
-            if (userScore >= 50) {
+            if (userScore >= 25) {
                 // Player wins
                 rewardWinner();
             } else {
