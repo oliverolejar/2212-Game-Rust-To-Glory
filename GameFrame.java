@@ -19,6 +19,7 @@ public class GameFrame extends JFrame {
     private GameHome gameHome; // GameHome will be created dynamically
     private GameHomeFrame gameHomeFrame; // GameHomeFrame will also be created dynamically
     private Clip backgroundClip; // Clip for background music
+    private int globalBrightness = 50;
 
     public GameFrame() {
         super("Truck Game");
@@ -40,7 +41,6 @@ public class GameFrame extends JFrame {
         // Create each "screen" as a separate JPanel
         MainMenuPanel mainMenu = new MainMenuPanel(this);
         PetSelectionPanel petSelection = new PetSelectionPanel(this);
-        SettingsPanel settingsPanel = new SettingsPanel(this);
 
         // NameInputPanel will be created dynamically when needed
         TutorialPanel tutorialPanel = new TutorialPanel(this);
@@ -53,7 +53,6 @@ public class GameFrame extends JFrame {
         // Add each panel to mainPanel with a unique string name
         mainPanel.add(mainMenu, "MainMenu");
         mainPanel.add(petSelection, "PetSelection");
-        mainPanel.add(settingsPanel, "Settings");
         mainPanel.add(tutorialPanel, "Tutorial");
         mainPanel.add(nameInputPanel, "NameInput");
         mainPanel.add(loadGamePanel, "LoadGame");
@@ -83,6 +82,17 @@ public class GameFrame extends JFrame {
     // A method to switch to a screen by name
     public void showScreen(String screenName) {
         cardLayout.show(mainPanel, screenName);
+    }
+
+    // Global brightness setter; call repaint() to update brightness on all screens.
+    public void setGlobalBrightness(int brightness) {
+        this.globalBrightness = brightness;
+        mainPanel.repaint(); // Forces a repaint on all child components
+    }
+
+    // Global brightness getter
+    public int getGlobalBrightness() {
+        return globalBrightness;
     }
 
     public void showCommandsPanel(Pet pet, Inventory inventory) {
@@ -207,6 +217,29 @@ public class GameFrame extends JFrame {
         showScreen("ParentalControls");
     }
     public void returnFromParentalControls(String previousScreen) {
+    // This method shows the previous screen after returning from parental controls
+        showScreen(previousScreen);
+    }
+
+    public void showSettings(String previousScreen) {
+        // Create a new ParentalControlsPanel without a Pet parameter
+        SettingsPanel SettingsPanel = new SettingsPanel(this, previousScreen);
+        
+        // Remove any existing panel
+        for (Component comp : mainPanel.getComponents()) {
+            if (comp instanceof SettingsPanel) {
+                mainPanel.remove(comp);
+                break;
+            }
+        }
+        
+        // Add the new panel
+        mainPanel.add(SettingsPanel, "Settings");
+        
+        // Show the ParentalControls screen
+        showScreen("Settings");
+    }
+    public void returnfromSettings(String previousScreen) {
     // This method shows the previous screen after returning from parental controls
         showScreen(previousScreen);
     }

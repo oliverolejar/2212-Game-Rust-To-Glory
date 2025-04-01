@@ -1,6 +1,4 @@
 import java.awt.*;
-import java.awt.event.ComponentAdapter;
-import java.awt.event.ComponentEvent;
 import java.io.File;
 import javax.swing.*;
 
@@ -142,7 +140,7 @@ public class MainMenuPanel extends JPanel {
         tutorialButton.addActionListener(e -> parentFrame.showScreen("Tutorial"));
         loadGameButton.addActionListener(e -> parentFrame.openingLoadgame());
         newGameButton.addActionListener(e -> parentFrame.showScreen("PetSelection"));
-        settingsButton.addActionListener(e -> parentFrame.showScreen("Settings"));
+        settingsButton.addActionListener(e -> parentFrame.showSettings("MainMenu"));
         parentalControlsButton.addActionListener(e -> parentFrame.showParentalControls("MainMenu"));
         creditsButton.addActionListener(e -> parentFrame.showScreen("Credits"));
     }
@@ -151,10 +149,20 @@ public class MainMenuPanel extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-
-        // Draw the background image
         if (backgroundImage != null) {
             g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+        }
+        int globalBrightness = parentFrame.getGlobalBrightness();
+        if (globalBrightness < 50) {
+            float fraction = (50 - globalBrightness) / 50.0f;
+            float alpha = fraction * 0.8f; // max 80% darkening
+            g.setColor(new Color(0, 0, 0, (int)(alpha * 255)));
+            g.fillRect(0, 0, getWidth(), getHeight());
+        } else if (globalBrightness > 50) {
+            float fraction = (globalBrightness - 50) / 50.0f;
+            float alpha = fraction * 0.8f; // max 80% lightening
+            g.setColor(new Color(255, 255, 255, (int)(alpha * 255)));
+            g.fillRect(0, 0, getWidth(), getHeight());
         }
     }
 }

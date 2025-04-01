@@ -64,7 +64,7 @@ public class GameHomeFrame extends JPanel {
         topPanel.add(petNameLabel);
 
         JButton SettingsButton = new JButton("Settings");
-        SettingsButton.addActionListener(e -> parentframe.showScreen("Settings"));
+        SettingsButton.addActionListener(e -> parentframe.showSettings("GameHome"));
         topPanel.add(SettingsButton);
         JButton InventoryButton = new JButton("Inventory");
         InventoryButton.addActionListener(e -> parentframe.enterInventory(inventory));
