@@ -23,22 +23,22 @@ public class Commands {
         } else if (pet.getPetType() == "monster_truck"){
             this.type = 3;
         }
-        if (pet.getFullness() < 100) {
+        if (pet.getFullness() < 120) {
             useableComs.add("feed");
         }
-        if (pet.getHappiness() < 100) {
+        if (pet.getHappiness() < 120) {
             useableComs.add("play");
         }
-        if (pet.getSleep() < 100) {
+        if (pet.getSleep() < 120) {
             useableComs.add("goToBed");
         }
-        if (pet.getHealth() < 100) {
+        if (pet.getHealth() < 120) {
             useableComs.add("takeToVet");
         }
-        if (pet.getHappiness() > 100) {
+        if (pet.getHappiness() > 120) {
             useableComs.add("giveGift");
         }
-        if (pet.getHappiness() > 100) {
+        if (pet.getHappiness() > 120) {
             useableComs.add("exercize");
         }
 
@@ -62,8 +62,8 @@ public class Commands {
                 pet.setHappiness(pet.getHappiness() - 15);
             }
         } else if (type == 2){
-            if (pet.getSleep() + 50> 100){
-                pet.setSleep(100);
+            if (pet.getSleep() + 50> 90){
+                pet.setSleep(90);
                 pet.setFullness(pet.getFullness() - 20);
             } else {
                 pet.setSleep(pet.getSleep() + 50);
@@ -73,7 +73,7 @@ public class Commands {
                 pet.setHappiness(pet.getHappiness() - 10);
             }
         } else if (type == 3){
-            pet.setSleep(100);
+            pet.setSleep(120);
             pet.setFullness(pet.getFullness() - 5);
             if (randomcheck < 25){ // bad dream
                 pet.setHappiness(pet.getHappiness() - 20);
@@ -112,15 +112,15 @@ public class Commands {
                     pet.setFullness(pet.getFullness() + 25);
                     pet.setSleep(pet.getSleep() - 10);
             } else if (type == 2){
-                if (pet.getFullness() + 15 > 100) {
-                    pet.setFullness(100);
+                if (pet.getFullness() + 15 > 90) {
+                    pet.setFullness(90);
                     pet.setSleep(pet.getSleep() - 15);
                 } else
                     pet.setFullness(pet.getFullness() + 15);
                     pet.setSleep(pet.getSleep() - 15);
             } else if (type == 3){
-                if (pet.getFullness() + 35 > 100) {
-                    pet.setFullness(100);
+                if (pet.getFullness() + 35 > 120) {
+                    pet.setFullness(120);
                     pet.setSleep(pet.getSleep() - 5);
                 } else
                     pet.setFullness(pet.getFullness() + 35);
@@ -152,13 +152,13 @@ public class Commands {
                     pet.setHappiness(pet.getHappiness() + 50);
                 }
             } else if (type == 2){
-                if (pet.getHappiness() + 75 > 100){
+                if (pet.getHappiness() + 75 > 120){
                     pet.setHappiness(100);
                 } else {
                     pet.setHappiness(pet.getHappiness() + 75);
                 }
             } else if (type == 3){
-                if (pet.getHappiness() + 25 > 100){
+                if (pet.getHappiness() + 25 > 90){
                     pet.setHappiness(100);
                 } else {
                     pet.setHappiness(pet.getHappiness() + 25);
@@ -194,10 +194,10 @@ public class Commands {
                     pet.setHealth(100);
                 }
             } else if (type == 2){
-                pet.setHealth(100);
+                pet.setHealth(120);
             } else if (type == 3){
-                if (pet.getHealth() + 50 > 100){
-                    pet.setHealth(100);
+                if (pet.getHealth() + 50 > 90){
+                    pet.setHealth(90);
                 } else {
                     pet.setHealth(pet.getHealth() + 50);
                 }
@@ -230,8 +230,8 @@ public class Commands {
                 pet.setHealth(pet.getHealth() - 15);
             }
         } else if (type == 2){
-            if (pet.getHappiness() + 35 > 100) {
-                pet.setHappiness(100);
+            if (pet.getHappiness() + 35 > 120) {
+                pet.setHappiness(120);
                 pet.setSleep(pet.getSleep() - 15);
                 pet.setFullness(pet.getFullness() - 15);
             } else {
@@ -245,8 +245,8 @@ public class Commands {
                 pet.setHealth(pet.getHealth() - 10);
             }
         } else if (type == 3){
-            if (pet.getHappiness() + 15 > 100) {
-                pet.setHappiness(100);
+            if (pet.getHappiness() + 15 > 90) {
+                pet.setHappiness(90);
                 pet.setSleep(pet.getSleep() - 5);
                 pet.setFullness(pet.getFullness() - 5);
             } else {
@@ -296,13 +296,13 @@ public class Commands {
             }
 
         } else if (type == 2){
-            if (pet.getHealth() + 30 > 100){
-                pet.setHealth(100);
+            if (pet.getHealth() + 30 > 120){
+                pet.setHealth(120);
             } else {
                 pet.setHealth(pet.getHealth() + 30);
             }
-            if (pet.getHealth() + 30 > 100){
-                pet.setHappiness(100);
+            if (pet.getHealth() + 30 > 120){
+                pet.setHappiness(120);
             } else {
                 pet.setHappiness(pet.getHappiness() + 30);
             }
@@ -316,13 +316,13 @@ public class Commands {
             
 
         } else if (type == 3){
-            if (pet.getHealth() + 10 > 100){
-                pet.setHealth(100);
+            if (pet.getHealth() + 10 > 90){
+                pet.setHealth(90);
             } else {
                 pet.setHealth(pet.getHealth() + 10);
             }
-            if (pet.getHappiness() + 10 > 100){
-                pet.setHappiness(100);
+            if (pet.getHappiness() + 10 > 90){
+                pet.setHappiness(90);
             } else {
                 pet.setHappiness(pet.getHappiness() + 10);
             }
@@ -366,24 +366,24 @@ public class Commands {
                     pet.setHappiness(pet.getHappiness() + 15);
                 }
             } else if (type == 2){
-                if (pet.getHealth() + 25 > 100){
-                    pet.setHealth(100);
+                if (pet.getHealth() + 25 > 120){
+                    pet.setHealth(120);
                 } else {
                     pet.setHealth(pet.getHealth() + 25);
                 }
-                if (pet.getHappiness() + 25 > 100){
-                    pet.setHappiness(100);
+                if (pet.getHappiness() + 25 > 120){
+                    pet.setHappiness(120);
                 } else {
                     pet.setHappiness(pet.getHappiness() + 25);
                 }
             } else if (type == 3){
-                if (pet.getHealth() + 8 > 100){
-                    pet.setHealth(100);
+                if (pet.getHealth() + 8 > 90){
+                    pet.setHealth(90);
                 } else {
                     pet.setHealth(pet.getHealth() + 8);
                 }
-                if (pet.getHappiness() + 8 > 100){
-                    pet.setHappiness(100);
+                if (pet.getHappiness() + 8 > 90){
+                    pet.setHappiness(90);
                 } else {
                     pet.setHappiness(pet.getHappiness() + 8);
                 }

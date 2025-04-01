@@ -1,17 +1,17 @@
 {
 	"slot1": {
-		"petType":"delivery_truck",
-		"name":"P1",
-		"health":100,
-		"sleep":100,
-		"fullness":100,
-		"happiness":100,
+		"petType":"food_truck",
+		"name":"q",
+		"health":120,
+		"sleep":90,
+		"fullness":90,
+		"happiness":120,
 		"state":"normal",
 		"playerScore":0
 	},
 	"slot2": {
 		"petType":"food_truck",
-		"name":"P2",
+		"name":"p",
 		"health":120,
 		"sleep":90,
 		"fullness":90,
@@ -64,5 +64,5 @@
 		"password":"Robert",
 		"time restrictions":"None"
 	},
-	"lastLogin": "2025-03-31T18:49:59.968540400"
+	"lastLogin": "2025-03-31T19:54:32.370545300"
 }
