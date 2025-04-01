@@ -9,96 +9,34 @@ public class PetSelectionPanel extends JPanel {
     public PetSelectionPanel(GameFrame parentFrame) {
         this.parentFrame = parentFrame;
         backgroundImage = new ImageIcon("images/background.jpg").getImage();
+
         // Use a BorderLayout with some spacing
         setLayout(new BorderLayout(20, 20));
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-        // --------------------------------------------------
-        // Top: "Choose your Pet!" title
-        // --------------------------------------------------
-        JPanel titlePanel = new JPanel() {
-            @Override
-            protected void paintComponent(Graphics g) {
-                Graphics2D g2d = (Graphics2D) g.create();
-                g2d.setColor(new Color(0, 0, 0, 128)); // More subtle transparency
-                g2d.fillRect(0, 0, getWidth(), getHeight());
-                g2d.dispose();
-                super.paintComponent(g);
-            }
-        };
-        titlePanel.setOpaque(false);
-        titlePanel.setLayout(new BorderLayout());
-        JLabel titleLabel = new JLabel("Choose your Pet!", SwingConstants.CENTER);
-        titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
-        titleLabel.setForeground(Color.WHITE); // White text
-        titlePanel.add(titleLabel, BorderLayout.CENTER);
-        add(titlePanel, BorderLayout.NORTH);
+        // Title at the top
+        JLabel titleLabel = StyleSheet.createStyledLabel("Choose your Pet!", 24f, Color.WHITE);
+        add(titleLabel, BorderLayout.NORTH);
 
-        // --------------------------------------------------
-        // Center: 3 columns for each truck
-        // --------------------------------------------------
-        JPanel centerPanel = new JPanel(new GridLayout(1, 3, 20, 0)) {
-            @Override
-            protected void paintComponent(Graphics g) {
-                Graphics2D g2d = (Graphics2D) g.create();
-                g2d.setColor(new Color(0, 0, 0, 128)); // More subtle transparency
-                g2d.fillRect(0, 0, getWidth(), getHeight());
-                g2d.dispose();
-                super.paintComponent(g);
-            }
-        };
+        // Center: Panel to hold truck types and truck panels
+        JPanel centerPanel = new JPanel(new BorderLayout(10, 10));
         centerPanel.setOpaque(false);
+        // Truck panels
+        JPanel truckPanels = new JPanel(new GridLayout(1, 3, 20, 0));
+        truckPanels.setOpaque(false);
 
-        // 1) Delivery Truck column
-        centerPanel.add(createTruckPanel(
-            "Delivery Truck",
-            "Beginner Truck",
-            "Standard Health, Happiness, Sleep and Hunger\n" +
-            "Easy to take care of for a first-time Player",
-            "sprites/delivery_truck_happy.png", "delivery_truck"
-        ));
+        // Add truck panels
+        truckPanels.add(createTruckPanel("Delivery Truck", "Beginner Truck", "Standard Health, Happiness, Sleep and Hunger\nEasy to take care of for a first-time Player", "sprites/delivery_truck_happy.png", "delivery_truck"));
+        truckPanels.add(createTruckPanel("Food Truck", "Intermediate Truck", "Higher Health and Happiness\nLower Sleep and Hunger\nMore prone to get hungry and sleepy because of worse Mileage", "sprites/food_truck_happy.png", "food_truck"));
+        truckPanels.add(createTruckPanel("Monster Truck", "Expert Truck", "Lower Health and Happiness\nHigher Sleep and Hunger\nVery Easily Angered, but is the most fun to play with", "sprites/monster_truck_happy.png", "monster_truck"));
 
-        // 2) Tow Truck column
-        centerPanel.add(createTruckPanel(
-            "Food Truck",
-            "Intermediate Truck",
-            "Higher Health and Happiness\n" +
-            "Lower Sleep and Hunger\n" +
-            "More prone to get hungry and sleepy because of worse Mileage",
-            "sprites/food_truck_happy.png", "food_truck"
-        ));
-
-        // 3) Monster Truck column
-        centerPanel.add(createTruckPanel(
-            "Monster Truck",
-            "Expert Truck",
-            "Lower Health and Happiness\n" +
-            "Higher Sleep and Hunger\n" +
-            "Very Easily Angered, but is the most fun to play with",
-            "sprites/monster_truck_happy.png", "monster_truck"
-        ));
-
+        centerPanel.add(truckPanels, BorderLayout.CENTER);
         add(centerPanel, BorderLayout.CENTER);
 
-        // --------------------------------------------------
-        // Bottom: Back button to return to Main Menu (optional)
-        // --------------------------------------------------
-        JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10)) {
-            @Override
-            protected void paintComponent(Graphics g) {
-                Graphics2D g2d = (Graphics2D) g.create();
-                g2d.setColor(new Color(0, 0, 0, 128)); // More subtle transparency
-                g2d.fillRect(0, 0, getWidth(), getHeight());
-                g2d.dispose();
-                super.paintComponent(g);
-            }
-        };
-        bottomPanel.setOpaque(false);
-
-        JButton backButton = createStyledButton("Back to Main Menu");
+        // Back button at the bottom
+        JButton backButton = StyleSheet.createStyledButton("Back to Main Menu");
         backButton.addActionListener(e -> parentFrame.showScreen("MainMenu"));
-        bottomPanel.add(backButton);
-        add(bottomPanel, BorderLayout.SOUTH);
+        add(backButton, BorderLayout.SOUTH);
     }
 
     @Override
@@ -125,103 +63,64 @@ public class PetSelectionPanel extends JPanel {
      * Utility method to create a single truck column with a "Select" button.
      */
     private JPanel createTruckPanel(String truckName, String subtitle, String description, String iconPath, String truckType) {
-        JPanel truckPanel = new JPanel() {
-            @Override
-            protected void paintComponent(Graphics g) {
-                Graphics2D g2d = (Graphics2D) g.create();
-                g2d.setColor(new Color(0, 0, 0, 128)); // More subtle transparency
-                g2d.fillRect(0, 0, getWidth(), getHeight());
-                g2d.dispose();
-                super.paintComponent(g);
-            }
-        };
-        truckPanel.setLayout(new BorderLayout(5, 10));
-        truckPanel.setOpaque(false);
-    
-        // Top icon (if you have an actual image)
-        JLabel iconLabel = new JLabel(new ImageIcon(iconPath), SwingConstants.CENTER);
-        iconLabel.setHorizontalAlignment(SwingConstants.CENTER);
-        truckPanel.add(iconLabel, BorderLayout.NORTH);
-    
-        // Center: Truck name in bold
-        JLabel nameLabel = new JLabel(truckName, SwingConstants.CENTER);
-        nameLabel.setFont(new Font("Arial", Font.BOLD, 25));
-        nameLabel.setForeground(Color.WHITE); // White text
-        truckPanel.add(nameLabel, BorderLayout.CENTER);
-    
-        // Bottom panel to hold text info and the Select button
-        JPanel bottomPanel = new JPanel() {
-            @Override
-            protected void paintComponent(Graphics g) {
-                Graphics2D g2d = (Graphics2D) g.create();
-                g2d.setColor(new Color(0, 0, 0, 128)); // More subtle transparency
-                g2d.fillRect(0, 0, getWidth(), getHeight());
-                g2d.dispose();
-                super.paintComponent(g);
-            }
-        };
-        bottomPanel.setLayout(new BoxLayout(bottomPanel, BoxLayout.Y_AXIS));
-        bottomPanel.setOpaque(false);
-    
-        // Text panel for subtitle and description
-        JPanel textPanel = new JPanel();
-        textPanel.setLayout(new BoxLayout(textPanel, BoxLayout.Y_AXIS));
-        textPanel.setOpaque(false);
-        textPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
-    
-        JLabel subtitleLabel = new JLabel(subtitle, SwingConstants.CENTER);
-        subtitleLabel.setFont(new Font("Arial", Font.ITALIC, 12));
-        subtitleLabel.setForeground(Color.WHITE); // White text
+        JPanel truckPanel = StyleSheet.createTransparentPanel(); // Use transparent panel
+        truckPanel.setLayout(new BorderLayout(5, 5));
+        truckPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        truckPanel.setBackground(new Color(0, 0, 0, 150)); // Transparent black background
+        truckPanel.setOpaque(true); // Ensure the background is visible
+
+        int truckWidth = 0;
+        int truckHeight = 0;
+        // Set truck dimensions based on pet type
+        if (truckType.equals("delivery_truck")) {
+            truckWidth = 300;
+            truckHeight = 200;
+        } else {
+            truckWidth = 200;
+            truckHeight = 200;
+        }
+
+        // Increase sprite size for better visibility
+        JPanel bouncingSpritePanel = StyleSheet.createBouncingSpritePanel(iconPath, truckWidth, truckHeight); // Adjusted size
+        bouncingSpritePanel.setOpaque(false);
+        bouncingSpritePanel.setBackground(new Color(0, 0, 0, 150)); 
+        truckPanel.add(bouncingSpritePanel, BorderLayout.NORTH);
+
+        // Center: Description panel
+        JPanel descriptionPanel = new JPanel(); // Use transparent panel
+        descriptionPanel.setLayout(new BoxLayout(descriptionPanel, BoxLayout.Y_AXIS));
+        descriptionPanel.setOpaque(false); // Make the panel transparent
+
+        JLabel nameLabel = StyleSheet.createStyledLabel(truckName, 20f, Color.WHITE);
+        nameLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        descriptionPanel.add(nameLabel);
+        descriptionPanel.add(Box.createVerticalStrut(20)); // Add spacing
+
+        JLabel subtitleLabel = StyleSheet.createStyledLabel(subtitle, 16f, Color.WHITE);
         subtitleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
-        textPanel.add(subtitleLabel);
-    
-        JTextArea descArea = new JTextArea(description);
-        descArea.setFont(new Font("Arial", Font.PLAIN, 12));
-        descArea.setLineWrap(true);
-        descArea.setWrapStyleWord(true);
-        descArea.setOpaque(false);
-        descArea.setEditable(false);
-        descArea.setForeground(Color.WHITE); // White text
-        descArea.setAlignmentX(Component.CENTER_ALIGNMENT);
-        descArea.setAlignmentY(Component.CENTER_ALIGNMENT); // Ensure vertical centering
-        textPanel.add(Box.createVerticalStrut(5)); // Add spacing
-        textPanel.add(descArea);
-    
-        bottomPanel.add(textPanel);
-        bottomPanel.add(Box.createVerticalStrut(10)); // Spacing before button
-    
-        // Select button
-        JButton selectButton = createStyledButton("Select");
-        selectButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        descriptionPanel.add(subtitleLabel);
+        descriptionPanel.add(Box.createVerticalStrut(10)); // Add spacing
+
+        JLabel descLabel = StyleSheet.createStyledLabel(
+            "<html><div style='text-align: center;'>" + description.replace("\n", "<br>") + "</div></html>", 
+            14f, 
+            Color.WHITE
+        );
+        descLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        descriptionPanel.add(Box.createVerticalStrut(5)); // Add spacing
+        descriptionPanel.add(descLabel);
+
+        truckPanel.add(descriptionPanel, BorderLayout.CENTER);
+
+        // Bottom: Select button
+        JButton selectButton = StyleSheet.createStyledButton("Select");
         selectButton.addActionListener(e -> {
             // Pass the selected pet type to the GameFrame
             parentFrame.onPetTypeSelected(truckType, truckName);
         });
-        bottomPanel.add(selectButton);
-    
-        truckPanel.add(bottomPanel, BorderLayout.SOUTH);
-    
+        truckPanel.add(selectButton, BorderLayout.SOUTH);
+        truckPanel.setOpaque(false);
+
         return truckPanel;
-    }
-
-
-    private JButton createStyledButton(String text) {
-        JButton button = new JButton(text) {
-            @Override
-            protected void paintComponent(Graphics g) {
-                Graphics2D g2d = (Graphics2D) g.create();
-                g2d.setColor(new Color(0, 0, 0, 128)); // More subtle transparency for button
-                g2d.fillRect(0, 0, getWidth(), getHeight());
-                g2d.dispose();
-                super.paintComponent(g);
-            }
-        };
-        button.setForeground(Color.WHITE);
-        button.setFocusPainted(false);
-        button.setBorder(BorderFactory.createLineBorder(Color.WHITE));
-        button.setFont(new Font("Arial", Font.BOLD, 14));
-        button.setContentAreaFilled(false);
-        button.setOpaque(false);
-        return button;
     }
 }

@@ -36,7 +36,6 @@ public class GameFrame extends JFrame {
         // Create each "screen" as a separate JPanel
         MainMenuPanel mainMenu = new MainMenuPanel(this);
         PetSelectionPanel petSelection = new PetSelectionPanel(this);
-        SettingsPanel settingsPanel = new SettingsPanel(this);
 
         // NameInputPanel will be created dynamically when needed
         TutorialPanel tutorialPanel = new TutorialPanel(this);
@@ -49,7 +48,6 @@ public class GameFrame extends JFrame {
         // Add each panel to mainPanel with a unique string name
         mainPanel.add(mainMenu, "MainMenu");
         mainPanel.add(petSelection, "PetSelection");
-        mainPanel.add(settingsPanel, "Settings");
         mainPanel.add(tutorialPanel, "Tutorial");
         mainPanel.add(nameInputPanel, "NameInput");
         mainPanel.add(loadGamePanel, "LoadGame");
@@ -195,6 +193,29 @@ public class GameFrame extends JFrame {
         showScreen("ParentalControls");
     }
     public void returnFromParentalControls(String previousScreen) {
+    // This method shows the previous screen after returning from parental controls
+        showScreen(previousScreen);
+    }
+
+    public void showSettings(String previousScreen) {
+        // Create a new ParentalControlsPanel without a Pet parameter
+        SettingsPanel SettingsPanel = new SettingsPanel(this, previousScreen);
+        
+        // Remove any existing panel
+        for (Component comp : mainPanel.getComponents()) {
+            if (comp instanceof SettingsPanel) {
+                mainPanel.remove(comp);
+                break;
+            }
+        }
+        
+        // Add the new panel
+        mainPanel.add(SettingsPanel, "Settings");
+        
+        // Show the ParentalControls screen
+        showScreen("Settings");
+    }
+    public void returnfromSettings(String previousScreen) {
     // This method shows the previous screen after returning from parental controls
         showScreen(previousScreen);
     }

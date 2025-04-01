@@ -19,11 +19,8 @@ public class LoadGamePanel extends JPanel {
         // --------------------------------------------------
         // Title at the top
         // --------------------------------------------------
-        JLabel titleLabel = new JLabel("Load Game", SwingConstants.CENTER);
-        titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
-        titleLabel.setForeground(Color.WHITE); // White text for better visibility
+        JLabel titleLabel = StyleSheet.createStyledLabel("Load Game", 24f, Color.WHITE);
         add(titleLabel, BorderLayout.NORTH);
-
         // --------------------------------------------------
         // Main panel to hold each save slot side-by-side
         // --------------------------------------------------
@@ -64,11 +61,8 @@ public class LoadGamePanel extends JPanel {
         // --------------------------------------------------
         // Title at the top
         // --------------------------------------------------
-        JLabel titleLabel = new JLabel("Load Game", SwingConstants.CENTER);
-        titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
-        titleLabel.setForeground(Color.WHITE); // White text for better visibility
+        JLabel titleLabel = StyleSheet.createStyledLabel("Load Game", 24f, Color.WHITE);
         add(titleLabel, BorderLayout.NORTH);
-
         // --------------------------------------------------
         // Main panel to hold each save slot side-by-side
         // --------------------------------------------------
@@ -115,46 +109,47 @@ public class LoadGamePanel extends JPanel {
 
     // Method to create a panel for each pet save
     private JPanel createPetPanel(String slot, Pet pet) {
-        JPanel petPanel = new JPanel(new BorderLayout(5, 5));
+        JPanel petPanel = StyleSheet.createTransparentPanel(); // Use transparent panel
+        petPanel.setLayout(new BorderLayout(5, 5));
         petPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK));
-        petPanel.setOpaque(false); // Make the panel transparent
-
-        // Top: Pet icon
-        ImageIcon icon = null;
-        try {
-            String petType = pet.getPetType();
-            String petState = pet.getState();
-            String iconPath = "sprites/" + petType + "_" + petState + ".png"; // Adjust path as needed
-            icon = new ImageIcon(iconPath);
-        } catch (Exception e) {
-            System.err.println("Could not load icon: " + pet.getPetType());
-        }
-        JLabel iconLabel = new JLabel(icon, SwingConstants.CENTER);
-        petPanel.add(iconLabel, BorderLayout.NORTH);
+        petPanel.setBackground(new Color(0, 0, 0, 150)); // Transparent black background
+        petPanel.setOpaque(true); // Ensure the background is visible
+        int truckWidth = 0;
+        int truckHeight = 0;
+                // Set truck dimensions based on pet type
+                if (pet.getPetType().equals("delivery_truck")) {
+                    truckWidth = 300;
+                    truckHeight = 200;
+                } else {
+                    truckWidth = 200;
+                    truckHeight = 200;
+                }
+        // Make the panel transparent
+ 
+        // Increase sprite size for better visibility
+        String iconPath = "sprites/" + pet.getPetType() + "_" + pet.getState() + ".png";
+        JPanel bouncingSpritePanel = StyleSheet.createBouncingSpritePanel(iconPath, truckWidth, truckHeight); // Adjusted size
+        bouncingSpritePanel.setOpaque(false);
+        petPanel.add(bouncingSpritePanel, BorderLayout.NORTH);
 
         // Center: Pet stats
         JPanel infoPanel = new JPanel();
         infoPanel.setLayout(new BoxLayout(infoPanel, BoxLayout.Y_AXIS));
         infoPanel.setOpaque(false); // Make the panel transparent
 
-        JLabel saveLabel = new JLabel("Save: " + pet.getName(), SwingConstants.CENTER);
-        saveLabel.setFont(new Font("Arial", Font.BOLD, 16));
-        saveLabel.setForeground(Color.WHITE);
+        JLabel saveLabel = StyleSheet.createStyledLabel("Save: " + pet.getName(), 16f, Color.WHITE);
         saveLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         infoPanel.add(saveLabel);
 
-        JLabel scoreLabel = new JLabel("Score: " + pet.getScore(), SwingConstants.CENTER);
-        scoreLabel.setForeground(Color.WHITE);
+        JLabel scoreLabel = StyleSheet.createStyledLabel("Score: " + pet.getScore(), 14f, Color.WHITE);
         scoreLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         infoPanel.add(scoreLabel);
 
-        JLabel healthLabel = new JLabel("Health: " + pet.getHealth() + "/100", SwingConstants.CENTER);
-        healthLabel.setForeground(Color.WHITE);
+        JLabel healthLabel = StyleSheet.createStyledLabel("Health: " + pet.getHealth() + "/100", 14f, Color.WHITE);
         healthLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         infoPanel.add(healthLabel);
 
-        JLabel happinessLabel = new JLabel("Happiness: " + pet.getHappiness() + "/100", SwingConstants.CENTER);
-        happinessLabel.setForeground(Color.WHITE);
+        JLabel happinessLabel = StyleSheet.createStyledLabel("Happiness: " + pet.getHappiness() + "/100", 14f, Color.WHITE);
         happinessLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         infoPanel.add(happinessLabel);
 
@@ -168,52 +163,54 @@ public class LoadGamePanel extends JPanel {
             parentFrame.onLoadGameComplete(pet);
         });
         petPanel.add(selectButton, BorderLayout.SOUTH);
+        petPanel.setOpaque(false);
 
         return petPanel;
     }
 
     // Method to create a panel for each pet save
     private JPanel createPetPanel(String slot, Pet pet, Pet chosenPet) {
-        JPanel petPanel = new JPanel(new BorderLayout(5, 5));
+        JPanel petPanel = StyleSheet.createTransparentPanel(); // Use transparent panel
+        petPanel.setLayout(new BorderLayout(5, 5));
         petPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK));
-        petPanel.setOpaque(false); // Make the panel transparent
-
-        // Top: Pet icon
-        ImageIcon icon = null;
-        try {
-            String petType = pet.getPetType();
-            String petState = pet.getState();
-            String iconPath = "sprites/" + petType + "_" + petState + ".png"; // Adjust path as needed
-            icon = new ImageIcon(iconPath);
-        } catch (Exception e) {
-            System.err.println("Could not load icon: " + pet.getPetType());
-        }
-        JLabel iconLabel = new JLabel(icon, SwingConstants.CENTER);
-        petPanel.add(iconLabel, BorderLayout.NORTH);
+        petPanel.setBackground(new Color(0, 0, 0, 150)); // Transparent black background
+        petPanel.setOpaque(true); // Ensure the background is visible
+        int truckWidth = 0;
+        int truckHeight = 0;
+                // Set truck dimensions based on pet type
+                if (pet.getPetType().equals("delivery_truck")) {
+                    truckWidth = 300;
+                    truckHeight = 200;
+                } else {
+                    truckWidth = 200;
+                    truckHeight = 200;
+                }
+        // Make the panel transparent
+ 
+        // Increase sprite size for better visibility
+        String iconPath = "sprites/" + pet.getPetType() + "_" + pet.getState() + ".png";
+        JPanel bouncingSpritePanel = StyleSheet.createBouncingSpritePanel(iconPath, truckWidth, truckHeight); // Adjusted size
+        bouncingSpritePanel.setOpaque(false);
+        petPanel.add(bouncingSpritePanel, BorderLayout.NORTH);
 
         // Center: Pet stats
         JPanel infoPanel = new JPanel();
         infoPanel.setLayout(new BoxLayout(infoPanel, BoxLayout.Y_AXIS));
         infoPanel.setOpaque(false); // Make the panel transparent
 
-        JLabel saveLabel = new JLabel("Save: " + pet.getName(), SwingConstants.CENTER);
-        saveLabel.setFont(new Font("Arial", Font.BOLD, 16));
-        saveLabel.setForeground(Color.WHITE);
+        JLabel saveLabel = StyleSheet.createStyledLabel("Save: " + pet.getName(), 16f, Color.WHITE);
         saveLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         infoPanel.add(saveLabel);
 
-        JLabel scoreLabel = new JLabel("Score: " + pet.getScore(), SwingConstants.CENTER);
-        scoreLabel.setForeground(Color.WHITE);
+        JLabel scoreLabel = StyleSheet.createStyledLabel("Score: " + pet.getScore(), 14f, Color.WHITE);
         scoreLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         infoPanel.add(scoreLabel);
 
-        JLabel healthLabel = new JLabel("Health: " + pet.getHealth() + "/100", SwingConstants.CENTER);
-        healthLabel.setForeground(Color.WHITE);
+        JLabel healthLabel = StyleSheet.createStyledLabel("Health: " + pet.getHealth() + "/100", 14f, Color.WHITE);
         healthLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         infoPanel.add(healthLabel);
 
-        JLabel happinessLabel = new JLabel("Happiness: " + pet.getHappiness() + "/100", SwingConstants.CENTER);
-        happinessLabel.setForeground(Color.WHITE);
+        JLabel happinessLabel = StyleSheet.createStyledLabel("Happiness: " + pet.getHappiness() + "/100", 14f, Color.WHITE);
         happinessLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         infoPanel.add(happinessLabel);
 

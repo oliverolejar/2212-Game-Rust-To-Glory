@@ -5,8 +5,10 @@ public class SettingsPanel extends JPanel {
     private int volume;
     private int brightness;
     private Image backgroundImage;
+    private String previousScreen;
 
-    public SettingsPanel(GameFrame gameFrame) {
+    public SettingsPanel(GameFrame gameFrame, String previousScreen) {
+        this.previousScreen = previousScreen;
 
         // Load previously saved settings
         PetToJson petToJson = new PetToJson();
@@ -124,8 +126,22 @@ public class SettingsPanel extends JPanel {
 
         gbc.gridx = 0;
         gbc.gridy = 1;
+<<<<<<< HEAD
         gbc.gridwidth = 3;
         add(bottomPanel, gbc);
+=======
+        gbc.gridwidth = 1;
+        add(saveButton, gbc);
+
+        // --------------------------------------------------
+        // Back Button
+        // --------------------------------------------------
+        JButton backButton = StyleSheet.createStyledButton("Back");
+        backButton.addActionListener(e -> gameFrame.returnfromSettings(previousScreen));
+        gbc.gridx = 1;
+        gbc.gridy = 1;
+        add(backButton, gbc);
+>>>>>>> c51dfeecf93b0579b641bf834d7f20ef6a40429c
     }
 
     // Override paintComponent to draw the background image

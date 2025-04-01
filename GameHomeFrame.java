@@ -64,7 +64,7 @@ public class GameHomeFrame extends JPanel {
         topPanel.add(petNameLabel);
 
         JButton SettingsButton = new JButton("Settings");
-        SettingsButton.addActionListener(e -> parentframe.showScreen("Settings"));
+        SettingsButton.addActionListener(e -> parentframe.showSettings("GameHome"));
         topPanel.add(SettingsButton);
         JButton InventoryButton = new JButton("Inventory");
         InventoryButton.addActionListener(e -> parentframe.enterInventory(inventory));
@@ -122,13 +122,14 @@ public class GameHomeFrame extends JPanel {
         scoreP.add(score);
         stats.add(scoreP);
         //tats.add(new JPanel()); //spacer
+
         //ts progress bars
         HealthB = new JProgressBar(0, 100);
         HungerB = new JProgressBar(0, 100);
         HappyB = new JProgressBar(0, 100);
         SleepB = new JProgressBar(0, 100);
 
-        /* 
+        // /* 
         if (pet.getPetType() == "delivery_truck"){
             HealthB = new JProgressBar(0, 100);
             HungerB = new JProgressBar(0, 100);
@@ -136,16 +137,16 @@ public class GameHomeFrame extends JPanel {
             SleepB = new JProgressBar(0, 100);
         } else if (pet.getPetType() == "food_truck"){
             HealthB = new JProgressBar(0, 120);
-            HungerB = new JProgressBar(0, 120);
-            HappyB = new JProgressBar(0, 90);
+            HungerB = new JProgressBar(0, 90);
+            HappyB = new JProgressBar(0, 120);
             SleepB = new JProgressBar(0, 90);
         } else if (pet.getPetType() == "monster_truck"){
             HealthB = new JProgressBar(0, 90);
-            HungerB = new JProgressBar(0, 90);
-            HappyB = new JProgressBar(0, 120);
+            HungerB = new JProgressBar(0, 120);
+            HappyB = new JProgressBar(0, 90);
             SleepB = new JProgressBar(0, 120);
         }
-*/
+// */
         //Health
         JPanel healthP = new JPanel(new BorderLayout());
         JLabel healthL = new JLabel("Health");
