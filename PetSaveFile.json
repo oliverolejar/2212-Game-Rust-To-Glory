@@ -1,44 +1,65 @@
 {
+<<<<<<< HEAD
 	"slot1": {
 		"petType":"food_truck",
 		"name":"roger",
-		"health":97,
-		"sleep":94,
-		"fullness":91,
-		"happiness":94,
+		"health":85,
+		"sleep":70,
+		"fullness":55,
+		"happiness":70,
 		"state":"normal",
 		"playerScore":0
 	},
 	"slot2": {
 		"petType":"monster_truck",
 		"name":"Hello",
-		"health":89,
-		"sleep":118,
-		"fullness":117,
-		"happiness":88,
+		"health":77,
+		"sleep":94,
+		"fullness":81,
+		"happiness":64,
 		"state":"normal",
 		"playerScore":0
 	},
 	"slot3": {
 		"petType":"monster_truck",
 		"name":"T2",
-		"health":97,
-		"sleep":94,
-		"fullness":91,
-		"happiness":94,
+		"health":85,
+		"sleep":70,
+		"fullness":55,
+		"happiness":70,
 		"state":"happy",
 		"playerScore":1000
 	},
-	"inventory1": {
-		"gasoline":1,
-		"regularDiesel":4,
-		"xlDiesel":3,
-		"tireTuneUp":0,
-		"windowCleaning":1,
-		"oilChange":0,
+    "slot2": {
+		"petType":"monster_truck",
+		"name":"Hello",
+		"health":77,
+		"sleep":94,
+		"fullness":81,
+		"happiness":64,
+		"state":"normal",
+		"playerScore":0
+	},
+    "slot3": {
+		"petType":"monster_truck",
+		"name":"T2",
+		"health":85,
+		"sleep":70,
+		"fullness":55,
+		"happiness":70,
+		"state":"happy",
+		"playerScore":1000
+	},
+    "inventory1": {
+		"gasoline":0,
+		"regularDiesel":0,
+		"xlDiesel":1,
+		"tireTuneUp":1,
+		"windowCleaning":0,
+		"oilChange":1,
 		"wrench":0
 	},
-	"inventory2": {
+    "inventory2": {
 		"gasoline":0,
 		"regularDiesel":0,
 		"xlDiesel":1,
@@ -47,26 +68,24 @@
 		"oilChange":0,
 		"wrench":0
 	},
-	"inventory3": {
-		"gasoline":1,
-		"regularDiesel":2,
-		"xlDiesel":1,
-		"tireTuneUp":1,
-		"windowCleaning":1,
-		"oilChange":2,
-		"wrench":1
-	},
-	"settings": {
+    "inventory3": {
+        "gasoline":1,
+        "regularDiesel":2,
+        "xlDiesel":1,
+        "tireTuneUp":1,
+        "windowCleaning":1,
+        "oilChange":2,
+        "wrench":1
+    },
+    "settings": {
 		"volume":50,
 		"brightness":27
 	},
-	"parentalControls": {
+    "parentalControls": {
 		"password":"Robert",
-		"time restrictions":"None"
+		"time restrictions":"23:59-23:59"
 	},
-<<<<<<< HEAD
-	"lastLogin": "2025-03-31T21:35:32.950260"
-=======
-	"lastLogin": "2025-03-31T21:35:32.950260"
->>>>>>> c51dfeecf93b0579b641bf834d7f20ef6a40429c
+    "lastLogin": "2025-04-01T11:25:19.762881200"
+,
+    "playTime": {"2025-03-31":30,"2025-04-01":2}
 }

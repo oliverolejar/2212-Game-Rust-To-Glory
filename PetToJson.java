@@ -1,5 +1,7 @@
 import java.io.IOException;
 import java.nio.file.*;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.regex.*;
 
 public class PetToJson {
@@ -119,26 +121,60 @@ public class PetToJson {
         }
     }
 
-    public String readJsonPetType(String slot){
-        try {
-            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
-
-            String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"petType\"\\s*:\\s*\"([^\"]+)\".*?\\}";
-            Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
-            Matcher matcher = pattern.matcher(jsonFileStr);
     
-            if (matcher.find()) {
-                return matcher.group(1); 
-            } else {
-                // Fill case
-                return "N/A";
-            }
 
-        } catch (Exception e) {
-            // TODO: handle exception
-            return "N/A";
+
+/**
+ * Updates the play time data in the JSON file.
+ * Assumes your PetToJson class already has methods to handle JSON files.
+ * 
+ * @param key The JSON key for play time data
+ * @param playTimes Map containing date -> minutes played
+ */
+    public void updateJsonPlayTimes(String key, Map<String, Integer> playTimes) {
+    try {
+        jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
+        
+        // Convert the playtime map to a JSON-formatted string
+        StringBuilder playTimeData = new StringBuilder();
+        playTimeData.append("{");
+        
+        boolean first = true;
+        for (Map.Entry<String, Integer> entry : playTimes.entrySet()) {
+            if (!first) {
+                playTimeData.append(",");
+            }
+            playTimeData.append("\"").append(entry.getKey()).append("\":");
+            playTimeData.append(entry.getValue());
+            first = false;
         }
+        
+        playTimeData.append("}");
+        
+        String playTimeJson = playTimeData.toString();
+        System.out.println("Saving play time data: " + playTimeJson);
+        
+        // Check if playTime key already exists in the JSON
+        if (jsonFileStr.contains("\"" + key + "\"")) {
+            // Update existing playTime data
+            String updatedJson = jsonFileStr.replaceAll(
+                "\"" + key + "\"\\s*:\\s*\\{[^}]*\\}",
+                "\"" + key + "\": " + playTimeJson
+            );
+            Files.write(Path.of("PetSaveFile.json"), updatedJson.getBytes());
+        } else {
+            // Add new playTime data at the end of the JSON file (before the last })
+            String updatedJson = jsonFileStr.replaceAll(
+                "}\\s*$", 
+                ",\n\t\"" + key + "\": " + playTimeJson + "\n}"
+            );
+            Files.write(Path.of("PetSaveFile.json"), updatedJson.getBytes());
+        }
+    } catch (Exception e) {
+        System.err.println("Error updating play time data: " + e.getMessage());
+        e.printStackTrace();
     }
+}
 
     public String readJsonName(String slot){
         try {
@@ -497,25 +533,30 @@ public class PetToJson {
 }
 
     public String readJsonTimeRestrictions(String pControls) {
-        try {
-            jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
+    try {
+        jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
 
-            String locateStr = "\"" + pControls + "\"\\s*:\\s*\\{.*?\"timeRestrictions\"\\s*:\\s*\"([^\"]+)\".*?\\}";
-            Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
-            Matcher matcher = pattern.matcher(jsonFileStr);
+        // Changed from "timeRestrictions" to "time restrictions" to match your JSON structure
+        String locateStr = "\"" + pControls + "\"\\s*:\\s*\\{.*?\"time restrictions\"\\s*:\\s*\"([^\"]+)\".*?\\}";
+        Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
+        Matcher matcher = pattern.matcher(jsonFileStr);
 
-            if (matcher.find()) {
-                return matcher.group(1); 
-            } else {
-                // Default if not found
-                return "None";
-            }
-
-        } catch (Exception e) {
-            // Return default on error
+        if (matcher.find()) {
+            System.out.println("Found time restrictions: " + matcher.group(1));
+            return matcher.group(1); 
+        } else {
+            System.out.println("No time restrictions found in JSON");
+            // Default if not found
             return "None";
         }
+
+    } catch (Exception e) {
+        System.err.println("Error reading time restrictions: " + e.getMessage());
+        e.printStackTrace();
+        // Return default on error
+        return "None";
     }
+}
 
     public String readLastLoginTime() {
     try {
@@ -535,4 +576,90 @@ public class PetToJson {
     
     return null;
     }
+
+    public Map<String, Integer> readJsonPlayTimes(String key) {
+    Map<String, Integer> playTimes = new HashMap<>();
+    
+    try {
+        jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
+        
+        // Check if the key exists in the JSON
+        String pattern = "\"" + key + "\"\\s*:\\s*(\\{[^}]*\\})";
+        Pattern r = Pattern.compile(pattern, Pattern.DOTALL);
+        Matcher m = r.matcher(jsonFileStr);
+        
+        if (m.find()) {
+            String playTimeJson = m.group(1);
+            System.out.println("Found play time data: " + playTimeJson);
+            
+            // Extract key-value pairs using a more robust pattern
+            Pattern kvPattern = Pattern.compile("\"([^\"]+)\"\\s*:\\s*(\\d+)");
+            Matcher kvMatcher = kvPattern.matcher(playTimeJson);
+            
+            while (kvMatcher.find()) {
+                String date = kvMatcher.group(1);
+                int minutes = Integer.parseInt(kvMatcher.group(2));
+                playTimes.put(date, minutes);
+                System.out.println("Added play time entry: " + date + " = " + minutes + " minutes");
+            }
+        } else {
+            System.out.println("No play time data found for key: " + key);
+        }
+        
+    } catch (Exception e) {
+        System.err.println("Error reading play time data: " + e.getMessage());
+        e.printStackTrace();
+    }
+    
+    return playTimes;
+}
+    /**
+     * Reads generic data from the JSON file.
+     * This assumes you already have a way to read specific keys from your JSON.
+     * 
+     * @param key The JSON key
+     * @return The data as a string, or null if not found
+     */
+    public String readJsonData(String key) {
+    try {
+        jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
+        
+        // Check if the key exists in the JSON
+        String pattern = "\"" + key + "\"\\s*:\\s*(\\{[^}]*\\})";
+        Pattern r = Pattern.compile(pattern, Pattern.DOTALL);
+        Matcher m = r.matcher(jsonFileStr);
+        
+        if (m.find()) {
+            return m.group(1);
+        } else {
+            System.out.println("No data found for key: " + key);
+            return null;
+        }
+        
+    } catch (Exception e) {
+        System.err.println("Error reading JSON data: " + e.getMessage());
+        return null;
+    }
+}
+
+public String readJsonPetType(String slot){
+    try {
+        jsonFileStr = Files.readString(Path.of("PetSaveFile.json"));
+
+        String locateStr = "\"" + slot + "\"\\s*:\\s*\\{.*?\"petType\"\\s*:\\s*\"([^\"]+)\".*?\\}";
+        Pattern pattern = Pattern.compile(locateStr, Pattern.DOTALL);
+        Matcher matcher = pattern.matcher(jsonFileStr);
+    
+        if (matcher.find()) {
+            return matcher.group(1); 
+        } else {
+            // Fill case
+            return "N/A";
+        }
+
+    } catch (Exception e) {
+        // TODO: handle exception
+        return "N/A";
+    }
+}
 }

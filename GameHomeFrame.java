@@ -1,5 +1,7 @@
 import java.awt.*;
 import javax.swing.*;
+import javax.swing.text.Style;
+
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
@@ -39,7 +41,8 @@ public class GameHomeFrame extends JPanel {
         this.command = new Commands(pet, inventory);
         this.petToJson = new PetToJson(); // Initialize petToJson
         
-        score = new JLabel("score: " + pet.getScore());
+        score = StyleSheet.createStyledLabel("score: " + pet.getScore(), 14f, Color.WHITE);
+        score.setHorizontalAlignment(SwingConstants.CENTER);
         backgroundImage = new ImageIcon("images/background.jpg").getImage();
         // Use a BorderLayout with some spacing
         setLayout(new BorderLayout(20, 20));
@@ -60,26 +63,31 @@ public class GameHomeFrame extends JPanel {
         JPanel topPanel = new JPanel(new FlowLayout());
 
         // Add pet name label
-        JLabel petNameLabel = new JLabel("Pet Name: " + pet.getName());
+        JLabel petNameLabel = StyleSheet.createStyledLabel("Pet Name: " + pet.getName(), 14f, Color.WHITE);
         topPanel.add(petNameLabel);
 
-        JButton SettingsButton = new JButton("Settings");
+        JButton SettingsButton = StyleSheet.createStyledButton("Settings");
         SettingsButton.addActionListener(e -> parentframe.showSettings("GameHome"));
         topPanel.add(SettingsButton);
-        JButton InventoryButton = new JButton("Inventory");
+
+        JButton InventoryButton = StyleSheet.createStyledButton("Inventory");
         InventoryButton.addActionListener(e -> parentframe.enterInventory(inventory));
         topPanel.add(InventoryButton);
-        JButton MiniGameButton = new JButton("Get Items for your Truck");
+
+        JButton MiniGameButton = StyleSheet.createStyledButton("Get Items for your Truck");
         MiniGameButton.addActionListener(e -> parentframe.enterMinigame(inventory, pet));
         topPanel.add(MiniGameButton);
-        JButton ExitGame = new JButton("Exit Game");
+
+        JButton ExitGame = StyleSheet.createStyledButton("Exit Game");
         ExitGame.addActionListener(e -> parentframe.showScreen("MainMenu"));
         topPanel.add(ExitGame);
-        add(topPanel, BorderLayout.NORTH);{
-        JButton SaveGame = new JButton("Save Game");
+
+        JButton SaveGame = StyleSheet.createStyledButton("Save Game");
         SaveGame.addActionListener(e -> SaveGame());
-        topPanel.setOpaque(false);
         topPanel.add(SaveGame);
+
+        topPanel.setOpaque(false);
+        add(topPanel, BorderLayout.NORTH);
 
         //truck icon in the middle of screen
         centerPanel = new JPanel() {
@@ -118,16 +126,30 @@ public class GameHomeFrame extends JPanel {
         //statspanel
         JPanel stats = new JPanel(new GridLayout(8,1)); //extra rows for extra space to make lines smaller
 
-        JPanel scoreP = new JPanel(new BorderLayout());
+        JPanel scoreP = StyleSheet.createTransparentPanel();
+        scoreP.setLayout(new BorderLayout());
+        scoreP.setOpaque(false);
         scoreP.add(score);
         stats.add(scoreP);
-        //tats.add(new JPanel()); //spacer
+    
 
-        //ts progress bars
+                //ts progress bars
+        // Initialize progress bars with doubled length and color coding
         HealthB = new JProgressBar(0, 100);
+        HealthB.setPreferredSize(new Dimension(300, 10)); // Double the length
+        HealthB.setForeground(Color.RED); // Health is red
+
         HungerB = new JProgressBar(0, 100);
+        HungerB.setPreferredSize(new Dimension(300, 10)); // Double the length
+        HungerB.setForeground(Color.ORANGE); // Hunger is orange
+
         HappyB = new JProgressBar(0, 100);
+        HappyB.setPreferredSize(new Dimension(300, 10)); // Double the length
+        HappyB.setForeground(Color.GREEN); // Happiness is green
+
         SleepB = new JProgressBar(0, 100);
+        SleepB.setPreferredSize(new Dimension(300, 10)); // Double the length
+        SleepB.setForeground(Color.BLUE); // Sleep is blue
 
         // /* 
         if (pet.getPetType() == "delivery_truck"){
@@ -148,8 +170,11 @@ public class GameHomeFrame extends JPanel {
         }
 // */
         //Health
-        JPanel healthP = new JPanel(new BorderLayout());
-        JLabel healthL = new JLabel("Health");
+        JPanel healthP = StyleSheet.createTransparentPanel();
+        healthP.setLayout(new BorderLayout());
+        healthP.setOpaque(false);
+        JLabel healthL = StyleSheet.createStyledLabel("Health", 14f, Color.WHITE);
+        healthL.setHorizontalAlignment(SwingConstants.CENTER);
         HealthB.setValue(Home.HealthBar());
         HealthB.setForeground(Color.RED);
         HealthB.setPreferredSize(new Dimension(150, 5));
@@ -158,11 +183,15 @@ public class GameHomeFrame extends JPanel {
         stats.setOpaque(false);
         stats.add(healthP);
 
-        stats.add(new JPanel()); //spacer
+        stats.add(Box.createVerticalStrut(30)); //spacer
+        
 
         //Hunger
-        JPanel HungerP = new JPanel(new BorderLayout());
-        JLabel HungerL = new JLabel("Hunger");
+        JPanel HungerP = StyleSheet.createTransparentPanel();
+        HungerP.setLayout(new BorderLayout());
+        HungerP.setOpaque(false);
+        JLabel HungerL = StyleSheet.createStyledLabel("Hunger", 14f, Color.WHITE);
+        HungerL.setHorizontalAlignment(SwingConstants.CENTER);
         HungerB.setValue(Home.HungerBar());
         HungerB.setForeground(Color.ORANGE);
         HungerB.setPreferredSize(new Dimension(150, 5));
@@ -170,11 +199,14 @@ public class GameHomeFrame extends JPanel {
         HungerP.add(HungerB, BorderLayout.CENTER);
         stats.add(HungerP);
 
-        stats.add(new JPanel()); //spacer
+        stats.add(Box.createVerticalStrut(30));
 
         //Happy
-        JPanel HappyP = new JPanel(new BorderLayout());
-        JLabel HappyL = new JLabel("Happy");
+        JPanel HappyP = StyleSheet.createTransparentPanel();
+        HappyP.setLayout(new BorderLayout());
+        HappyP.setOpaque(false);
+        JLabel HappyL = StyleSheet.createStyledLabel("Happiness", 14f, Color.WHITE);
+        HappyL.setHorizontalAlignment(SwingConstants.CENTER);
         HappyB.setValue(Home.HappinessBar());
         HappyB.setForeground(Color.GREEN);
         HappyB.setPreferredSize(new Dimension(150,5));
@@ -182,34 +214,34 @@ public class GameHomeFrame extends JPanel {
         HappyP.add(HappyB, BorderLayout.CENTER);
         stats.add(HappyP);
 
-        stats.add(new JPanel()); //spacer
+        stats.add(Box.createVerticalStrut(30));
 
         //Sleep
-        JPanel SleepP = new JPanel(new BorderLayout());
-        JLabel SleepL = new JLabel("Sleep");
+        JPanel SleepP = StyleSheet.createTransparentPanel();
+        SleepP.setLayout(new BorderLayout());
+        SleepP.setOpaque(false);
+        JLabel SleepL = StyleSheet.createStyledLabel("Sleep", 14f, Color.WHITE);
+        SleepL.setHorizontalAlignment(SwingConstants.CENTER);
         SleepB.setValue(Home.SleepBar());
         SleepB.setForeground(Color.BLUE);
         SleepB.setPreferredSize(new Dimension(150, 5));
         SleepP.add(SleepL, BorderLayout.NORTH);
         SleepP.add(SleepB, BorderLayout.CENTER);
         stats.add(SleepP);
-        
-
-        
-
+        stats.setOpaque(false);
         
         add(stats, BorderLayout.WEST);
 
         //truck interaction menu at the bottom
         JPanel bottomPanel = new JPanel(new GridLayout(1, 7));
 
-        JButton FeedButton = new JButton("Feed (F)");
-        JButton DriveButton = new JButton("Drive (D)");
-        JButton WashButton = new JButton("Wash (W)");
-        JButton GiftButton = new JButton("Gift (G)");
-        JButton RestButton = new JButton("Rest (R)");
-        JButton PlayButton = new JButton("Play (P)");
-        JButton MechanicButton = new JButton("Mechanic (M)");
+        JButton FeedButton = StyleSheet.createStyledButton("Feed (F)");
+        JButton DriveButton = StyleSheet.createStyledButton("Drive (D)");
+        JButton WashButton = StyleSheet.createStyledButton("Wash (W)");
+        JButton GiftButton = StyleSheet.createStyledButton("Gift (G)");
+        JButton RestButton = StyleSheet.createStyledButton("Rest (R)");
+        JButton PlayButton = StyleSheet.createStyledButton("Play (P)");
+        JButton MechanicButton = StyleSheet.createStyledButton("Doctor Mechanic (M)");
         
         // Add keyboard shortcuts for the action buttons
         FeedButton.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("F"), "feedAction");
@@ -269,101 +301,81 @@ public class GameHomeFrame extends JPanel {
         });
 
         //buttion actions
-        FeedButton.addActionListener(new ActionListener(){ //multi action function
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                command.feed();
-                command.UpdateState();
-                updateStats(stats, pet.getHealth(), 1);
-                updateStats(stats, pet.getFullness(), 2);
-                updateStats(stats, pet.getHappiness(), 3);
-                updateStats(stats, pet.getSleep(), 4);
-                updateTruckImage();
-                score.setText("score: " + pet.getScore());
-            } 
-        }); //get fullness placeholder for feed command
-        DriveButton.addActionListener(new ActionListener(){ //multi action function
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                command.exercize();
-                command.UpdateState();
-                updateStats(stats, pet.getHealth(), 1);
-                updateStats(stats, pet.getFullness(), 2);
-                updateStats(stats, pet.getHappiness(), 3);
-                updateStats(stats, pet.getSleep(), 4);
-                updateTruckImage();
-                score.setText("score: " + pet.getScore());
-            } 
+        FeedButton.addActionListener(e -> {
+            command.feed();
+            command.UpdateState();
+            updateStats(stats, pet.getHealth(), 1);
+            updateStats(stats, pet.getFullness(), 2);
+            updateStats(stats, pet.getHappiness(), 3);
+            updateStats(stats, pet.getSleep(), 4);
+            updateTruckImage();
+            score.setText("score: " + pet.getScore());
         });
-        WashButton.addActionListener(new ActionListener(){ //multi action function
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                //pet.getHealth(); 
-                command.wash();
-                command.UpdateState();
-                updateStats(stats, pet.getHealth(), 1);
-                updateStats(stats, pet.getFullness(), 2);
-                updateStats(stats, pet.getHappiness(), 3);
-                updateStats(stats, pet.getSleep(), 4);
-                updateTruckImage();
-                score.setText("score: " + pet.getScore());
-            } 
+
+        DriveButton.addActionListener(e -> {
+            command.exercize();
+            command.UpdateState();
+            updateStats(stats, pet.getHealth(), 1);
+            updateStats(stats, pet.getFullness(), 2);
+            updateStats(stats, pet.getHappiness(), 3);
+            updateStats(stats, pet.getSleep(), 4);
+            updateTruckImage();
+            score.setText("score: " + pet.getScore());
         });
-        GiftButton.addActionListener(new ActionListener(){ //multi action function
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                //pet.getHappiness();
-                command.giveGift();
-                command.UpdateState();
-                updateStats(stats, pet.getHealth(), 1);
-                updateStats(stats, pet.getFullness(), 2);
-                updateStats(stats, pet.getHappiness(), 3);
-                updateStats(stats, pet.getSleep(), 4);
-                updateTruckImage();
-                score.setText("score: " + pet.getScore());
-            } 
+
+        WashButton.addActionListener(e -> {
+            command.wash();
+            command.UpdateState();
+            updateStats(stats, pet.getHealth(), 1);
+            updateStats(stats, pet.getFullness(), 2);
+            updateStats(stats, pet.getHappiness(), 3);
+            updateStats(stats, pet.getSleep(), 4);
+            updateTruckImage();
+            score.setText("score: " + pet.getScore());
         });
-        RestButton.addActionListener(new ActionListener(){ //multi action function
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                //pet.getSleep(); 
-                command.goToBed();
-                command.UpdateState();
-                updateStats(stats, pet.getHealth(), 1);
-                updateStats(stats, pet.getFullness(), 2);
-                updateStats(stats, pet.getHappiness(), 3);
-                updateStats(stats, pet.getSleep(), 4);
-                updateTruckImage();
-                score.setText("score: " + pet.getScore());
-            } 
+
+        GiftButton.addActionListener(e -> {
+            command.giveGift();
+            command.UpdateState();
+            updateStats(stats, pet.getHealth(), 1);
+            updateStats(stats, pet.getFullness(), 2);
+            updateStats(stats, pet.getHappiness(), 3);
+            updateStats(stats, pet.getSleep(), 4);
+            updateTruckImage();
+            score.setText("score: " + pet.getScore());
         });
-        PlayButton.addActionListener(new ActionListener(){ //multi action function
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                //pet.getHappiness(); 
-                command.play();
-                command.UpdateState();
-                updateStats(stats, pet.getHealth(), 1);
-                updateStats(stats, pet.getFullness(), 2);
-                updateStats(stats, pet.getHappiness(), 3);
-                updateStats(stats, pet.getSleep(), 4);
-                updateTruckImage();
-                score.setText("score: " + pet.getScore());
-            } 
+
+        RestButton.addActionListener(e -> {
+            command.goToBed();
+            command.UpdateState();
+            updateStats(stats, pet.getHealth(), 1);
+            updateStats(stats, pet.getFullness(), 2);
+            updateStats(stats, pet.getHappiness(), 3);
+            updateStats(stats, pet.getSleep(), 4);
+            updateTruckImage();
+            score.setText("score: " + pet.getScore());
         });
-        MechanicButton.addActionListener(new ActionListener(){ //multi action function
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                //pet.getHealth();
-                command.takeToMechanic();
-                command.UpdateState();
-                updateStats(stats, pet.getHealth(), 1);
-                updateStats(stats, pet.getFullness(), 2);
-                updateStats(stats, pet.getHappiness(), 3);
-                updateStats(stats, pet.getSleep(), 4);
-                updateTruckImage();
-                score.setText("score: " + pet.getScore());
-            } 
+
+        PlayButton.addActionListener(e -> {
+            command.play();
+            command.UpdateState();
+            updateStats(stats, pet.getHealth(), 1);
+            updateStats(stats, pet.getFullness(), 2);
+            updateStats(stats, pet.getHappiness(), 3);
+            updateStats(stats, pet.getSleep(), 4);
+            updateTruckImage();
+            score.setText("score: " + pet.getScore());
+        });
+
+        MechanicButton.addActionListener(e -> {
+            command.takeToMechanic();
+            command.UpdateState();
+            updateStats(stats, pet.getHealth(), 1);
+            updateStats(stats, pet.getFullness(), 2);
+            updateStats(stats, pet.getHappiness(), 3);
+            updateStats(stats, pet.getSleep(), 4);
+            updateTruckImage();
+            score.setText("score: " + pet.getScore());
         });
      
         //adds buttons to panel
@@ -379,7 +391,7 @@ public class GameHomeFrame extends JPanel {
     }
         
         
-    }
+    
 
     private void updateStats(JPanel stats, int value, int type){ //Function to update the stat bars
         if (type == 1){ //health
