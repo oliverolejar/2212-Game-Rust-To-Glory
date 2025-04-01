@@ -2,6 +2,11 @@ import java.util.Random;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 
+/**
+ * The Commands class provides various actions that can be performed on a pet,
+ * such as feeding, playing, exercising, and more. It also updates the pet's
+ * state and stats based on the actions performed.
+ */
 public class Commands {
 
     private ArrayList<String> useableComs = new ArrayList<String>();
@@ -12,6 +17,14 @@ public class Commands {
     private int randomcheck;
     private Random random;
     private Inventory inventory;
+
+    /**
+     * Constructs a Commands instance for the specified pet and inventory.
+     * Initializes the pet type and determines available commands based on the pet's stats.
+     *
+     * @param pett      The pet object to manage.
+     * @param inventory The inventory associated with the pet.
+     */
     public Commands(Pet pett, Inventory inventory) {
         this.pet = pett;
         this.inventory = inventory;
@@ -45,6 +58,10 @@ public class Commands {
         playCooldownTimer = 0;
     }
 
+    /**
+     * Makes the pet go to bed, restoring sleep and affecting other stats.
+     * Handles different behaviors based on the pet type.
+     */
     public void goToBed() {
         if (pet.getState() == "dead"){
             JOptionPane.showMessageDialog(null, "your pet is dead", "pet is dead", JOptionPane.WARNING_MESSAGE);
@@ -91,6 +108,10 @@ public class Commands {
         warningStats(type, pet);
     }
 
+    /**
+     * Feeds the pet, increasing its fullness and affecting other stats.
+     * Consumes a food item from the inventory.
+     */
     public void feed() {
         if (pet.getState() == "dead"){
             JOptionPane.showMessageDialog(null, "your pet is dead", "pet is dead", JOptionPane.WARNING_MESSAGE);
@@ -399,7 +420,10 @@ public class Commands {
         warningStats(type, pet);
     }
 
-
+    /**
+     * Updates the pet's state based on its current stats.
+     * Adjusts the pet's score and state accordingly.
+     */
     public void UpdateState(){
         if (pet.getFullness() <= 0){
             pet.setHealth(pet.getHealth() - 10);
@@ -428,11 +452,23 @@ public class Commands {
     private String checkState() {
         return "hello";
     }
+
+    /**
+     * Generates a random value between 0 and 99.
+     *
+     * @return A random integer between 0 and 99.
+     */
     private int RandomLostValue() {
         random = new Random();
         return random.nextInt(100);
     }
 
+    /**
+     * Displays warnings for low stats based on the pet type.
+     *
+     * @param type The type of the pet.
+     * @param pett The pet object to check stats for.
+     */
     private static void warningStats(int type, Pet pett){
         if ( type == 1 ){
 
@@ -481,5 +517,4 @@ public class Commands {
 
         }
     }
-
 }

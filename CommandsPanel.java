@@ -1,13 +1,25 @@
 import java.awt.*;
 import javax.swing.*;
 
+
+/**
+ * The CommandsPanel class represents the UI panel where the player can interact
+ * with their pet by performing various commands such as feeding, playing, and
+ * exercising. It also provides access to the settings screen and displays the
+ * pet's current status and sprite.
+ */
 public class CommandsPanel extends JPanel {
     private Commands commands;
     private GameFrame parentFrame;
     private JLabel spritLabel;
     private JLabel statusLabel;
 
-
+    /**
+     * Constructs a CommandsPanel with the specified Commands object and parent frame.
+     *
+     * @param commands    The Commands object that manages the pet's actions and state.
+     * @param parentFrame The GameFrame that manages the overall game screens.
+     */
     public CommandsPanel(Commands commands, GameFrame parentFrame) {
         this.commands = commands;
         this.parentFrame = parentFrame;
@@ -105,11 +117,21 @@ public class CommandsPanel extends JPanel {
         add(buttonPanel, BorderLayout.SOUTH);
     }
 
+    /**
+     * Updates the pet object in the Commands instance and refreshes the UI.
+     *
+     * @param pet The new Pet object to be managed by the Commands instance.
+     */
     public void updatePet(Pet pet) {
         commands.pet = pet;
         updatePetState(); // Refresh the UI
     }
 
+    /**
+     * Updates the pet's state and refreshes the UI components.
+     * This method should be implemented to update the status label, sprite,
+     * and any other UI elements that reflect the pet's current state.
+     */
     private void updatePetState() {
         // Update the pet state (implement as needed)
     }
