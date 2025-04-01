@@ -1,6 +1,7 @@
 import java.awt.*;
 import java.io.File;
 import javax.swing.*;
+import javax.swing.border.Border;
 
 /**
  * The MainMenuPanel class represents the main menu screen of the game.
@@ -40,9 +41,9 @@ public class MainMenuPanel extends JPanel {
         setLayout(new BorderLayout(15, 15)); // Reduced spacing between components
         setBorder(BorderFactory.createEmptyBorder(40, 40, 40, 40)); // Adjusted padding for better alignment
 
-        /**
-         * Top Panel: Exit Game in top-left, Settings and Parental Controls in top-right
-         */ 
+        // --------------------------------------------------
+        //Top Panel: Exit Game in top-left, Settings and Parental Controls in top-right
+        // --------------------------------------------------
         JPanel topPanel = new JPanel(new BorderLayout());
         topPanel.setOpaque(false);
 
@@ -75,9 +76,9 @@ public class MainMenuPanel extends JPanel {
 
         add(topPanel, BorderLayout.NORTH);
 
-        /**
-         * Center Panel: Title Card with Subtitles, Transparent Black Background, and White Border
-         */
+        // --------------------------------------------------
+        // Center Panel: Title Card with Subtitles, Transparent Black Background, and White Border
+        // --------------------------------------------------
         JPanel centerPanel = new JPanel(new GridBagLayout());
         centerPanel.setOpaque(false);
 
@@ -104,9 +105,9 @@ public class MainMenuPanel extends JPanel {
         centerPanel.add(titlePanel);
         add(centerPanel, BorderLayout.CENTER);
 
-        /** 
-         * Bottom Panel: Load Game, New Game, Credits, and Tutorial
-         */
+        // -------------------------------------------------- 
+        // Bottom Panel: Load Game, New Game, Credits, and Tutorial
+        // --------------------------------------------------
         JPanel bottomPanel = new JPanel(new BorderLayout(15, 15));
         bottomPanel.setOpaque(false);
 
@@ -145,9 +146,9 @@ public class MainMenuPanel extends JPanel {
 
         add(bottomPanel, BorderLayout.SOUTH);
 
-        /** 
+        // -------------------------------------------------- 
         // Hook up button actions
-        */
+        // --------------------------------------------------
         exitGameButton.addActionListener(e -> System.exit(0));
         tutorialButton.addActionListener(e -> parentFrame.showScreen("Tutorial"));
         loadGameButton.addActionListener(e -> parentFrame.openingLoadgame());
