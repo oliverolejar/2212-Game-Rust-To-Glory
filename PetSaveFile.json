@@ -30,26 +30,6 @@
 		"state":"happy",
 		"playerScore":1000
 	},
-    "slot2": {
-		"petType":"monster_truck",
-		"name":"Hello",
-		"health":77,
-		"sleep":94,
-		"fullness":81,
-		"happiness":64,
-		"state":"normal",
-		"playerScore":0
-	},
-    "slot3": {
-		"petType":"monster_truck",
-		"name":"T2",
-		"health":85,
-		"sleep":70,
-		"fullness":55,
-		"happiness":70,
-		"state":"happy",
-		"playerScore":1000
-	},
     "inventory1": {
 		"gasoline":0,
 		"regularDiesel":0,
