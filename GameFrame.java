@@ -14,6 +14,7 @@ public class GameFrame extends JFrame {
     private GameHome gameHome; // GameHome will be created dynamically
     private GameHomeFrame gameHomeFrame; // GameHomeFrame will also be created dynamically
     private Clip backgroundClip; // Clip for background music
+    private int globalBrightness = 50;
 
     public GameFrame() {
         super("Truck Game");
@@ -76,6 +77,17 @@ public class GameFrame extends JFrame {
     // A method to switch to a screen by name
     public void showScreen(String screenName) {
         cardLayout.show(mainPanel, screenName);
+    }
+
+    // Global brightness setter; call repaint() to update brightness on all screens.
+    public void setGlobalBrightness(int brightness) {
+        this.globalBrightness = brightness;
+        mainPanel.repaint(); // Forces a repaint on all child components
+    }
+
+    // Global brightness getter
+    public int getGlobalBrightness() {
+        return globalBrightness;
     }
 
     public void showCommandsPanel(Pet pet, Inventory inventory) {

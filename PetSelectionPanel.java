@@ -1,5 +1,5 @@
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
 public class PetSelectionPanel extends JPanel {
 
@@ -44,6 +44,18 @@ public class PetSelectionPanel extends JPanel {
         super.paintComponent(g);
         if (backgroundImage != null) {
             g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+        }
+        int globalBrightness = parentFrame.getGlobalBrightness();
+        if (globalBrightness < 50) {
+            float fraction = (50 - globalBrightness) / 50.0f;
+            float alpha = fraction * 0.8f; // max 80% darkening
+            g.setColor(new Color(0, 0, 0, (int)(alpha * 255)));
+            g.fillRect(0, 0, getWidth(), getHeight());
+        } else if (globalBrightness > 50) {
+            float fraction = (globalBrightness - 50) / 50.0f;
+            float alpha = fraction * 0.8f; // max 80% lightening
+            g.setColor(new Color(255, 255, 255, (int)(alpha * 255)));
+            g.fillRect(0, 0, getWidth(), getHeight());
         }
     }
 

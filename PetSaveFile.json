@@ -1,26 +1,53 @@
 {
 	"slot1": {
+<<<<<<< HEAD
+		"petType":"food_truck",
+		"name":"roger",
+		"health":97,
+		"sleep":94,
+		"fullness":91,
+		"happiness":94,
+=======
 		"petType":"delivery_truck",
 		"name":"P1",
 		"health":98,
 		"sleep":96,
 		"fullness":94,
 		"happiness":96,
+>>>>>>> c51dfeecf93b0579b641bf834d7f20ef6a40429c
 		"state":"normal",
 		"playerScore":0
 	},
 	"slot2": {
+<<<<<<< HEAD
+		"petType":"monster_truck",
+		"name":"Hello",
+		"health":89,
+		"sleep":118,
+		"fullness":117,
+		"happiness":88,
+=======
 		"petType":"food_truck",
 		"name":"P2",
 		"health":118,
 		"sleep":86,
 		"fullness":84,
 		"happiness":116,
+>>>>>>> c51dfeecf93b0579b641bf834d7f20ef6a40429c
 		"state":"normal",
 		"playerScore":0
 	},
 	"slot3": {
 		"petType":"monster_truck",
+<<<<<<< HEAD
+		"name":"T2",
+		"health":97,
+		"sleep":94,
+		"fullness":91,
+		"happiness":94,
+		"state":"happy",
+		"playerScore":1000
+=======
 		"name":"P3",
 		"health":88,
 		"sleep":116,
@@ -28,6 +55,7 @@
 		"happiness":86,
 		"state":"normal",
 		"playerScore":0
+>>>>>>> c51dfeecf93b0579b641bf834d7f20ef6a40429c
 	},
 	"inventory1": {
 		"gasoline":1,
@@ -57,12 +85,16 @@
 		"wrench":1
 	},
 	"settings": {
-		"volume":24,
-		"brightness":37
+		"volume":50,
+		"brightness":50
 	},
 	"parentalControls": {
 		"password":"Robert",
 		"time restrictions":"None"
 	},
+<<<<<<< HEAD
+	"lastLogin": "2025-03-31T21:04:25.103176"
+=======
 	"lastLogin": "2025-03-31T20:52:26.420661"
+>>>>>>> c51dfeecf93b0579b641bf834d7f20ef6a40429c
 }

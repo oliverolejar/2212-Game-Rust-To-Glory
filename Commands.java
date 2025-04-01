@@ -75,6 +75,7 @@ public class Commands {
         } else if (type == 3){
             pet.setSleep(120);
             pet.setFullness(pet.getFullness() - 5);
+            warningStats(type, pet);
             if (randomcheck < 25){ // bad dream
                 pet.setHappiness(pet.getHappiness() - 20);
             }
@@ -87,7 +88,7 @@ public class Commands {
         }
         
         
-        
+        warningStats(type, pet);
     }
 
     public void feed() {
@@ -111,6 +112,7 @@ public class Commands {
                 } else
                     pet.setFullness(pet.getFullness() + 25);
                     pet.setSleep(pet.getSleep() - 10);
+                    warningStats(type, pet);
             } else if (type == 2){
                 if (pet.getFullness() + 15 > 90) {
                     pet.setFullness(90);
@@ -128,7 +130,8 @@ public class Commands {
             }
         }
         pet.setScore(pet.getScore() + 10);
-        
+
+        warningStats(type, pet);        
     }
 
     public void giveGift() {
@@ -169,6 +172,7 @@ public class Commands {
         if (pet.getState() == "mad"){
             pet.setScore(pet.getScore() + 5);
         }
+        warningStats(type, pet);
     }
 
     public void takeToMechanic() {
@@ -205,6 +209,7 @@ public class Commands {
         }
         pet.setScore(pet.getScore() + 10);
         
+        warningStats(type, pet);
     }
 
     public void play() {
@@ -266,7 +271,7 @@ public class Commands {
             pet.setHappiness(pet.getHappiness() - 7); //slightly worse give pet gift if he angry
             pet.setScore(pet.getScore() - 10);
         }
-        
+        warningStats(type, pet);
     }
 
     public void exercize() {
@@ -345,7 +350,7 @@ public class Commands {
             }
             pet.setScore(pet.getScore() - 10);
         }
-        
+        warningStats(type, pet);
     }
 
     public void wash(){
@@ -390,6 +395,8 @@ public class Commands {
             }
         }
         pet.setScore(pet.getScore() + 10);
+
+        warningStats(type, pet);
     }
 
 
@@ -424,6 +431,55 @@ public class Commands {
     private int RandomLostValue() {
         random = new Random();
         return random.nextInt(100);
+    }
+
+    private static void warningStats(int type, Pet pett){
+        if ( type == 1 ){
+
+            if ( pett.getHealth() < 0.25 * 100 ){
+                JOptionPane.showMessageDialog(null, "Health is very low!");
+            }
+            if ( pett.getSleep() < 0.25 * 100 ){
+                JOptionPane.showMessageDialog(null, "Sleep is very low!");
+            }
+            if ( pett.getFullness() < 0.25 * 100 ){
+                JOptionPane.showMessageDialog(null, "Hunger is very low!");
+            }
+            if ( pett.getHappiness() < 0.25 * 100 ){
+                JOptionPane.showMessageDialog(null, "Happiness is very low!");
+            }
+
+        } else if ( type == 2 ){
+
+            if ( pett.getHealth() < 0.25 * 120 ){
+                JOptionPane.showMessageDialog(null, "Health is very low!");
+            }
+            if ( pett.getSleep() < 0.25 * 90 ){
+                JOptionPane.showMessageDialog(null, "Sleep is very low!");
+            }
+            if ( pett.getFullness() < 0.25 * 90 ){
+                JOptionPane.showMessageDialog(null, "Hunger is very low!");
+            }
+            if ( pett.getHappiness() < 0.25 * 120 ){
+                JOptionPane.showMessageDialog(null, "Happiness is very low!");
+            }
+
+        } else if ( type == 3 ){
+
+            if ( pett.getHealth() < 0.25 * 90 ){
+                JOptionPane.showMessageDialog(null, "Health is very low!");
+            }
+            if ( pett.getSleep() < 0.25 * 120 ){
+                JOptionPane.showMessageDialog(null, "Sleep is very low!");
+            }
+            if ( pett.getFullness() < 0.25 * 120 ){
+                JOptionPane.showMessageDialog(null, "Hunger is very low!");
+            }
+            if ( pett.getHappiness() < 0.25 * 90 ){
+                JOptionPane.showMessageDialog(null, "Happiness is very low!");
+            }
+
+        }
     }
 
 }

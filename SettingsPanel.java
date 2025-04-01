@@ -72,7 +72,11 @@ public class SettingsPanel extends JPanel {
         slidersPanel.add(brightnessLabel, slidersGbc);
 
         JSlider brightnessSlider = new JSlider(0, 100, brightness);
-        brightnessSlider.addChangeListener(e -> brightness = brightnessSlider.getValue());
+        brightnessSlider.addChangeListener(e -> {
+            brightness = brightnessSlider.getValue();
+            gameFrame.setGlobalBrightness(brightness);
+            repaint(); // Force the panel to redraw so the brightness overlay updates
+        });
         slidersGbc.gridx = 1;
         slidersGbc.gridy = 1;
         slidersPanel.add(brightnessSlider, slidersGbc);
@@ -80,19 +84,52 @@ public class SettingsPanel extends JPanel {
         // Add the sliders panel to the main layout
         gbc.gridx = 0;
         gbc.gridy = 0;
-        gbc.gridwidth = 2;
+        gbc.gridwidth = 3;
         add(slidersPanel, gbc);
 
-        // --------------------------------------------------
-        // Save Button
-        // --------------------------------------------------
+        JPanel bottomPanel = new JPanel(new BorderLayout());
+        bottomPanel.setOpaque(false);
+
+        // Top row panel with Save and Back buttons
+        JPanel topRow = new JPanel(new GridLayout(1, 2, 15, 15));
+        topRow.setOpaque(false);
         JButton saveButton = StyleSheet.createStyledButton("Save");
+        saveButton.setPreferredSize(new Dimension(180, 50));
         saveButton.addActionListener(e -> {
             petToJson.updateJsonSettings("settings", volume, brightness);
             JOptionPane.showMessageDialog(null, "Settings saved!");
         });
+        JButton backButton = StyleSheet.createStyledButton("Back");
+        backButton.setPreferredSize(new Dimension(180, 50));
+        backButton.addActionListener(e -> gameFrame.showScreen("MainMenu"));
+        topRow.add(saveButton);
+        topRow.add(backButton);
+
+        // Second row panel with Reset button
+        JPanel bottomRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 15));
+        bottomRow.setOpaque(false);
+        JButton resetButton = StyleSheet.createStyledButton("Reset");
+        resetButton.setPreferredSize(new Dimension(180, 50));
+        resetButton.addActionListener(e -> {
+            // Reset to default values 
+            volume = 50;
+            brightness = 50;
+            volumeSlider.setValue(50);
+            brightnessSlider.setValue(50);
+            repaint(); // Update brightness overlay
+        });
+        bottomRow.add(resetButton);
+
+        // Add both rows to the bottom panel
+        bottomPanel.add(topRow, BorderLayout.NORTH);
+        bottomPanel.add(bottomRow, BorderLayout.SOUTH);
+
         gbc.gridx = 0;
         gbc.gridy = 1;
+<<<<<<< HEAD
+        gbc.gridwidth = 3;
+        add(bottomPanel, gbc);
+=======
         gbc.gridwidth = 1;
         add(saveButton, gbc);
 
@@ -104,6 +141,7 @@ public class SettingsPanel extends JPanel {
         gbc.gridx = 1;
         gbc.gridy = 1;
         add(backButton, gbc);
+>>>>>>> c51dfeecf93b0579b641bf834d7f20ef6a40429c
     }
 
     // Override paintComponent to draw the background image
@@ -114,6 +152,20 @@ public class SettingsPanel extends JPanel {
         // Draw the background image
         if (backgroundImage != null) {
             g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+        }
+
+        // Adjust brightness overlay
+        if (brightness < 50) {
+        float fraction = (50 - brightness) / 50.0f; // 0 to 1
+        // Max opacity set to 80% (0.8)
+        float alpha = fraction * 0.8f; 
+        g.setColor(new Color(0, 0, 0, (int)(alpha * 255)));
+        g.fillRect(0, 0, getWidth(), getHeight());
+    } else if (brightness > 50) {
+        float fraction = (brightness - 50) / 50.0f; // 0 to 1
+        float alpha = fraction * 0.8f; 
+        g.setColor(new Color(255, 255, 255, (int)(alpha * 255)));
+        g.fillRect(0, 0, getWidth(), getHeight());
         }
     }
 }
