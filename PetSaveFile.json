@@ -2,30 +2,30 @@
     "slot1": {
 		"petType":"delivery_truck",
 		"name":"Bob",
-		"health":99,
-		"sleep":88,
-		"fullness":77,
-		"happiness":98,
+		"health":88,
+		"sleep":66,
+		"fullness":44,
+		"happiness":76,
 		"state":"happy",
 		"playerScore":190
 	},
     "slot2": {
 		"petType":"monster_truck",
 		"name":"Monster",
-		"health":89,
-		"sleep":118,
-		"fullness":117,
-		"happiness":88,
+		"health":78,
+		"sleep":96,
+		"fullness":84,
+		"happiness":66,
 		"state":"normal",
 		"playerScore":0
 	},
     "slot3": {
 		"petType":"monster_truck",
 		"name":"Jerome",
-		"health":89,
-		"sleep":118,
-		"fullness":117,
-		"happiness":88,
+		"health":78,
+		"sleep":96,
+		"fullness":84,
+		"happiness":66,
 		"state":"normal",
 		"playerScore":0
 	},
@@ -64,7 +64,7 @@
 		"password":"Robert",
 		"time restrictions":"23:59-23:59"
 	},
-    "lastLogin": "2025-03-31T23:18:21.187627"
+    "lastLogin": "2025-04-01T10:31:52.778412"
 ,
-    "playTime": {"2025-03-31":30}
+    "playTime": {"2025-03-31":30,"2025-04-01":1}
 }
