@@ -3,6 +3,11 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.File;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
+import java.util.Map;
 import javax.sound.sampled.*;
 import javax.swing.*;
 
@@ -110,16 +115,35 @@ public class GameFrame extends JFrame {
 
     // Method to handle the completion of LoadGame
     public void onLoadGameComplete(Pet pet) {
-        // Create GameHome and GameHomeFrame dynamically
-        gameHome = new GameHome(pet); // Pass the loaded pet
-        gameHomeFrame = new GameHomeFrame(gameHome, this);
-
-        // Add GameHomeFrame to the main panel
-        mainPanel.add(gameHomeFrame, "GameHome");
-
-        // Show the GameHome screen
-        showScreen("GameHome");
+    if (!isGameTimeAllowed()) {
+        JOptionPane.showMessageDialog(
+            this,  
+            "Sorry, the game is not allowed to run at this time.\n" +
+            "Please check the allowed play time in Parental Controls.",
+            "Time Restriction",
+            JOptionPane.ERROR_MESSAGE
+        );
+        
+        // Add this line to go back to main menu
+        showScreen("MainMenu");
+        
+        // Add this return statement to prevent the game from loading
+        return;
     }
+    
+    // Rest of your method remains the same...
+    // Create GameHome and GameHomeFrame dynamically
+    System.out.println("Creating GameHome with loaded pet: ");
+    gameHome = new GameHome(pet); // Pass the loaded pet
+    System.out.println("GameHome created: " + gameHome);
+    gameHomeFrame = new GameHomeFrame(gameHome, this);
+
+    // Add GameHomeFrame to the main panel
+    mainPanel.add(gameHomeFrame, "GameHome");
+
+    // Show the GameHome screen
+    showScreen("GameHome");
+}
 
     // Method to handle the completion of NameInput
     public void onNameInputComplete(Pet chosen_pet) {
@@ -256,8 +280,151 @@ public class GameFrame extends JFrame {
         // Show the LoadGame screen
         showScreen("LoadGame");
     }
+    
+    /**
+ * Checks if the current time is allowed based on parental controls settings
+ * @return true if the game is allowed to run, false otherwise
+ */
+public boolean isGameTimeAllowed() {
+    System.out.println("Checking game time restrictions...");
+    try {
+        PetToJson petToJson = new PetToJson();
+        
+        // Read the time restrictions from the nested structure
+        // This depends on how your PetToJson class is implemented
+        String timeRestrictions = petToJson.readJsonTimeRestrictions("parentalControls");
 
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new GameFrame());
+        System.out.println("Time restrictions: " + timeRestrictions);
+        
+        // If no time restrictions are set, allow the game to run
+        if (timeRestrictions == null || timeRestrictions.isEmpty() || timeRestrictions.equals("None")) {
+            System.out.println("No time restrictions set, allowing game");
+            return true;
+        }
+        
+        // Parse the time restrictions (format: "HH:MM-HH:MM")
+        String[] times = timeRestrictions.split("-");
+        if (times.length != 2) {
+            System.out.println("Invalid time restriction format: " + timeRestrictions);
+            return true; // Invalid format, allow by default
+        }
+        
+        // Add more detailed parsing with format handling
+        DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
+        LocalTime startTime = LocalTime.parse(times[0].trim(), timeFormatter);
+        LocalTime endTime = LocalTime.parse(times[1].trim(), timeFormatter);
+        LocalTime currentTime = LocalTime.now();
+        
+        System.out.println("Start time: " + startTime);
+        System.out.println("End time: " + endTime);
+        System.out.println("Current time: " + currentTime);
+        
+        // Check if current time is within allowed range
+        boolean isAllowed;
+        if (startTime.isBefore(endTime)) {
+            // Simple case: start time is before end time (same day)
+            isAllowed = (currentTime.equals(startTime) || currentTime.isAfter(startTime)) 
+                      && (currentTime.equals(endTime) || currentTime.isBefore(endTime));
+            System.out.println("Same day range. Is time allowed: " + isAllowed);
+        } else {
+            // Overnight case: start time is after end time (spans midnight)
+            isAllowed = (currentTime.equals(startTime) || currentTime.isAfter(startTime)) 
+                      || (currentTime.equals(endTime) || currentTime.isBefore(endTime));
+            System.out.println("Overnight range. Is time allowed: " + isAllowed);
+        }
+        
+        return isAllowed;
+        
+    } catch (Exception e) {
+        System.err.println("Error checking time restrictions: " + e.getMessage());
+        e.printStackTrace(); // Print full stack trace for debugging
+        return true; // On error, allow by default
     }
+}
+// Add this method to track play time when game starts
+public void startPlayTimeTracking() {
+    System.out.println("Starting play time tracking");
+    // Store the start time of this play session
+    setSessionStartTime(System.currentTimeMillis());
+}
+
+// Add this method to save play time when game ends
+public void savePlayTimeOnExit() {
+    System.out.println("Saving play time on exit");
+    long sessionEndTime = System.currentTimeMillis();
+    long sessionStartTime = getSessionStartTime();
+    
+    if (sessionStartTime == 0) {
+        System.out.println("No session start time recorded, not saving play time");
+        return;
+    }
+    
+    System.out.println("Session start time: " + sessionStartTime);
+    System.out.println("Session end time: " + sessionEndTime);
+    
+    // Calculate seconds played and convert to minutes (with proper rounding)
+    long secondsPlayed = (sessionEndTime - sessionStartTime) / 1000;
+    System.out.println("Seconds played this session: " + secondsPlayed);
+    
+    // Even if less than a minute played, save at least 1 minute
+    // Or round up to the nearest minute
+    int minutesPlayed = (int) Math.max(1, Math.ceil(secondsPlayed / 60.0));
+    System.out.println("Minutes played this session (rounded): " + minutesPlayed);
+    
+    // Get today's date as string
+    String today = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+    
+    // Load existing play time data
+    PetToJson petToJson = new PetToJson();
+    Map<String, Integer> dailyPlayTimes = petToJson.readJsonPlayTimes("playTime");
+    if (dailyPlayTimes == null) {
+        dailyPlayTimes = new HashMap<>();
+    }
+    
+    // Add minutes to today's total
+    int todayTotal = dailyPlayTimes.getOrDefault(today, 0);
+    dailyPlayTimes.put(today, todayTotal + minutesPlayed);
+    
+    System.out.println("Updated play times: " + dailyPlayTimes);
+    
+    // Save updated play time data
+    petToJson.updateJsonPlayTimes("playTime", dailyPlayTimes);
+}
+
+// Add these fields and getters/setters to your GameFrame class
+private long sessionStartTime = 0;
+
+public long getSessionStartTime() {
+    return sessionStartTime;
+}
+
+public void setSessionStartTime(long sessionStartTime) {
+    this.sessionStartTime = sessionStartTime;
+}
+
+public void saveCurrentPlayTime() {
+    savePlayTimeOnExit();
+    // Reset the session timer to start tracking from now
+    startPlayTimeTracking();
+}
+
+
+public static void main(String[] args) {
+    // Create a single GameFrame instance
+    GameFrame game = new GameFrame();
+        
+    // Start play time tracking
+    game.startPlayTimeTracking();
+    
+    // Add a shutdown hook to save play time when game closes
+    Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+        System.out.println("Shutdown hook: saving play time");
+        game.savePlayTimeOnExit();
+    }));
+    
+    // Display the game frame (on the EDT)
+    SwingUtilities.invokeLater(() -> {
+        game.setVisible(true);
+    });
+}
 }

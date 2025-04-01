@@ -111,7 +111,7 @@ public class SettingsPanel extends JPanel {
         JButton resetButton = StyleSheet.createStyledButton("Reset");
         resetButton.setPreferredSize(new Dimension(180, 50));
         resetButton.addActionListener(e -> {
-            // Reset to default values 
+            // Reset to default values (assumed default is 50)
             volume = 50;
             brightness = 50;
             volumeSlider.setValue(50);
@@ -126,22 +126,8 @@ public class SettingsPanel extends JPanel {
 
         gbc.gridx = 0;
         gbc.gridy = 1;
-<<<<<<< HEAD
         gbc.gridwidth = 3;
         add(bottomPanel, gbc);
-=======
-        gbc.gridwidth = 1;
-        add(saveButton, gbc);
-
-        // --------------------------------------------------
-        // Back Button
-        // --------------------------------------------------
-        JButton backButton = StyleSheet.createStyledButton("Back");
-        backButton.addActionListener(e -> gameFrame.returnfromSettings(previousScreen));
-        gbc.gridx = 1;
-        gbc.gridy = 1;
-        add(backButton, gbc);
->>>>>>> c51dfeecf93b0579b641bf834d7f20ef6a40429c
     }
 
     // Override paintComponent to draw the background image

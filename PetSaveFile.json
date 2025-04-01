@@ -2,6 +2,15 @@
 	"slot1": {
 <<<<<<< HEAD
 		"petType":"food_truck",
+		"name":"Tim",
+		"health":99,
+		"sleep":98,
+		"fullness":97,
+		"happiness":98,
+		"state":"happy",
+=======
+<<<<<<< HEAD
+		"petType":"food_truck",
 		"name":"roger",
 		"health":97,
 		"sleep":94,
@@ -16,6 +25,7 @@
 		"happiness":96,
 >>>>>>> c51dfeecf93b0579b641bf834d7f20ef6a40429c
 		"state":"normal",
+>>>>>>> 450633e8367dc597dd0d38f1cd2e425a8d9e37a5
 		"playerScore":0
 	},
 	"slot2": {
@@ -28,12 +38,19 @@
 		"happiness":88,
 =======
 		"petType":"food_truck",
+<<<<<<< HEAD
+		"name":"Timmy",
+=======
 		"name":"P2",
+>>>>>>> 450633e8367dc597dd0d38f1cd2e425a8d9e37a5
 		"health":118,
 		"sleep":86,
 		"fullness":84,
 		"happiness":116,
+<<<<<<< HEAD
+=======
 >>>>>>> c51dfeecf93b0579b641bf834d7f20ef6a40429c
+>>>>>>> 450633e8367dc597dd0d38f1cd2e425a8d9e37a5
 		"state":"normal",
 		"playerScore":0
 	},
@@ -49,11 +66,19 @@
 		"playerScore":1000
 =======
 		"name":"P3",
+<<<<<<< HEAD
+		"health":99,
+		"sleep":98,
+		"fullness":97,
+		"happiness":98,
+		"state":"happy",
+=======
 		"health":88,
 		"sleep":116,
 		"fullness":114,
 		"happiness":86,
 		"state":"normal",
+>>>>>>> 450633e8367dc597dd0d38f1cd2e425a8d9e37a5
 		"playerScore":0
 >>>>>>> c51dfeecf93b0579b641bf834d7f20ef6a40429c
 	},
@@ -85,16 +110,27 @@
 		"wrench":1
 	},
 	"settings": {
+<<<<<<< HEAD
+		"volume":24,
+		"brightness":18
+=======
 		"volume":50,
 		"brightness":50
+>>>>>>> 450633e8367dc597dd0d38f1cd2e425a8d9e37a5
 	},
 	"parentalControls": {
 		"password":"Robert",
-		"time restrictions":"None"
+		"time restrictions":"05:25-23:59"
 	},
 <<<<<<< HEAD
-	"lastLogin": "2025-03-31T21:04:25.103176"
+	"lastLogin": "2025-03-31T22:04:05.938011300"
+,
+	"playTime": {"2025-03-31":6}
 =======
-	"lastLogin": "2025-03-31T20:52:26.420661"
+<<<<<<< HEAD
+	"lastLogin": "2025-03-31T21:35:32.950260"
+=======
+	"lastLogin": "2025-03-31T21:35:32.950260"
 >>>>>>> c51dfeecf93b0579b641bf834d7f20ef6a40429c
+>>>>>>> 450633e8367dc597dd0d38f1cd2e425a8d9e37a5
 }
