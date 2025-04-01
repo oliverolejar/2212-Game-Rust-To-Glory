@@ -4,30 +4,41 @@ import java.awt.event.ActionEvent;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * The InventoryPanel class displays the player's inventory in a graphical interface.
+ * It shows the items (food, gifts, and wrenches) with their respective counts and icons.
+ * 
+ * @author Arjun Krishnatry
+ */
 public class InventoryPanel extends JPanel {
 
-    private Inventory inventory;
-    private static final int ICON_WIDTH = 64;
-    private static final int ICON_HEIGHT = 64;
+    private Inventory inventory; // Reference to the player's inventory
+    private static final int ICON_WIDTH = 64; // Width of item icons
+    private static final int ICON_HEIGHT = 64; // Height of item icons
     private GameFrame parentFrame; // Reference to the parent frame
-    private Image backgroundImage;
+    private Image backgroundImage; // Background image for the inventory panel
 
+    /**
+     * Constructor for the InventoryPanel class.
+     * Initializes the panel layout and populates it with inventory items.
+     * 
+     * @param parentFrame The parent frame that contains this panel.
+     * @param inventory   The player's inventory to display.
+     */
     public InventoryPanel(GameFrame parentFrame, Inventory inventory) {
         this.parentFrame = parentFrame;
         this.inventory = inventory;
         setLayout(new BorderLayout(10, 10));
         setPreferredSize(new Dimension(800, 600));
 
-
+        // Load the background image
         backgroundImage = new ImageIcon("images/background.jpg").getImage();
+
         // Use a BorderLayout with some spacing
         setLayout(new BorderLayout(20, 20));
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-
-        // --------------------------------------------------
         // Top Panel: Title + Back Button + Horizontal Line
-        // --------------------------------------------------
         JPanel topPanel = new JPanel(new BorderLayout());
 
         // Title label
@@ -47,26 +58,24 @@ public class InventoryPanel extends JPanel {
 
         add(topPanel, BorderLayout.NORTH);
 
-        // --------------------------------------------------
         // Center Panel: Icons and labels for each item
-        // --------------------------------------------------
         JPanel centerPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 20, 20));
 
         // Build a map of itemName -> count
         Map<String, Integer> itemCounts = new LinkedHashMap<>();
 
-        // 1) Wrenches
+        // Add wrenches to the map
         int wrenches = inventory.getNumWrenches();
         if (wrenches > 0) {
             itemCounts.put("Wrench", wrenches);
         }
 
-        // 2) Gift Items
+        // Add gift items to the map
         for (String gift : inventory.getGiftItems()) {
             itemCounts.put(gift, itemCounts.getOrDefault(gift, 0) + 1);
         }
 
-        // 3) Food Items
+        // Add food items to the map
         for (String food : inventory.getFoodItems()) {
             itemCounts.put(food, itemCounts.getOrDefault(food, 0) + 1);
         }
@@ -82,7 +91,11 @@ public class InventoryPanel extends JPanel {
     }
 
     /**
-     * Creates a small panel with an icon (scaled to a fixed size) and a label like "ItemName xCount."
+     * Creates a small panel with an icon and a label for an inventory item.
+     * 
+     * @param itemName The name of the item.
+     * @param count    The quantity of the item.
+     * @return A JPanel containing the item's icon and label.
      */
     private JPanel createItemPanel(String itemName, int count) {
         JPanel itemPanel = new JPanel();
@@ -97,7 +110,7 @@ public class InventoryPanel extends JPanel {
         iconLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         itemPanel.add(iconLabel);
 
-        // Text label with HTML for word wrapping
+        // Text label for item with HTML for word wrapping
         JLabel nameLabel = new JLabel("<html><div style='text-align: center;'>" + itemName + " x" + count + "</div></html>", SwingConstants.CENTER);
         nameLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         itemPanel.add(nameLabel);
@@ -106,14 +119,16 @@ public class InventoryPanel extends JPanel {
     }
 
     /**
-     * Loads and scales an icon to the fixed dimensions ICON_WIDTH × ICON_HEIGHT.
-     * Replace the file paths with your actual image paths as needed.
+     * Loads and scales an icon for a given item name.
+     * 
+     * @param itemName The name of the item.
+     * @return A scaled ImageIcon for the item.
      */
     private ImageIcon loadIconForItem(String itemName) {
         String lower = itemName.toLowerCase();
         String path;
 
-        // Example logic: match item keywords to specific icons
+        // Match item keywords to specific icons
         if (lower.contains("wrench")) {
             path = "images/wrench.png";
         } else if (lower.contains("diesel")) {
@@ -139,6 +154,11 @@ public class InventoryPanel extends JPanel {
         return new ImageIcon(scaledImage);
     }
 
+    /**
+     * Paints the background image for the inventory panel.
+     * 
+     * @param g The Graphics object used for painting.
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -146,5 +166,4 @@ public class InventoryPanel extends JPanel {
             g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
         }
     }
-
 }
