@@ -2,30 +2,30 @@
 	"slot1": {
 		"petType":"food_truck",
 		"name":"roger",
-		"health":98,
-		"sleep":96,
-		"fullness":94,
-		"happiness":96,
+		"health":97,
+		"sleep":94,
+		"fullness":91,
+		"happiness":94,
 		"state":"normal",
 		"playerScore":0
 	},
 	"slot2": {
 		"petType":"monster_truck",
 		"name":"Hello",
-		"health":90,
-		"sleep":120,
-		"fullness":120,
-		"happiness":90,
+		"health":89,
+		"sleep":118,
+		"fullness":117,
+		"happiness":88,
 		"state":"normal",
 		"playerScore":0
 	},
 	"slot3": {
 		"petType":"monster_truck",
 		"name":"T2",
-		"health":98,
-		"sleep":96,
-		"fullness":94,
-		"happiness":96,
+		"health":97,
+		"sleep":94,
+		"fullness":91,
+		"happiness":94,
 		"state":"happy",
 		"playerScore":1000
 	},
@@ -57,12 +57,12 @@
 		"wrench":1
 	},
 	"settings": {
-		"volume":24,
-		"brightness":37
+		"volume":50,
+		"brightness":50
 	},
 	"parentalControls": {
 		"password":"Robert",
 		"time restrictions":"None"
 	},
-	"lastLogin": "2025-03-31T18:49:59.968540400"
+	"lastLogin": "2025-03-31T21:04:25.103176"
 }
