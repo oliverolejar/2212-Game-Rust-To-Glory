@@ -2,15 +2,24 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 
+/**
+ * This class represents the tutorial panel for Rust To Glory.
+ * It displays a multi-step tutorial using a CardLayout. Each tutorial step shows HTML-formatted text
+ * and an image (if applicable) within a semi-transparent black content box with a white border.
+ * Navigation buttons allow the user to cycle through the tutorial steps, and upon completion,
+ * the panel resets and returns to the Main Menu.
+ * 
+ * @author Gian Repaso
+ */
 public class TutorialPanel extends JPanel {
-    private GameFrame parentFrame;
-    private CardLayout cardLayout;
-    private JPanel cardPanel;
-    private JButton backButton;
-    private JButton nextButton;
-    private int currentIndex = 0;
+    private GameFrame parentFrame;    // The parent GameFrame containing this panel
+    private CardLayout cardLayout;    // Layout manager to switch between tutorial steps
+    private JPanel cardPanel;         // Panel that holds each tutorial step
+    private JButton backButton;       // Button to go back to the previous step
+    private JButton nextButton;       // Button to go to the next step or finish the tutorial
+    private int currentIndex = 0;     // Index of the current tutorial step
     
-    // Tutorial steps text 
+    // Tutorial steps text (HTML formatted with inline CSS for white text and "Press Start 2P" font)
     private String[] tutorialSteps = {
         "<html><div style='color:white; font-family:\"Press Start 2P\", Arial, sans-serif;'>"
       + "<h2>Welcome to Rust To Glory!</h2>"
@@ -56,6 +65,13 @@ public class TutorialPanel extends JPanel {
     // Background image for the panel
     private Image backgroundImage;
     
+    /**
+     * Constructs a TutorialPanel with a reference to the parent GameFrame.
+     * Initializes the layout, loads the background image, creates the top, center, and bottom panels,
+     * and sets up navigation actions for cycling through tutorial steps.
+     * 
+     * @param parentFrame the GameFrame instance that contains this panel
+     */
     public TutorialPanel(GameFrame parentFrame) {
         this.parentFrame = parentFrame;
         setLayout(new BorderLayout(20, 20));
@@ -64,7 +80,7 @@ public class TutorialPanel extends JPanel {
         // Load background image
         backgroundImage = new ImageIcon("images/background.jpg").getImage();
         
-        // Top panel: semi-transparent black background with white border 
+        // Create top panel with semi-transparent black background and white border
         JPanel topPanel = new JPanel(new BorderLayout()) {
             @Override
             protected void paintComponent(Graphics g) {
@@ -82,7 +98,7 @@ public class TutorialPanel extends JPanel {
         topPanel.add(titleLabel, BorderLayout.CENTER);
         add(topPanel, BorderLayout.NORTH);
         
-        // Center panel using CardLayout for tutorial steps
+        // Create center panel using CardLayout to hold tutorial steps
         cardLayout = new CardLayout();
         cardPanel = new JPanel(cardLayout);
         cardPanel.setOpaque(false);
@@ -91,7 +107,7 @@ public class TutorialPanel extends JPanel {
         }
         add(cardPanel, BorderLayout.CENTER);
         
-        // Bottom panel: navigation buttons 
+        // Create bottom panel with navigation buttons
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
         bottomPanel.setOpaque(false);
         backButton = createStyledButton("Back");
@@ -100,7 +116,7 @@ public class TutorialPanel extends JPanel {
         bottomPanel.add(nextButton);
         add(bottomPanel, BorderLayout.SOUTH);
         
-        // Navigation actions
+        // Navigation action: Back button
         backButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 if (currentIndex > 0) {
@@ -111,6 +127,7 @@ public class TutorialPanel extends JPanel {
             }
         });
         
+        // Navigation action: Next/Finish button
         nextButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 if (currentIndex < tutorialSteps.length - 1) {
@@ -120,7 +137,7 @@ public class TutorialPanel extends JPanel {
                         nextButton.setText("Finish");
                     }
                 } else {
-                    // Reset tutorial state for next time
+                    // Reset tutorial state for next time and return to Main Menu
                     currentIndex = 0;
                     cardLayout.first(cardPanel);
                     nextButton.setText("Next");
@@ -130,22 +147,28 @@ public class TutorialPanel extends JPanel {
         });
     }
     
+    /**
+     * Creates and returns a JPanel representing a single tutorial step.
+     * The panel contains a semi-transparent black content box with a white border, which holds an image panel (if applicable)
+     * and a text pane displaying the tutorial instructions.
+     * 
+     * @param stepIndex the index of the tutorial step to create
+     * @return a JPanel containing the content for the tutorial step
+     */
     private JPanel createStepPanel(int stepIndex) {
-        // Outer panel to center the content
+        // Outer panel to center content; transparent so background is visible
         JPanel stepPanel = new JPanel(new GridBagLayout());
         stepPanel.setOpaque(false);
-
         
         // Content box with semi-transparent black background and white border
         JPanel contentBox = new JPanel(new BorderLayout(10, 10));
-        contentBox.setBackground(new Color(0, 0, 0, 180)); 
-        contentBox.setPreferredSize(new Dimension(1200, 300));
+        contentBox.setBackground(new Color(0, 0, 0, 180)); // 70% opaque black
         contentBox.setBorder(BorderFactory.createCompoundBorder(
             BorderFactory.createLineBorder(Color.WHITE, 5),
             BorderFactory.createEmptyBorder(10, 10, 10, 10)
         ));
         
-        // Image panel for the step
+        // Image panel for the tutorial step
         JPanel imagePanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
         imagePanel.setOpaque(false);
         switch (stepIndex) {
@@ -169,7 +192,7 @@ public class TutorialPanel extends JPanel {
                 imagePanel.add(scaleLabel("images/diesel.png", 150, 150));
                 break;
             case 4:
-                // Step 4: Inventory & Upgrades -> grid: tire, oil change, diesel, gasoline
+                // Step 4: Inventory & Upgrades -> grid of tire, oil change, diesel, gasoline images
                 imagePanel.setLayout(new GridLayout(2, 2, 10, 10));
                 imagePanel.add(scaleLabel("images/tire.png", 100, 100));
                 imagePanel.add(scaleLabel("images/oil_change.png", 100, 100));
@@ -188,15 +211,16 @@ public class TutorialPanel extends JPanel {
                 imagePanel = null;
         }
         
-        // Create a text pane 
+        // Create a text pane that preserves the HTML formatting of the tutorial text
         JTextPane textPane = new JTextPane();
         textPane.setContentType("text/html");
         textPane.setText(tutorialSteps[stepIndex]);
         textPane.setEditable(false);
         textPane.setOpaque(false);
+        textPane.setFont(new Font("Press Start 2P", Font.PLAIN, 16));
         textPane.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         
-        // Add image panel and text pane to the content box
+        // Add the image panel (if available) and the text pane to the content box
         if (imagePanel != null) {
             contentBox.add(imagePanel, BorderLayout.WEST);
         }
@@ -211,14 +235,26 @@ public class TutorialPanel extends JPanel {
         return stepPanel;
     }
     
-    // Creates a JLabel with a scaled icon from the specified path.
+    /**
+     * Creates and returns a JLabel containing a scaled image from the specified path.
+     * 
+     * @param path the file path of the image
+     * @param width the desired width of the scaled image
+     * @param height the desired height of the scaled image
+     * @return a JLabel containing the scaled image
+     */
     private JLabel scaleLabel(String path, int width, int height) {
         ImageIcon icon = new ImageIcon(path);
         Image scaled = icon.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH);
         return new JLabel(new ImageIcon(scaled));
     }
     
-    // Creates a styled button with a semi-transparent black background and white text/border.
+    /**
+     * Creates and returns a styled JButton with a semi-transparent black background and white text and border.
+     * 
+     * @param text the text to be displayed on the button
+     * @return a styled JButton
+     */
     private JButton createStyledButton(String text) {
         JButton button = new JButton(text) {
             @Override
@@ -239,7 +275,10 @@ public class TutorialPanel extends JPanel {
         return button;
     }
     
-    // Draw the background image behind all components.
+    /**
+     * Overrides the paintComponent method to draw the background image and apply a brightness overlay.
+     * The brightness overlay is based on the global brightness value from the parent GameFrame.
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -260,6 +299,7 @@ public class TutorialPanel extends JPanel {
         }
     }
 }
+
 
 
 

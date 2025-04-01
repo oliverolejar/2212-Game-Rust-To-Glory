@@ -79,7 +79,7 @@
     },
     "settings": {
 		"volume":50,
-		"brightness":27
+		"brightness":50
 	},
     "parentalControls": {
 		"password":"Robert",
@@ -87,5 +87,5 @@
 	},
     "lastLogin": "2025-04-01T11:25:19.762881200"
 ,
-    "playTime": {"2025-03-31":30,"2025-04-01":2}
+    "playTime": {"2025-03-31":30,"2025-04-01":5}
 }
