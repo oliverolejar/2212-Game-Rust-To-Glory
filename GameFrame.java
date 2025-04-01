@@ -25,6 +25,8 @@ public class GameFrame extends JFrame {
         super("Truck Game");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
+        playBackgroundMusic();
+
         // Set the frame to be undecorated and full screen
         setUndecorated(true);
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
