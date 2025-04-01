@@ -7,7 +7,6 @@ import javax.swing.*;
 /**
  * MinigamePanel represents the racing minigame where the user competes against two opponents.
  * The user presses the SPACE key to move their truck forward, while opponents move automatically.
- * @author Arjun Krishnatry
  */
 public class MinigamePanel extends JPanel {
     private int userScore = 0; // User's score based on SPACE key presses
@@ -58,19 +57,20 @@ public class MinigamePanel extends JPanel {
         backgroundImage = new ImageIcon("images/background.jpg").getImage();
         setLayout(null); // Using absolute positioning for a custom layout
 
-        // Load the user's truck sprite based on the pet type and state
+        // Dummy pet sprite for testing
         String petSprite = "sprites/" + pet.getPetType() + "_" + pet.getState() + ".png";
 
         // Load icons with larger dimensions
-        opponentCarIcon = loadScaledIcon("sprites/food_truck_mad.png", 300, 300); // Opponent truck size
-        if (pet.getPetType().equals("delivery_truck")) {
+        opponentCarIcon = loadScaledIcon("sprites/food_truck_mad.png", 300, 300); // Increased size
+         // Set truck dimensions based on pet type
+         if (pet.getPetType().equals("delivery_truck")) {
             truckWidth = 550;
             truckHeight = 300;
         } else {
             truckWidth = 300;
             truckHeight = 300;
         }
-        petCarIcon = loadScaledIcon(petSprite, truckWidth, truckHeight); // User truck size
+        petCarIcon = loadScaledIcon(petSprite, truckWidth, truckHeight); // Increased size
 
         // Create labels for Opponent 1, User Truck, Opponent 2
         opponent1Label = new JLabel("Opponent 1", opponentCarIcon, JLabel.CENTER);
@@ -122,7 +122,7 @@ public class MinigamePanel extends JPanel {
         timer.start();
     }
 
-    /**
+     /**
      * Updates the positions of the trucks based on their scores.
      */
     private void updatePositions() {
@@ -132,10 +132,10 @@ public class MinigamePanel extends JPanel {
         int scaledStartX = (int) (panelWidth * 0.05);
         int scaledEndX = (int) (panelWidth * 0.9);
 
-        // Update fractions based on the winning condition (25 presses)
-        double userFraction = Math.min(userScore, 25) / 25.0;
-        double opp1Fraction = Math.min(computer1Score, 25) / 25.0;
-        double opp2Fraction = Math.min(computer2Score, 25) / 25.0;
+         // Update fractions based on the new winning condition (25 presses)
+        double userFraction = Math.min(userScore, 50) / 50.0;
+        double opp1Fraction = Math.min(computer1Score, 50) / 50.0;
+        double opp2Fraction = Math.min(computer2Score, 50) / 50.0;
 
         userX = scaledStartX + (int) ((scaledEndX - scaledStartX) * userFraction);
         opp1X = scaledStartX + (int) ((scaledEndX - scaledStartX) * opp1Fraction);
@@ -144,24 +144,33 @@ public class MinigamePanel extends JPanel {
         int laneHeight = panelHeight / 5;
 
         // Update label bounds with larger sizes
-        opponent1Label.setBounds(opp1X, laneHeight, 300, 300); // Opponent 1 size
-        userTruckLabel.setBounds(userX, laneHeight * 2, 600, 300); // User truck size
-        opponent2Label.setBounds(opp2X, laneHeight * 3, 300, 300); // Opponent 2 size
+        opponent1Label.setBounds(opp1X, laneHeight, 300, 300); // Increased size
+        userTruckLabel.setBounds(userX, laneHeight * 2, 600, 300); // Increased size
+        opponent2Label.setBounds(opp2X, laneHeight * 3, 300, 300); // Increased size
 
         instructionLabel.setBounds(0, panelHeight - 50, panelWidth, 30);
 
         repaint();
     }
+    
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        requestFocusInWindow(); // Request focus when the panel is added to the container
+    }
 
+ 
     /**
      * Checks if there is a winner and stops the game if someone wins.
      */
     private void checkForWinner() {
-        if (userScore >= 25 || computer1Score >= 25 || computer2Score >= 25) {
+        if (userScore >= 50 || computer1Score >= 50 || computer2Score >= 50) {
             timer.stop();
-            if (userScore >= 25) {
+            if (userScore >= 50) {
+                // Player wins
                 rewardWinner();
             } else {
+                // Opponent wins
                 showLoseOverlay();
             }
         }
@@ -171,33 +180,44 @@ public class MinigamePanel extends JPanel {
      * Rewards the user with random items if they win the game.
      */
     private void rewardWinner() {
+        // Generate a reward message
         StringBuilder rewardMessage = new StringBuilder("YOU WIN\nCongratulations!\n\nRewards:\n");
 
-        // Arrays showing what the potential rewards are
+        // List of possible items
         String[] foodItems = {"Diesel", "Gasoline", "XL Diesel"};
         String[] giftItems = {"Tire Tune-up", "Window Cleaning", "Oil Change"};
 
         Random random = new Random();
 
-        // Randomly select 2 rewards
-        // 0 = food, 1 = gift, 2 = wrench
+        // Add 2 random items to the inventory
         for (int i = 0; i < 2; i++) {
-            int rewardType = random.nextInt(3);
+            int rewardType = random.nextInt(3); // 0 = food, 1 = gift, 2 = wrench
             if (rewardType == 0) {
+                // Add a random food item
                 String food = foodItems[random.nextInt(foodItems.length)];
                 inventory.addFoodItem(food);
                 rewardMessage.append(food).append("\n");
             } else if (rewardType == 1) {
+                // Add a random gift item
                 String gift = giftItems[random.nextInt(giftItems.length)];
                 inventory.addGiftItem(gift);
                 rewardMessage.append(gift).append("\n");
             } else {
+                // Add a wrench
                 inventory.addWrench();
                 rewardMessage.append("Wrench").append("\n");
             }
         }
-        // Show the rewards in a message dialog
-        JOptionPane.showMessageDialog(this, rewardMessage.toString(), "Winner!", JOptionPane.INFORMATION_MESSAGE);
+
+        // Show the reward message
+        JOptionPane.showMessageDialog(
+            this,
+            rewardMessage.toString(),
+            "Winner!",
+            JOptionPane.INFORMATION_MESSAGE
+        );
+
+        // Navigate back to GameHomeFrame
         parentFrame.showScreen("GameHome");
     }
 
@@ -205,7 +225,14 @@ public class MinigamePanel extends JPanel {
      * Displays a message if the user loses the game.
      */
     private void showLoseOverlay() {
-        JOptionPane.showMessageDialog(this, "YOU LOSE\nTry again next time", "Defeat!", JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(
+            this,
+            "YOU LOSE\nTry again next time",
+            "Defeat!",
+            JOptionPane.INFORMATION_MESSAGE
+        );
+
+        // Navigate back to GameHomeFrame
         parentFrame.showScreen("GameHome");
     }
 
@@ -215,11 +242,12 @@ public class MinigamePanel extends JPanel {
      * @param path   The path to the image file.
      * @param width  The desired width of the image.
      * @param height The desired height of the image.
-     * @return A scaled ImageIcon of the Truck.
+     * @return A scaled ImageIcon.
      */
     private ImageIcon loadScaledIcon(String path, int width, int height) {
         ImageIcon originalIcon = new ImageIcon(path);
         Image originalImage = originalIcon.getImage();
+        // Scale the image smoothly
         Image scaledImage = originalImage.getScaledInstance(width, height, Image.SCALE_SMOOTH);
         return new ImageIcon(scaledImage);
     }
@@ -234,18 +262,6 @@ public class MinigamePanel extends JPanel {
         super.paintComponent(g);
         if (backgroundImage != null) {
             g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
-        }
-        int globalBrightness = parentFrame.getGlobalBrightness();
-        if (globalBrightness < 50) {
-            float fraction = (50 - globalBrightness) / 50.0f;
-            float alpha = fraction * 0.8f;
-            g.setColor(new Color(0, 0, 0, (int) (alpha * 255)));
-            g.fillRect(0, 0, getWidth(), getHeight());
-        } else if (globalBrightness > 50) {
-            float fraction = (globalBrightness - 50) / 50.0f;
-            float alpha = fraction * 0.8f;
-            g.setColor(new Color(255, 255, 255, (int) (alpha * 255)));
-            g.fillRect(0, 0, getWidth(), getHeight());
         }
     }
 }

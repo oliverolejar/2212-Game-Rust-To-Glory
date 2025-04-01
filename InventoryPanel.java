@@ -12,31 +12,31 @@ import java.util.Map;
  */
 public class InventoryPanel extends JPanel {
 
-    private Inventory inventory; // Reference to the player's inventory
-    private static final int ICON_WIDTH = 64; // Width of item icons
-    private static final int ICON_HEIGHT = 64; // Height of item icons
+    private Inventory inventory; // The player's inventory
+    private static final int ICON_WIDTH = 64; // Fixed width for icons
+    private static final int ICON_HEIGHT = 64; // Fixed height for icons
     private GameFrame parentFrame; // Reference to the parent frame
-    private Image backgroundImage; // Background image for the inventory panel
+    private Image backgroundImage; // Background image for the panel
 
     /**
-     * Constructor for the InventoryPanel class.
-     * Initializes the panel layout and populates it with inventory items.
-     * 
+     * Constructor for the InventoryPanel.
+     * Initializes the panel with a title, back button, and item icons.
+     *
      * @param parentFrame The parent frame that contains this panel.
      * @param inventory   The player's inventory to display.
      */
     public InventoryPanel(GameFrame parentFrame, Inventory inventory) {
-        this.parentFrame = parentFrame;
-        this.inventory = inventory;
-        setLayout(new BorderLayout(10, 10));
-        setPreferredSize(new Dimension(800, 600));
+        this.parentFrame = parentFrame; // Reference to the parent frame
+        this.inventory = inventory; // Reference to the player's inventory
+        setLayout(new BorderLayout(10, 10)); // Set layout manager
+        setPreferredSize(new Dimension(800, 600)); // Set preferred size
 
-        // Load the background image
-        backgroundImage = new ImageIcon("images/background.jpg").getImage();
 
+        backgroundImage = new ImageIcon("images/background.jpg").getImage(); // Load the background image
         // Use a BorderLayout with some spacing
         setLayout(new BorderLayout(20, 20));
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
 
         // Top Panel: Title + Back Button + Horizontal Line
         JPanel topPanel = new JPanel(new BorderLayout());
@@ -58,13 +58,13 @@ public class InventoryPanel extends JPanel {
 
         add(topPanel, BorderLayout.NORTH);
 
-        // Center Panel: Icons and labels for each item
+        // Center Panel: Item Icons
         JPanel centerPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 20, 20));
 
         // Build a map of itemName -> count
         Map<String, Integer> itemCounts = new LinkedHashMap<>();
 
-        // Add wrenches to the map
+        // Add wrenches to the map 
         int wrenches = inventory.getNumWrenches();
         if (wrenches > 0) {
             itemCounts.put("Wrench", wrenches);
@@ -100,7 +100,7 @@ public class InventoryPanel extends JPanel {
     private JPanel createItemPanel(String itemName, int count) {
         JPanel itemPanel = new JPanel();
         itemPanel.setLayout(new BoxLayout(itemPanel, BoxLayout.Y_AXIS));
-        itemPanel.setPreferredSize(new Dimension(100, 100)); // Adjust as desired
+        itemPanel.setPreferredSize(new Dimension(100, 100)); 
 
         // Load a scaled icon
         ImageIcon icon = loadIconForItem(itemName);
@@ -110,7 +110,7 @@ public class InventoryPanel extends JPanel {
         iconLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         itemPanel.add(iconLabel);
 
-        // Text label for item with HTML for word wrapping
+        // Text label with HTML for word wrapping
         JLabel nameLabel = new JLabel("<html><div style='text-align: center;'>" + itemName + " x" + count + "</div></html>", SwingConstants.CENTER);
         nameLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         itemPanel.add(nameLabel);
@@ -128,7 +128,7 @@ public class InventoryPanel extends JPanel {
         String lower = itemName.toLowerCase();
         String path;
 
-        // Match item keywords to specific icons
+        // Example logic: match item keywords to specific icons
         if (lower.contains("wrench")) {
             path = "images/wrench.png";
         } else if (lower.contains("diesel")) {
@@ -166,4 +166,5 @@ public class InventoryPanel extends JPanel {
             g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
         }
     }
+
 }
