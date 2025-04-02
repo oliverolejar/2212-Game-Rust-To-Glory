@@ -125,7 +125,7 @@ public class GameFrame extends JFrame {
      * @param pet The pet to be displayed in the CommandsPanel.
      * @param inventory The inventory associated with the pet.
      */
-    /**public void showCommandsPanel(Pet pet, Inventory inventory) {
+    public void showCommandsPanel(Pet pet, Inventory inventory) {
         // Create Commands object and assign the pet
         Commands commands = new Commands(pet, inventory);
         commands.pet = pet;
@@ -141,7 +141,6 @@ public class GameFrame extends JFrame {
             }
         }
     }
-*/
 
     /**
      * Handles the completion of the game loading process.

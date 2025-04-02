@@ -1,19 +1,38 @@
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
+/**
+ * The PetDecay class handles the logic for applying time-based decay to the stats
+ * of pets stored in different slots. It calculates the time elapsed since the last
+ * login and reduces the pet's stats accordingly. If a pet's stats reach critical
+ * levels, the pet is marked as "dead."
+ */
 public class PetDecay{
     private PetToJson petToJson; 
 
+    /**
+     * Constructs a PetDecay instance and initializes the PetToJson object
+     * for reading and updating pet data.
+     */
     public PetDecay() {
         this.petToJson = new PetToJson();
     }
 
+    /**
+     * Updates the last login time to the current time.
+     * This is used to track the time elapsed between game sessions.
+     */
     // Update the last login time
     public void updateLastLoginTime() {
         LocalDateTime now = LocalDateTime.now();
         petToJson.saveLastLoginTime(now.toString());
     }
 
+    /**
+     * Applies time-based decay to all pet slots based on the time elapsed
+     * since the last login. If no last login time is found, it initializes
+     * the last login time to the current time.
+     */
     public void applyTimeDecay() {
         String lastLoginStr = petToJson.readLastLoginTime();
         LocalDateTime lastLogin = null;
@@ -51,7 +70,12 @@ public class PetDecay{
     }
     
     /**
-     * Apply time decay to a specific pet slot
+     * Applies time-based decay to a specific pet slot. The decay rates for
+     * health, sleep, fullness, and happiness are applied based on the hours
+     * elapsed since the last login.
+     *
+     * @param slot         The slot identifier (e.g., "slot1", "slot2").
+     * @param hoursElapsed The number of hours elapsed since the last login.
      */
     private void applyDecayToSlot(String slot, long hoursElapsed) {
         // Check if this slot has a pet

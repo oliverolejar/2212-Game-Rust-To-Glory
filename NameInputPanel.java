@@ -1,11 +1,27 @@
 import java.awt.*;
 import javax.swing.*;
 
+
+    /**
+     * The NameInputPanel class represents the screen where the player inputs a name
+     * for their chosen pet. It displays the selected pet type, an image of the pet,
+     * a text field for entering a name, and buttons to confirm or go back.
+     */
 public class NameInputPanel extends JPanel {
 
     private GameFrame parentFrame;
     private Image backgroundImage;
 
+
+    
+    /**
+     * Constructs a NameInputPanel with a background image, name input field,
+     * and buttons for navigation.
+     *
+     * @param parentFrame The main game frame to manage screen transitions.
+     * @param chosenPet   The type of pet chosen by the player.
+     * @param petType     The display name of the pet type.
+     */
     public NameInputPanel(GameFrame parentFrame, String chosenPet, String petType) {
         this.parentFrame = parentFrame;
 
@@ -124,7 +140,11 @@ public class NameInputPanel extends JPanel {
         backButton.addActionListener(e -> parentFrame.showScreen("PetSelection"));
     }
 
-    // Override paintComponent to draw the background image
+    /**
+     * Overrides paintComponent to draw the background image and apply brightness effects.
+     *
+     * @param g The Graphics object to draw on.
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);

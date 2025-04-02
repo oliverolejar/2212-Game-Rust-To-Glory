@@ -1,22 +1,32 @@
 import java.awt.*;
 import javax.swing.*;
 
+/**
+ * The CreditsPanel class represents a JPanel that displays the credits screen
+ * for the application. It includes a background image, a title, a scrollable
+ * text area for credits, and a back button to return to the main menu.
+ */
 public class CreditsPanel extends JPanel {
     private Image backgroundImage;
 
+    /**
+     * Constructs a CreditsPanel with a background image, title, credits text,
+     * and a back button.
+     */
     public CreditsPanel() {
-        setLayout(new BorderLayout());
-
-        backgroundImage = new ImageIcon("images/background.jpg").getImage();
-        // Use a BorderLayout with some spacing
+        // Set the layout and spacing for the panel
         setLayout(new BorderLayout(20, 20));
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
+        // Load the background image
+        backgroundImage = new ImageIcon("images/background.jpg").getImage();
 
+        // Add the title label
         JLabel title = new JLabel("Credits", SwingConstants.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 24));
         add(title, BorderLayout.NORTH);
 
+        // Add the credits text area
         JTextArea creditsText = new JTextArea();
         creditsText.setEditable(false);
         creditsText.setText(
@@ -27,6 +37,7 @@ public class CreditsPanel extends JPanel {
         creditsText.setFont(new Font("Arial", Font.PLAIN, 16));
         add(new JScrollPane(creditsText), BorderLayout.CENTER);
 
+        // Add the back button
         JButton backButton = new JButton("Back to Main Menu");
         backButton.addActionListener(e -> {
             JFrame parentFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
@@ -37,6 +48,11 @@ public class CreditsPanel extends JPanel {
         add(backButton, BorderLayout.SOUTH);
     }
 
+    /**
+     * Paints the background image on the panel.
+     *
+     * @param g The Graphics object used for painting.
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -44,5 +60,4 @@ public class CreditsPanel extends JPanel {
             g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
         }
     }
-
 }

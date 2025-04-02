@@ -1,13 +1,26 @@
 import java.awt.*;
 import java.io.File;
 import javax.swing.*;
+import javax.swing.border.Border;
 
+/**
+ * The MainMenuPanel class represents the main menu screen of the game.
+ * It includes various buttons for navigating to different game sections,
+ * such as starting a new game, loading a saved game, accessing settings,
+ * viewing the tutorial, and more.
+ */
 public class MainMenuPanel extends JPanel {
 
     private GameFrame parentFrame;
     private Image backgroundImage;
     private Font pressStartFont;
 
+
+    /**
+     * Constructs the main menu panel with a background image and buttons.
+     *
+     * @param parentFrame The main game frame to manage screen transitions.
+     */
     public MainMenuPanel(GameFrame parentFrame) {
         this.parentFrame = parentFrame;
 
@@ -29,7 +42,7 @@ public class MainMenuPanel extends JPanel {
         setBorder(BorderFactory.createEmptyBorder(40, 40, 40, 40)); // Adjusted padding for better alignment
 
         // --------------------------------------------------
-        // Top Panel: Exit Game in top-left, Settings and Parental Controls in top-right
+        //Top Panel: Exit Game in top-left, Settings and Parental Controls in top-right
         // --------------------------------------------------
         JPanel topPanel = new JPanel(new BorderLayout());
         topPanel.setOpaque(false);
@@ -92,7 +105,7 @@ public class MainMenuPanel extends JPanel {
         centerPanel.add(titlePanel);
         add(centerPanel, BorderLayout.CENTER);
 
-        // --------------------------------------------------
+        // -------------------------------------------------- 
         // Bottom Panel: Load Game, New Game, Credits, and Tutorial
         // --------------------------------------------------
         JPanel bottomPanel = new JPanel(new BorderLayout(15, 15));
@@ -133,7 +146,7 @@ public class MainMenuPanel extends JPanel {
 
         add(bottomPanel, BorderLayout.SOUTH);
 
-        // --------------------------------------------------
+        // -------------------------------------------------- 
         // Hook up button actions
         // --------------------------------------------------
         exitGameButton.addActionListener(e -> System.exit(0));
@@ -145,7 +158,11 @@ public class MainMenuPanel extends JPanel {
         creditsButton.addActionListener(e -> parentFrame.showScreen("Credits"));
     }
 
-    // Override paintComponent to draw the background image
+    /**
+     * Overrides paintComponent to draw the background image and adjust brightness.
+     *
+     * @param g The Graphics object used for painting.
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);

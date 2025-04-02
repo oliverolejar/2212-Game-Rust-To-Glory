@@ -6,6 +6,11 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
+/**
+ * The GameHomeFrame class represents the main game screen where the player interacts
+ * with their pet. It includes UI components for displaying the pet's stats, inventory,
+ * and actions such as feeding, driving, washing, and more.
+ */
 public class GameHomeFrame extends JPanel {
     //Inits instance variables
     private GameHome Home;
@@ -31,6 +36,12 @@ public class GameHomeFrame extends JPanel {
     private JPanel centerPanel;
     private JLabel score;
 
+    /**
+     * Constructs a GameHomeFrame instance, which is a lot of UI elements in the game.
+     *
+     * @param home The GameHome object containing the pet and inventory data.
+     * @param parent The GameFrame object that manages the overall game screens.
+     */
     public GameHomeFrame(GameHome home, GameFrame parent){
         //sets gamehome and parentframe objects
         this.Home = home;
@@ -168,7 +179,7 @@ public class GameHomeFrame extends JPanel {
             HappyB = new JProgressBar(0, 90);
             SleepB = new JProgressBar(0, 120);
         }
-// */
+
         //Health
         JPanel healthP = StyleSheet.createTransparentPanel();
         healthP.setLayout(new BorderLayout());

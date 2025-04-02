@@ -1,11 +1,21 @@
 import java.awt.*;
 import javax.swing.*;
 
+/**
+ * The LoadGamePanel class represents the screen where players can load saved games.
+ * It displays save slots with pet information and allows players to select a pet
+ * to continue their game.
+ */
 public class LoadGamePanel extends JPanel {
     private PetToJson petToJson = new PetToJson();
     private GameFrame parentFrame;
     private Image backgroundImage;
 
+    /**
+     * Constructs a LoadGamePanel with the specified parent frame.
+     *
+     * @param parentFrame The GameFrame that manages the overall game screens.
+     */
     public LoadGamePanel(GameFrame parentFrame) {
         this.parentFrame = parentFrame;
 
@@ -48,6 +58,12 @@ public class LoadGamePanel extends JPanel {
         add(backButton, BorderLayout.SOUTH);
     }
 
+    /**
+     * Constructs a LoadGamePanel with the specified parent frame and chosen pet.
+     *
+     * @param parentFrame The GameFrame that manages the overall game screens.
+     * @param chosenPet   The pet object chosen by the player.
+     */
     public LoadGamePanel(GameFrame parentFrame, Pet chosenPet) {
         this.parentFrame = parentFrame;
 
@@ -90,6 +106,11 @@ public class LoadGamePanel extends JPanel {
         add(backButton, BorderLayout.SOUTH);
     }
 
+    /**
+     * Creates an array of Pet objects from saved data.
+     *
+     * @return An array of Pet objects representing the saved pets.
+     */
     // Method to create pets (mock data)
     public Pet[] createPets() {
         Pet[] pets = new Pet[3];
@@ -107,6 +128,14 @@ public class LoadGamePanel extends JPanel {
         return pets;
     }
 
+    /**
+     * Creates a panel for a specific pet save slot with a chosen pet.
+     *
+     * @param slot       The save slot identifier.
+     * @param pet        The Pet object representing the saved pet.
+     * @param chosenPet  The Pet object chosen by the player.
+     * @return A JPanel displaying the pet's information and a select button.
+     */
     // Method to create a panel for each pet save
     private JPanel createPetPanel(String slot, Pet pet) {
         JPanel petPanel = StyleSheet.createTransparentPanel(); // Use transparent panel
@@ -242,6 +271,11 @@ public class LoadGamePanel extends JPanel {
         return petPanel;
     }
 
+    /**
+     * Paints the background image and adjusts brightness based on global settings.
+     *
+     * @param g The Graphics object used for painting.
+     */
     // Override paintComponent to draw the background image
     @Override
     protected void paintComponent(Graphics g) {
