@@ -52,7 +52,7 @@ public class Commands {
             useableComs.add("giveGift");
         }
         if (pet.getHappiness() > 120) {
-            useableComs.add("exercize");
+            useableComs.add("exercise");
         }
 
         playCooldownTimer = 0;
@@ -294,7 +294,7 @@ public class Commands {
         warningStats(type, pet);
     }
 
-    public void exercize() {
+    public void exercise() {
         if (pet.getState() == "dead"){
             JOptionPane.showMessageDialog(null, "your pet is dead", "pet is dead", JOptionPane.WARNING_MESSAGE);
         } else if (pet.getState() == "sleeping"){

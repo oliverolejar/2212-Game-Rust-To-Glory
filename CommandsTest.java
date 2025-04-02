@@ -90,7 +90,7 @@ public class CommandsTest {
     public void testExerciseDeliveryTruck(){
         Pet pet = new Pet("slot0", "delivery_truck", "Test", 1, 100, 100, 1, "normal", 0);
         Commands commands = new Commands(pet, null);
-        commands.exercize();
+        commands.exercise();
         assertTrue(pet.getHappiness() > 1 && pet.getHealth() > 1);
     }
 
