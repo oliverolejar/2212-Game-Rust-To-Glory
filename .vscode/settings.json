@@ -1,0 +1,18 @@
+{
+  "java.project.referencedLibraries": [
+    "lib/**/*.jar"
+  ],
+  "java.project.sourcePaths": ["."],
+  "java.test.config": {
+    "framework": "JUnit",
+    "enabled": true,
+    "sourcePaths": ["."],
+    "filter": {
+      "include": [
+        {
+          "pattern": ".*Test.*"
+        }
+      ]
+    }
+  }
+}
