@@ -1,6 +1,7 @@
 {
   "java.project.referencedLibraries": [
-    "lib/**/*.jar"
+    "lib/**/*.jar",
+    "${workspaceFolder}/lib/*.jar" 
   ],
   "java.project.sourcePaths": ["."],
   "java.test.config": {
