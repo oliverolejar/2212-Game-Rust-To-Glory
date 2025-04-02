@@ -324,7 +324,7 @@ public class GameHomeFrame extends JPanel {
         });
 
         DriveButton.addActionListener(e -> {
-            command.exercize();
+            command.exercise();
             command.UpdateState();
             updateStats(stats, pet.getHealth(), 1);
             updateStats(stats, pet.getFullness(), 2);

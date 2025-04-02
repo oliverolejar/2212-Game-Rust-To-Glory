@@ -72,7 +72,7 @@ public class CommandsPanel extends JPanel {
         JButton goToBedButton = new JButton("Go to Bed");
         JButton takeToMechanicButton = new JButton("Take to Mechanic");
         JButton giveGiftButton = new JButton("Give Gift");
-        JButton exercizeButton = new JButton("Exercize");
+        JButton exerciseButton = new JButton("Exercise");
 
         // Add action listeners to the buttons
         feedButton.addActionListener(e -> {
@@ -100,8 +100,8 @@ public class CommandsPanel extends JPanel {
             updatePetState();
         });
 
-        exercizeButton.addActionListener(e -> {
-            commands.exercize();
+        exerciseButton.addActionListener(e -> {
+            commands.exercise();
             updatePetState();
         });
 
@@ -111,7 +111,7 @@ public class CommandsPanel extends JPanel {
         buttonPanel.add(goToBedButton);
         buttonPanel.add(takeToMechanicButton);
         buttonPanel.add(giveGiftButton);
-        buttonPanel.add(exercizeButton);
+        buttonPanel.add(exerciseButton);
 
         // Add the button panel to the commands panel
         add(buttonPanel, BorderLayout.SOUTH);

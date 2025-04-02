@@ -1,53 +1,52 @@
 {
-	"slot1": {
-		"petType":"food_truck",
-		"name":"roger",
-		"health":77,
-		"sleep":54,
-		"fullness":31,
-		"happiness":54,
-		"state":"normal",
-		"playerScore":0
-	},
-	"slot2": {
-		"petType":"monster_truck",
-		"name":"Hello",
-		"health":69,
-		"sleep":78,
-		"fullness":57,
-		"happiness":48,
-		"state":"normal",
-		"playerScore":0
-	},
-	"slot3": {
-		"petType":"monster_truck",
-		"name":"T2",
-		"health":85,
-		"sleep":70,
-		"fullness":55,
-		"happiness":70,
-
-		"state":"happy",
-		"playerScore":1000
-	},
+    "slot1": {
+        "petType":"delivery_truck",
+        "name":"New Pet",
+        "health":100,
+        "sleep":100,
+        "fullness":100,
+        "happiness":100,
+        "state":"normal",
+        "playerScore":0
+    },
+    "slot2": {
+        "petType":"food_truck",
+        "name":"Timmy",
+        "health":120,
+        "sleep":90,
+        "fullness":90,
+        "happiness":120,
+        "state":"normal",
+        "playerScore":0
+    },
+    "slot3": {
+        "petType":"monster_truck",
+        "name":"Jerome",
+        "health":90,
+        "sleep":120,
+        "fullness":120,
+        "happiness":90,
+        "state":"normal",
+        "playerScore":0
+    },
     "inventory1": {
-		"gasoline":0,
-		"regularDiesel":0,
-		"xlDiesel":1,
-		"tireTuneUp":1,
-		"windowCleaning":0,
-		"oilChange":1,
-		"wrench":0
-	},
+        "gasoline":0,
+        "regularDiesel":0,
+        "xlDiesel":0,
+        "tireTuneUp":0,
+        "windowCleaning":0,
+        "oilChange":0,
+        "wrench":0
+    },
     "inventory2": {
-		"gasoline":0,
-		"regularDiesel":0,
-		"xlDiesel":1,
-		"tireTuneUp":2,
-		"windowCleaning":1,
-		"oilChange":0,
-		"wrench":0
-	},
+        "gasoline":0,
+        "regularDiesel":0,
+        "xlDiesel":1,
+        "tireTuneUp":2,
+        "windowCleaning":1,
+        "oilChange":0,
+        "wrench":0
+    },
     "inventory3": {
         "gasoline":1,
         "regularDiesel":2,
@@ -58,14 +57,14 @@
         "wrench":1
     },
     "settings": {
-		"volume":50,
-		"brightness":50
-	},
+        "volume":24,
+        "brightness":18
+    },
     "parentalControls": {
-		"password":"Robert",
-		"time restrictions":"23:59-23:59"
-	},
-    "lastLogin": "2025-04-01T20:14:35.356084800"
+        "password":"Robert",
+        "time restrictions":"05:25-23:59"
+    },
+    "lastLogin": "2025-03-31T22:04:05.938011300"
 ,
-    "playTime": {"2025-03-31":30,"2025-04-01":17}
+    "playTime": {"2025-03-31":6}
 }

@@ -82,24 +82,6 @@ public class GameHome {
      */
     private void initPetStatsInv(Pet pet){
         PetToJson petToJson = new PetToJson();
-        
-        // int jsonHealth = petToJson.readJsonHealth(pet.getSlot());
-        // pet.setHealth(jsonHealth);
-
-        // int jsonSleep = petToJson.readJsonSleep(pet.getSlot());
-        // pet.setSleep(jsonSleep);
-
-        // int jsonFullness = petToJson.readJsonFullness(pet.getSlot());
-        // pet.setFullness(jsonFullness);
-
-        // int jsonHappiness = petToJson.readJsonHappiness(pet.getSlot());
-        // pet.setHappiness(jsonHappiness);
-
-        // String jsonState = petToJson.readJsonState(pet.getSlot());
-        // pet.setState(jsonState);
-
-        // int jsonPlayerScore = petToJson.readJsonPlayerScore(pet.getSlot());
-        // pet.setScore(jsonPlayerScore);
 
         inv = new Inventory();
         String invNum = String.valueOf(pet.getSlot().charAt(4));
