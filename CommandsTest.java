@@ -1,14 +1,43 @@
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * This class tests commands using Junit
+ * @see Commands.java
+ * @author Oliver Olejar
+ */
 public class CommandsTest {
     
     @Test
-    public void testDeadState(){
+    public void testDeadStateUpdate(){
         Pet pet = new Pet("slot0", "delivery_truck", "Test", 0, 100, 100, 100, "normal", 0);
         Commands commands = new Commands(pet, null);
         commands.UpdateState();
         assertTrue(pet.getState().equals("dead"));
+    }
+
+    @Test
+    public void testSleepingStateUpdate(){
+        Pet pet = new Pet("slot0", "delivery_truck", "Test", 100, 0, 100, 100, "normal", 0);
+        Commands commands = new Commands(pet, null);
+        commands.UpdateState();
+        assertTrue(pet.getState().equals("sleeping"));
+    }
+
+    @Test
+    public void testHappyStateUpdate(){
+        Pet pet = new Pet("slot0", "delivery_truck", "Test", 100, 100, 100, 85, "normal", 0);
+        Commands commands = new Commands(pet, null);
+        commands.UpdateState();
+        assertTrue(pet.getState().equals("happy"));
+    }
+
+    @Test
+    public void testMadStateUpdate(){
+        Pet pet = new Pet("slot0", "delivery_truck", "Test", 100, 100, 100, 34, "normal", 0);
+        Commands commands = new Commands(pet, null);
+        commands.UpdateState();
+        assertTrue(pet.getState().equals("mad"));
     }
 
     public static void main(String[] args) {
