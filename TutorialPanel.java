@@ -161,11 +161,13 @@ public class TutorialPanel extends JPanel {
         stepPanel.setOpaque(false);
         
         // Content box with semi-transparent black background and white border
-        JPanel contentBox = new JPanel(new BorderLayout(10, 10));
+        JPanel contentBox = new JPanel();
+        contentBox.setLayout(new BoxLayout(contentBox, BoxLayout.X_AXIS));
         contentBox.setBackground(new Color(0, 0, 0, 180)); // 70% opaque black
+        contentBox.setPreferredSize(new Dimension(1000, 400)); // Fixed size to prevent squishing
         contentBox.setBorder(BorderFactory.createCompoundBorder(
             BorderFactory.createLineBorder(Color.WHITE, 5),
-            BorderFactory.createEmptyBorder(10, 10, 10, 10)
+            BorderFactory.createEmptyBorder(20, 20, 20, 20) // Increased padding
         ));
         
         // Image panel for the tutorial step

@@ -3,50 +3,50 @@
 	"slot1": {
 		"petType":"food_truck",
 		"name":"roger",
-		"health":85,
-		"sleep":70,
-		"fullness":55,
-		"happiness":70,
+		"health":77,
+		"sleep":54,
+		"fullness":31,
+		"happiness":54,
 		"state":"normal",
 		"playerScore":0
 	},
 	"slot2": {
 		"petType":"monster_truck",
 		"name":"Hello",
-		"health":77,
-		"sleep":94,
-		"fullness":81,
-		"happiness":64,
+		"health":69,
+		"sleep":78,
+		"fullness":57,
+		"happiness":48,
 		"state":"normal",
 		"playerScore":0
 	},
 	"slot3": {
 		"petType":"monster_truck",
 		"name":"T2",
-		"health":85,
-		"sleep":70,
-		"fullness":55,
-		"happiness":70,
+		"health":77,
+		"sleep":54,
+		"fullness":31,
+		"happiness":54,
 		"state":"happy",
 		"playerScore":1000
 	},
     "slot2": {
 		"petType":"monster_truck",
 		"name":"Hello",
-		"health":77,
-		"sleep":94,
-		"fullness":81,
-		"happiness":64,
+		"health":69,
+		"sleep":78,
+		"fullness":57,
+		"happiness":48,
 		"state":"normal",
 		"playerScore":0
 	},
     "slot3": {
 		"petType":"monster_truck",
 		"name":"T2",
-		"health":85,
-		"sleep":70,
-		"fullness":55,
-		"happiness":70,
+		"health":77,
+		"sleep":54,
+		"fullness":31,
+		"happiness":54,
 		"state":"happy",
 		"playerScore":1000
 	},
@@ -85,7 +85,7 @@
 		"password":"Robert",
 		"time restrictions":"23:59-23:59"
 	},
-    "lastLogin": "2025-04-01T11:25:19.762881200"
+    "lastLogin": "2025-04-01T20:14:35.356084800"
 ,
-    "playTime": {"2025-03-31":30,"2025-04-01":5}
+    "playTime": {"2025-03-31":30,"2025-04-01":16}
 }
