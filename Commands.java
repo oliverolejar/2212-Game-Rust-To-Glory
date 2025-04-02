@@ -277,6 +277,17 @@ public class Commands {
 
         } else {
             JOptionPane.showMessageDialog(null, "30 second cooldown for doctor mechanic!");
+            if (pet.getState() == "happy"){
+                pet.setScore(pet.getScore() - 15);
+            } else if (pet.getState() == "normal"){
+                pet.setScore(pet.getScore() - 10);
+            } else if (pet.getState() == "mad"){
+                pet.setScore(pet.getScore() + 20);
+            } else if (pet.getState() == "dead"){
+                pet.setScore(pet.getScore() * 2);
+            } else if (pet.getState() == "sleeping"){
+                pet.setScore(pet.getScore() + 100);
+            }
         }
     }
 
@@ -353,6 +364,17 @@ public class Commands {
 
         } else {
             JOptionPane.showMessageDialog(null, "10 second cooldown for playing!");
+            if (pet.getState() == "happy"){
+                pet.setScore(pet.getScore() - 15);
+            } else if (pet.getState() == "normal"){
+                pet.setScore(pet.getScore() - 10);
+            } else if (pet.getState() == "mad"){
+                pet.setScore(pet.getScore() + 20);
+            } else if (pet.getState() == "dead"){
+                pet.setScore(pet.getScore() * 2);
+            } else if (pet.getState() == "sleeping"){
+                pet.setScore(pet.getScore() + 100);
+            }
         }
     }
 
@@ -464,6 +486,7 @@ public class Commands {
                 } else {
                     pet.setHappiness(pet.getHappiness() + 15);
                 }
+                pet.setFullness(pet.getFullness() - 10);
             } else if (type == 2){
                 if (pet.getHealth() + 25 > 120){
                     pet.setHealth(120);
@@ -475,6 +498,7 @@ public class Commands {
                 } else {
                     pet.setHappiness(pet.getHappiness() + 25);
                 }
+                pet.setFullness(pet.getFullness() - 10);
             } else if (type == 3){
                 if (pet.getHealth() + 8 > 90){
                     pet.setHealth(90);
@@ -486,6 +510,7 @@ public class Commands {
                 } else {
                     pet.setHappiness(pet.getHappiness() + 8);
                 }
+                pet.setFullness(pet.getFullness() - 10);
             }
         }
         pet.setScore(pet.getScore() + 10);
