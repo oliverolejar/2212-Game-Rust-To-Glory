@@ -1,34 +1,34 @@
 {
     "slot1": {
-        "petType":"delivery_truck",
-        "name":"New Pet",
-        "health":100,
-        "sleep":100,
-        "fullness":100,
-        "happiness":100,
-        "state":"normal",
-        "playerScore":0
-    },
+		"petType":"delivery_truck",
+		"name":"New Pet",
+		"health":61,
+		"sleep":22,
+		"fullness":0,
+		"happiness":22,
+		"state":"dead",
+		"playerScore":0
+	},
     "slot2": {
-        "petType":"food_truck",
-        "name":"Timmy",
-        "health":120,
-        "sleep":90,
-        "fullness":90,
-        "happiness":120,
-        "state":"normal",
-        "playerScore":0
-    },
+		"petType":"food_truck",
+		"name":"Timmy",
+		"health":81,
+		"sleep":12,
+		"fullness":0,
+		"happiness":42,
+		"state":"dead",
+		"playerScore":0
+	},
     "slot3": {
-        "petType":"monster_truck",
-        "name":"Jerome",
-        "health":90,
-        "sleep":120,
-        "fullness":120,
-        "happiness":90,
-        "state":"normal",
-        "playerScore":0
-    },
+		"petType":"monster_truck",
+		"name":"Jerome",
+		"health":51,
+		"sleep":42,
+		"fullness":3,
+		"happiness":12,
+		"state":"normal",
+		"playerScore":0
+	},
     "inventory1": {
         "gasoline":0,
         "regularDiesel":0,
@@ -39,14 +39,14 @@
         "wrench":0
     },
     "inventory2": {
-        "gasoline":0,
-        "regularDiesel":0,
-        "xlDiesel":1,
-        "tireTuneUp":2,
-        "windowCleaning":1,
-        "oilChange":0,
-        "wrench":0
-    },
+		"gasoline":0,
+		"regularDiesel":0,
+		"xlDiesel":1,
+		"tireTuneUp":2,
+		"windowCleaning":1,
+		"oilChange":0,
+		"wrench":0
+	},
     "inventory3": {
         "gasoline":1,
         "regularDiesel":2,
@@ -64,7 +64,7 @@
         "password":"Robert",
         "time restrictions":"05:25-23:59"
     },
-    "lastLogin": "2025-03-31T22:04:05.938011300"
+    "lastLogin": "2025-04-02T13:46:07.005491"
 ,
     "playTime": {"2025-03-31":6}
 }
