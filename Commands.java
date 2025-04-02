@@ -154,6 +154,10 @@ public class Commands {
         warningStats(type, pet);        
     }
 
+    /**
+     * Command to wash the pet/truck
+     * Adjusts the pet's score and stats accordingly.
+     */
     public void giveGift() {
         if (pet.getState() == "dead"){
             JOptionPane.showMessageDialog(null, "your pet is dead", "pet is dead", JOptionPane.WARNING_MESSAGE);
@@ -195,6 +199,10 @@ public class Commands {
         warningStats(type, pet);
     }
 
+    /**
+     * Command to take the pet/truck to mechanic
+     * Adjusts the pet's score and stats accordingly.
+     */
     public void takeToMechanic() {
         if (pet.getState() == "dead"){
             JOptionPane.showMessageDialog(null, "your pet is dead", "pet is dead", JOptionPane.WARNING_MESSAGE);
@@ -232,6 +240,10 @@ public class Commands {
         warningStats(type, pet);
     }
 
+    /**
+     * Command to play with the pet/truck
+     * Adjusts the pet's score and stats accordingly.
+     */
     public void play() {
         if (pet.getState() == "dead"){
             JOptionPane.showMessageDialog(null, "your pet is dead", "pet is dead", JOptionPane.WARNING_MESSAGE);
@@ -294,6 +306,10 @@ public class Commands {
         warningStats(type, pet);
     }
 
+    /**
+     * Command to exercise/drive the pet/truck
+     * Adjusts the pet's score and stats accordingly.
+     */
     public void exercise() {
         if (pet.getState() == "dead"){
             JOptionPane.showMessageDialog(null, "your pet is dead", "pet is dead", JOptionPane.WARNING_MESSAGE);
@@ -373,6 +389,10 @@ public class Commands {
         warningStats(type, pet);
     }
 
+    /**
+     * Command to wash the pet/truck
+     * Adjusts the pet's score and stats accordingly.
+     */
     public void wash(){
         if (pet.getState() == "dead"){
             JOptionPane.showMessageDialog(null, "your pet is dead", "pet is dead", JOptionPane.WARNING_MESSAGE);
