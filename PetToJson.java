@@ -30,7 +30,7 @@ public class PetToJson {
      * @param state current state of pet at save time
      * @param playerScore current score for the player for that pet at save time
      * 
-     * @throws IOException if reading or writing is corrupted
+     * throws IOException if reading or writing is corrupted
      */
     public void updateJsonPet(String slot, String petType, String name, int health, int sleep, int fullness, int happiness, String state, int playerScore){
         try {
@@ -69,7 +69,7 @@ public class PetToJson {
      * @param oilChange number of oil changes
      * @param wrench number of wrenches
      * 
-     * @throws IOException if reading or writing is corrupted
+     * throws IOException if reading or writing is corrupted
      */
     public void updateJsonInventory(String inventory, int gasoline, int regularDiesel, int xlDiesel, int tireTuneUp, int windowCleaning, int oilChange, int wrench){
         try {
@@ -102,7 +102,7 @@ public class PetToJson {
      * @param volume value of volume
      * @param brightness value of brightness
      * 
-     * @throws IOException if reading or writing is corrupted
+     * throws IOException if reading or writing is corrupted
      */
     public void updateJsonSettings(String settings, int volume, int brightness){
         try {

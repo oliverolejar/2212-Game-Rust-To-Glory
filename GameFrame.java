@@ -430,7 +430,6 @@ public class GameFrame extends JFrame {
     /**
      * Sets the session start time for playtime tracking.
      * 
-     * @param sessionStartTime The start time of the session in milliseconds.
      */
     public void startPlayTimeTracking() {
         System.out.println("Starting play time tracking");
