@@ -1,7 +1,6 @@
 {
   "java.project.referencedLibraries": [
-    "lib/**/*.jar",
-    "${workspaceFolder}/lib/*.jar" 
+    "lib/junit-platform-console-standalone-*.jar"
   ],
   "java.project.sourcePaths": ["."],
   "java.test.config": {
@@ -9,11 +8,9 @@
     "enabled": true,
     "sourcePaths": ["."],
     "filter": {
-      "include": [
-        {
-          "pattern": ".*Test.*"
-        }
-      ]
+      "include": [{ "pattern": ".*Test.*" }]
     }
-  }
+  },
+  "java.import.gradle.enabled": false,
+  "java.import.maven.enabled": false
 }
