@@ -5,6 +5,11 @@ import java.time.format.DateTimeFormatter;
 import java.util.*;
 import javax.swing.*;
 
+
+/**
+ * Panel for managing parental controls in the game.
+ * Allows setting time restrictions and tracking playtime statistics.
+ */
 public class ParentalControlsPanel extends JPanel {
     private GameFrame gameFrame;
     private Image backgroundImage;
@@ -28,6 +33,14 @@ public class ParentalControlsPanel extends JPanel {
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd");
     private long sessionStartTime = 0;
     
+    /**
+     * Constructor for the ParentalControlsPanel.
+     * Initializes components and loads settings.
+     * 
+     * @param gameFrame The main game frame.
+     * @param previousScreen The previous screen before accessing parental controls.
+     */
+
     public ParentalControlsPanel(GameFrame gameFrame, String previousScreen) {
         this.gameFrame = gameFrame;
         this.previousScreen = previousScreen;
@@ -442,7 +455,12 @@ public class ParentalControlsPanel extends JPanel {
         }
     }
 
-    // Validate the entered password
+    
+    
+    /**
+     * Validate the entered password
+     * @param enteredPassword the password that is entered by user to be checked
+     */
     public boolean validatePassword(String enteredPassword) {
         String savedPassword = petToJson.readJsonPassword(PARENTAL_CONTROLS_KEY);
         return savedPassword != null && savedPassword.equals(enteredPassword);
@@ -513,7 +531,10 @@ public class ParentalControlsPanel extends JPanel {
     return stats.toString();
 }
 
-    // Revive a pet by slot
+    /**
+     * Revive a pet from slot
+     * @param slotName name of the slot to be revived
+     */
     public void revivePet(String slotName) {
         // Load the pet data from the specified slot
         String petType = petToJson.readJsonPetType(slotName);
@@ -536,6 +557,10 @@ public class ParentalControlsPanel extends JPanel {
         System.out.println("Pet in " + slotName + " revived successfully!");
     }
 
+    /**
+     * Overrides paintComponent to draw the background image
+     * @param g The Graphics object to draw on.
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
