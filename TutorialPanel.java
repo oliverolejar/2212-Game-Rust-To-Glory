@@ -5,7 +5,7 @@ import java.awt.event.*;
 /**
  * This class represents the tutorial panel for Rust To Glory.
  * It displays a multi-step tutorial using a CardLayout. Each tutorial step shows HTML-formatted text
- * and an image (if applicable) within a semi-transparent black content box with a white border.
+ * and an image within a semi-transparent black content box with a white border.
  * Navigation buttons allow the user to cycle through the tutorial steps, and upon completion,
  * the panel resets and returns to the Main Menu.
  * 
@@ -149,7 +149,7 @@ public class TutorialPanel extends JPanel {
     
     /**
      * Creates and returns a JPanel representing a single tutorial step.
-     * The panel contains a semi-transparent black content box with a white border, which holds an image panel (if applicable)
+     * The panel contains a semi-transparent black content box with a white border, which holds an image panel 
      * and a text pane displaying the tutorial instructions.
      * 
      * @param stepIndex the index of the tutorial step to create
@@ -164,7 +164,7 @@ public class TutorialPanel extends JPanel {
         JPanel contentBox = new JPanel();
         contentBox.setLayout(new BoxLayout(contentBox, BoxLayout.X_AXIS));
         contentBox.setBackground(new Color(0, 0, 0, 180)); // 70% opaque black
-        contentBox.setPreferredSize(new Dimension(1000, 400)); // Fixed size to prevent squishing
+        contentBox.setPreferredSize(new Dimension(1000, 400)); 
         contentBox.setBorder(BorderFactory.createCompoundBorder(
             BorderFactory.createLineBorder(Color.WHITE, 5),
             BorderFactory.createEmptyBorder(20, 20, 20, 20) // Increased padding
@@ -222,7 +222,7 @@ public class TutorialPanel extends JPanel {
         textPane.setFont(new Font("Press Start 2P", Font.PLAIN, 16));
         textPane.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         
-        // Add the image panel (if available) and the text pane to the content box
+        // Add the image panel and the text pane to the content box
         if (imagePanel != null) {
             contentBox.add(imagePanel, BorderLayout.WEST);
         }
