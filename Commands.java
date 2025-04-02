@@ -1,7 +1,4 @@
 import java.util.Random;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 
@@ -9,20 +6,17 @@ import javax.swing.JOptionPane;
  * The Commands class provides various actions that can be performed on a pet,
  * such as feeding, playing, exercising, and more. It also updates the pet's
  * state and stats based on the actions performed.
- * @author Max Taillon (Updated Oliver Olejar)
  */
 public class Commands {
 
     private ArrayList<String> useableComs = new ArrayList<String>();
 
+    private int playCooldownTimer;
     public Pet pet;
     public int type;
     private int randomcheck;
     private Random random;
     private Inventory inventory;
-
-    private LocalDateTime priorPlayTime;
-    private LocalDateTime priorMechanicTime;
 
     /**
      * Constructs a Commands instance for the specified pet and inventory.
@@ -61,6 +55,7 @@ public class Commands {
             useableComs.add("exercise");
         }
 
+        playCooldownTimer = 0;
     }
 
     /**
@@ -70,6 +65,7 @@ public class Commands {
     public void goToBed() {
         if (pet.getState() == "dead"){
             JOptionPane.showMessageDialog(null, "your pet is dead", "pet is dead", JOptionPane.WARNING_MESSAGE);
+            pet.setScore(pet.getScore() * 2);
         } else {
             randomcheck = RandomLostValue();
         if (type == 1){
@@ -102,12 +98,13 @@ public class Commands {
                 pet.setHappiness(pet.getHappiness() - 20);
             }
         }
-        }
         pet.setScore(pet.getScore() + 10);
         if (pet.getState() == "mad"){
             pet.setSleep(pet.getSleep() - 15); //less sleep if mad
             pet.setScore(pet.getScore() - 5);
         }
+        }
+        
         
         
         warningStats(type, pet);
@@ -120,11 +117,20 @@ public class Commands {
     public void feed() {
         if (pet.getState() == "dead"){
             JOptionPane.showMessageDialog(null, "your pet is dead", "pet is dead", JOptionPane.WARNING_MESSAGE);
+            pet.setScore(pet.getScore() * 2);
         } else if (pet.getState() == "sleeping"){
             JOptionPane.showMessageDialog(null, "your pet needs to rest", "pet is sleepy", JOptionPane.WARNING_MESSAGE);
+            pet.setScore(pet.getScore() + 100);
         } else {
             if (this.inventory.getFoodItems().isEmpty()) {
                 JOptionPane.showMessageDialog(null, "You have no food to feed your pet", "No Food", JOptionPane.WARNING_MESSAGE);
+                if (pet.getState() == "happy"){
+                    pet.setScore(pet.getScore() - 15);
+                } else if (pet.getState() == "normal"){
+                    pet.setScore(pet.getScore() - 10);
+                } else if (pet.getState() == "mad"){
+                    pet.setScore(pet.getScore() + 20);
+                }
                 return;
             } else {
                 String food = this.inventory.getFoodItems().get(0);
@@ -153,10 +159,10 @@ public class Commands {
                     pet.setFullness(pet.getFullness() + 35);
                     pet.setSleep(pet.getSleep() - 5);
             }
+            pet.setScore(pet.getScore() + 10); 
         }
-        pet.setScore(pet.getScore() + 10);
-
-        warningStats(type, pet);        
+        warningStats(type, pet);
+               
     }
 
     /**
@@ -166,11 +172,20 @@ public class Commands {
     public void giveGift() {
         if (pet.getState() == "dead"){
             JOptionPane.showMessageDialog(null, "your pet is dead", "pet is dead", JOptionPane.WARNING_MESSAGE);
+            pet.setScore(pet.getScore() * 2);
         } else if (pet.getState() == "sleeping"){
             JOptionPane.showMessageDialog(null, "your pet needs to rest", "pet is sleepy", JOptionPane.WARNING_MESSAGE);
+            pet.setScore(pet.getScore() + 100);
         } else {
             if (this.inventory.getGiftItems().isEmpty()) {
                 JOptionPane.showMessageDialog(null, "You have no gifts to give your pet", "No Gifts", JOptionPane.WARNING_MESSAGE);
+                if (pet.getState() == "happy"){
+                    pet.setScore(pet.getScore() - 15);
+                } else if (pet.getState() == "normal"){
+                    pet.setScore(pet.getScore() - 10);
+                } else if (pet.getState() == "mad"){
+                    pet.setScore(pet.getScore() + 20);
+                }
                 return;
             } else {
                 String food = this.inventory.getGiftItems().get(0);
@@ -196,11 +211,12 @@ public class Commands {
                     pet.setHappiness(pet.getHappiness() + 25);
                 }
             }
+            pet.setScore(pet.getScore() + 20);
+            if (pet.getState() == "mad"){
+                pet.setScore(pet.getScore() + 5);
+            }
         }
-        pet.setScore(pet.getScore() + 20);
-        if (pet.getState() == "mad"){
-            pet.setScore(pet.getScore() + 5);
-        }
+        
         warningStats(type, pet);
     }
 
@@ -209,48 +225,49 @@ public class Commands {
      * Adjusts the pet's score and stats accordingly.
      */
     public void takeToMechanic() {
-
-        if ( mechCooldown() ){
-            priorMechanicTime = LocalDateTime.now();
-
-            if (pet.getState() == "dead"){
-                JOptionPane.showMessageDialog(null, "your pet is dead", "pet is dead", JOptionPane.WARNING_MESSAGE);
-            } else if (pet.getState() == "sleeping"){
-                JOptionPane.showMessageDialog(null, "your pet needs to rest", "pet is sleepy", JOptionPane.WARNING_MESSAGE);
-            } else if (pet.getState() == "mad"){
-                JOptionPane.showMessageDialog(null, "your pet is too angry, calm him down", "pet is angry", JOptionPane.WARNING_MESSAGE);
+        if (pet.getState() == "dead"){
+            JOptionPane.showMessageDialog(null, "your pet is dead", "pet is dead", JOptionPane.WARNING_MESSAGE);
+            pet.setScore(pet.getScore() * 2);
+        } else if (pet.getState() == "sleeping"){
+            JOptionPane.showMessageDialog(null, "your pet needs to rest", "pet is sleepy", JOptionPane.WARNING_MESSAGE);
+            pet.setScore(pet.getScore() + 100);
+        } else if (pet.getState() == "mad"){
+            JOptionPane.showMessageDialog(null, "your pet is too angry, calm him down", "pet is angry", JOptionPane.WARNING_MESSAGE);
+            pet.setScore(pet.getScore() + 20);
+        } else {
+            if (!this.inventory.removeWrench()) {
+                JOptionPane.showMessageDialog(null, "You have no wrenches to take your pet to the mechanic", "No wrenches", JOptionPane.WARNING_MESSAGE);
+                if (pet.getState() == "happy"){
+                    pet.setScore(pet.getScore() - 15);
+                } else if (pet.getState() == "normal"){
+                    pet.setScore(pet.getScore() - 10);
+                }
+                return;
             } else {
-                if (!this.inventory.removeWrench()) {
-                    JOptionPane.showMessageDialog(null, "You have no wrenches to take your pet to the mechanic", "No wrenches", JOptionPane.WARNING_MESSAGE);
-                    return;
+                this.inventory.removeWrench();
+                JOptionPane.showMessageDialog(null, "You took your pet to the mechanic and used a wrench" ,"Mechanic", JOptionPane.INFORMATION_MESSAGE);
+            }
+            if (pet.getHealth() <= 50){
+                pet.setScore(pet.getScore() + 15);
+            }
+            if (type == 1){
+                if (pet.getHealth() + 75 > 100){
+                    pet.setHealth(100);
+                }
+            } else if (type == 2){
+                pet.setHealth(120);
+            } else if (type == 3){
+                if (pet.getHealth() + 50 > 90){
+                    pet.setHealth(90);
                 } else {
-                    this.inventory.removeWrench();
-                    JOptionPane.showMessageDialog(null, "You took your pet to the mechanic and used a wrench" ,"Mechanic", JOptionPane.INFORMATION_MESSAGE);
-                }
-                if (pet.getHealth() <= 50){
-                    pet.setScore(pet.getScore() + 15);
-                }
-                if (type == 1){
-                    if (pet.getHealth() + 75 > 100){
-                        pet.setHealth(100);
-                    }
-                } else if (type == 2){
-                    pet.setHealth(120);
-                } else if (type == 3){
-                    if (pet.getHealth() + 50 > 90){
-                        pet.setHealth(90);
-                    } else {
-                        pet.setHealth(pet.getHealth() + 50);
-                    }
+                    pet.setHealth(pet.getHealth() + 50);
                 }
             }
             pet.setScore(pet.getScore() + 10);
-            
-            warningStats(type, pet);
-
-        } else {
-            JOptionPane.showMessageDialog(null, "30 second cooldown for doctor mechanic!");
         }
+        
+        
+        warningStats(type, pet);
     }
 
     /**
@@ -258,73 +275,68 @@ public class Commands {
      * Adjusts the pet's score and stats accordingly.
      */
     public void play() {
-
-        if ( playCooldown() ){
-            priorPlayTime = LocalDateTime.now();
-
-            if (pet.getState() == "dead"){
-                JOptionPane.showMessageDialog(null, "your pet is dead", "pet is dead", JOptionPane.WARNING_MESSAGE);
-            } else if (pet.getState() == "sleeping"){
-                JOptionPane.showMessageDialog(null, "your pet needs to rest", "pet is sleepy", JOptionPane.WARNING_MESSAGE);
-            } else {
-                randomcheck = RandomLostValue();
-            if (type == 1){
-                if (pet.getHappiness() + 25 > 100) {
-                    pet.setHappiness(100);
-                    pet.setSleep(pet.getSleep() - 10);
-                    pet.setFullness(pet.getFullness() - 10);
-                } else {
-                    pet.setHappiness(pet.getHappiness() + 25);
-                    pet.setSleep(pet.getSleep() - 10);
-                    pet.setFullness(pet.getFullness() - 10);
-                }
-                if (randomcheck < 25){ //idk hurt itself or someone was mean or smth
-                    pet.setHappiness(pet.getHappiness() - 15);
-                } else if (randomcheck > 85){
-                    pet.setHealth(pet.getHealth() - 15);
-                }
-            } else if (type == 2){
-                if (pet.getHappiness() + 35 > 120) {
-                    pet.setHappiness(120);
-                    pet.setSleep(pet.getSleep() - 15);
-                    pet.setFullness(pet.getFullness() - 15);
-                } else {
-                    pet.setHappiness(pet.getHappiness() + 35);
-                    pet.setSleep(pet.getSleep() - 15);
-                    pet.setFullness(pet.getFullness() - 15);
-                }
-                if (randomcheck < 25){ //idk hurt itself or someone was mean or smth
-                    pet.setHappiness(pet.getHappiness() - 10);
-                } else if (randomcheck > 85){
-                    pet.setHealth(pet.getHealth() - 10);
-                }
-            } else if (type == 3){
-                if (pet.getHappiness() + 15 > 90) {
-                    pet.setHappiness(90);
-                    pet.setSleep(pet.getSleep() - 5);
-                    pet.setFullness(pet.getFullness() - 5);
-                } else {
-                    pet.setHappiness(pet.getHappiness() + 15);
-                    pet.setSleep(pet.getSleep() - 5);
-                    pet.setFullness(pet.getFullness() - 5);
-                }
-                if (randomcheck < 30){ //idk hurt itself or someone was mean or smth
-                    pet.setHappiness(pet.getHappiness() - 20);
-                } else if (randomcheck > 80){
-                    pet.setHealth(pet.getHealth() - 20);
-                }
-            }
-            }
-            pet.setScore(pet.getScore() + 10);
-            if (pet.getState() == "mad"){
-                pet.setHappiness(pet.getHappiness() - 7); //slightly worse give pet gift if he angry
-                pet.setScore(pet.getScore() - 10);
-            }
-            warningStats(type, pet);
-
+        if (pet.getState() == "dead"){
+            JOptionPane.showMessageDialog(null, "your pet is dead", "pet is dead", JOptionPane.WARNING_MESSAGE);
+            pet.setScore(pet.getScore() * 2);
+        } else if (pet.getState() == "sleeping"){
+            JOptionPane.showMessageDialog(null, "your pet needs to rest", "pet is sleepy", JOptionPane.WARNING_MESSAGE);
+            pet.setScore(pet.getScore() + 100);
         } else {
-            JOptionPane.showMessageDialog(null, "10 second cooldown for playing!");
+            randomcheck = RandomLostValue();
+        if (type == 1){
+            if (pet.getHappiness() + 25 > 100) {
+                pet.setHappiness(100);
+                pet.setSleep(pet.getSleep() - 10);
+                pet.setFullness(pet.getFullness() - 10);
+            } else {
+                pet.setHappiness(pet.getHappiness() + 25);
+                pet.setSleep(pet.getSleep() - 10);
+                pet.setFullness(pet.getFullness() - 10);
+            }
+            if (randomcheck < 25){ //idk hurt itself or someone was mean or smth
+                pet.setHappiness(pet.getHappiness() - 15);
+            } else if (randomcheck > 85){
+                pet.setHealth(pet.getHealth() - 15);
+            }
+        } else if (type == 2){
+            if (pet.getHappiness() + 35 > 120) {
+                pet.setHappiness(120);
+                pet.setSleep(pet.getSleep() - 15);
+                pet.setFullness(pet.getFullness() - 15);
+            } else {
+                pet.setHappiness(pet.getHappiness() + 35);
+                pet.setSleep(pet.getSleep() - 15);
+                pet.setFullness(pet.getFullness() - 15);
+            }
+            if (randomcheck < 25){ //idk hurt itself or someone was mean or smth
+                pet.setHappiness(pet.getHappiness() - 10);
+            } else if (randomcheck > 85){
+                pet.setHealth(pet.getHealth() - 10);
+            }
+        } else if (type == 3){
+            if (pet.getHappiness() + 15 > 90) {
+                pet.setHappiness(90);
+                pet.setSleep(pet.getSleep() - 5);
+                pet.setFullness(pet.getFullness() - 5);
+            } else {
+                pet.setHappiness(pet.getHappiness() + 15);
+                pet.setSleep(pet.getSleep() - 5);
+                pet.setFullness(pet.getFullness() - 5);
+            }
+            if (randomcheck < 30){ //idk hurt itself or someone was mean or smth
+                pet.setHappiness(pet.getHappiness() - 20);
+            } else if (randomcheck > 80){
+                pet.setHealth(pet.getHealth() - 20);
+            }
         }
+        pet.setScore(pet.getScore() + 10);
+        if (pet.getState() == "mad"){
+            pet.setHappiness(pet.getHappiness() - 7); //slightly worse give pet gift if he angry
+            pet.setScore(pet.getScore() - 10);
+        }
+        }
+        
+        warningStats(type, pet);
     }
 
     /**
@@ -334,8 +346,10 @@ public class Commands {
     public void exercise() {
         if (pet.getState() == "dead"){
             JOptionPane.showMessageDialog(null, "your pet is dead", "pet is dead", JOptionPane.WARNING_MESSAGE);
+            pet.setScore(pet.getScore() * 2);
         } else if (pet.getState() == "sleeping"){
             JOptionPane.showMessageDialog(null, "your pet needs to rest", "pet is sleepy", JOptionPane.WARNING_MESSAGE);
+            pet.setScore(pet.getScore() + 100);
         } else {
             randomcheck = RandomLostValue();
         if (type == 1){
@@ -397,7 +411,6 @@ public class Commands {
             }
 
         }
-        }
         pet.setScore(pet.getScore() + 10);
         if (pet.getState() == "mad"){ //additional chance to get hurt or more mad, give him gift
             if (randomcheck <= 10){ 
@@ -407,6 +420,8 @@ public class Commands {
             }
             pet.setScore(pet.getScore() - 10);
         }
+        }
+        
         warningStats(type, pet);
     }
 
@@ -417,8 +432,10 @@ public class Commands {
     public void wash(){
         if (pet.getState() == "dead"){
             JOptionPane.showMessageDialog(null, "your pet is dead", "pet is dead", JOptionPane.WARNING_MESSAGE);
+            pet.setScore(pet.getScore() * 2);
         } else if (pet.getState() == "sleeping"){
             JOptionPane.showMessageDialog(null, "your pet needs to rest", "pet is sleepy", JOptionPane.WARNING_MESSAGE);
+            pet.setScore(pet.getScore() + 100);
         } else {
             if (type == 1){
                 if (pet.getHealth() + 15 > 100){
@@ -454,8 +471,9 @@ public class Commands {
                     pet.setHappiness(pet.getHappiness() + 8);
                 }
             }
+            pet.setScore(pet.getScore() + 10);
         }
-        pet.setScore(pet.getScore() + 10);
+        
 
         warningStats(type, pet);
     }
@@ -488,6 +506,9 @@ public class Commands {
             pet.setState("mad");
             pet.setScore(pet.getScore() - 20);
         }
+    }
+    private String checkState() {
+        return "hello";
     }
 
     /**
@@ -554,21 +575,4 @@ public class Commands {
 
         }
     }
-
-    /**
-     * checks status of cooldown for play
-     * @return true if you can use the command, false if not enough time has passed
-     */
-    public boolean playCooldown(){
-        return priorPlayTime == null || ChronoUnit.SECONDS.between(priorPlayTime, LocalDateTime.now()) > 10;
-    }
-
-    /**
-     * checks status of cooldown for play
-     * @return true if you can use the command, false if not enough time has passed
-     */
-    public boolean mechCooldown(){
-        return priorMechanicTime == null || ChronoUnit.SECONDS.between(priorMechanicTime, LocalDateTime.now()) > 30;
-    }
-
 }
