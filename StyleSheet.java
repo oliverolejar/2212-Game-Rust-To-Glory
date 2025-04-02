@@ -2,9 +2,17 @@ import java.awt.*;
 import javax.swing.*;
 import java.io.File;
 
+
+/**
+ * A utility class that provides methods to create styled UI components, including buttons, transparent panels, bouncing sprite panels, and custom fonts.
+ */
 public class StyleSheet {
 
-    // Method to create a styled button
+    /**
+     * Creates a styled button with a semi-transparent background and white border.
+     * @param text The text to display on the button.
+     * @return A JButton with custom styling.
+     */
     public static JButton createStyledButton(String text) {
         JButton button = new JButton(text) {
             @Override
@@ -26,7 +34,11 @@ public class StyleSheet {
         return button;
     }
 
-    // Method to create a semi-transparent panel
+    /**
+     * Creates a semi-transparent panel with a dark overlay.
+     * 
+     * @return A JPanel with a transparent effect.
+     */
     public static JPanel createTransparentPanel() {
         return new JPanel() {
             @Override
@@ -40,7 +52,14 @@ public class StyleSheet {
         };
     }
 
-    // Method to create a bouncing panel for sprites
+    /**
+     * Creates a panel that displays a bouncing sprite animation.
+     * 
+     * @param spritePath The file path to the sprite image.
+     * @param width The width of the sprite.
+     * @param height The height of the sprite.
+     * @return A JPanel that animates a bouncing sprite.
+     */
     public static JPanel createBouncingSpritePanel(String spritePath, int width, int height) {
         return new JPanel() {
             private double angle = 0; // Used for sine wave calculation
@@ -78,7 +97,12 @@ public class StyleSheet {
         };
     }
 
-    // Method to load and return the "Press Start 2P" font
+    /**
+     * Loads and returns the "Press Start 2P" font.
+     * 
+     * @param size The desired font size.
+     * @return The loaded font or a fallback font if loading fails.
+     */
     public static Font getPressStartFont(float size) {
         try {
             Font pressStartFont = Font.createFont(Font.TRUETYPE_FONT, new File("fonts/PressStart2P.ttf"));
@@ -89,7 +113,14 @@ public class StyleSheet {
         }
     }
 
-    // Method to create a styled label
+    /**
+     * Method to create a styled label
+     * 
+     * @param text The text to display on the label.
+     * @param fontSize The size of the font.
+     * @param color The color of the text.
+     * @return A JLabel with the specified font and color.
+     */
     public static JLabel createStyledLabel(String text, float fontSize, Color color) {
         JLabel label = new JLabel(text, SwingConstants.CENTER);
         label.setFont(getPressStartFont(fontSize));
@@ -97,7 +128,13 @@ public class StyleSheet {
         return label;
     }
 
-    // Method to create a transparent panel with optional border
+    /**
+     * Creates a transparent panel with optional border
+     * 
+     * @param borderColor The color of the border.
+     * @param thickness The thickness of the border.
+     * @return A JPanel with a transparent background and a border.
+     */
     public static JPanel createTransparentPanelWithBorder(Color borderColor, int thickness) {
         JPanel panel = createTransparentPanel();
         panel.setBorder(BorderFactory.createLineBorder(borderColor, thickness));

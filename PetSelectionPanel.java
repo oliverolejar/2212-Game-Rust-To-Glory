@@ -1,11 +1,24 @@
 import java.awt.*;
 import javax.swing.*;
 
+
+
+/**
+ * Panel that allows the player to select a pet
+ * 
+ * Allows user to select a pet and then sends that pet to whatever class will need it
+ */
 public class PetSelectionPanel extends JPanel {
 
     private GameFrame parentFrame;
     private Image backgroundImage;
 
+    /**
+     * Constructor for the panel
+     * Initializes components and creates panels
+     *
+     * @param parentFrame The parent frame that manages screen transitions.
+     */
     public PetSelectionPanel(GameFrame parentFrame) {
         this.parentFrame = parentFrame;
         backgroundImage = new ImageIcon("images/background.jpg").getImage();
@@ -39,6 +52,10 @@ public class PetSelectionPanel extends JPanel {
         add(backButton, BorderLayout.SOUTH);
     }
 
+    /**
+     * Overrides paintComponent to draw the background image
+     * @param g The Graphics object to draw on.
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -61,6 +78,11 @@ public class PetSelectionPanel extends JPanel {
 
     /**
      * Utility method to create a single truck column with a "Select" button.
+     * @param truckname Name of truck that is to be displayed
+     * @param subtitle to display the subtitle of the truck
+     * @param description description of trucks positive/negatives
+     * @param icon path path that the truck icon is stored in
+     * @param truckType type of truck that is shown
      */
     private JPanel createTruckPanel(String truckName, String subtitle, String description, String iconPath, String truckType) {
         JPanel truckPanel = StyleSheet.createTransparentPanel(); // Use transparent panel
