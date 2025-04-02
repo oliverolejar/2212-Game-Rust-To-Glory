@@ -101,7 +101,7 @@ public class SettingsPanel extends JPanel {
         });
         JButton backButton = StyleSheet.createStyledButton("Back");
         backButton.setPreferredSize(new Dimension(180, 50));
-        backButton.addActionListener(e -> gameFrame.showScreen("MainMenu"));
+        backButton.addActionListener(e -> gameFrame.showScreen(previousScreen));
         topRow.add(saveButton);
         topRow.add(backButton);
 
