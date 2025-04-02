@@ -160,7 +160,8 @@ public class Commands {
     }
 
     /**
-     * Wash command increase happiness
+     * Command to wash the pet/truck
+     * Adjusts the pet's score and stats accordingly.
      */
     public void giveGift() {
         if (pet.getState() == "dead"){
@@ -204,7 +205,8 @@ public class Commands {
     }
 
     /**
-     * Doctor Mechanic has a very large increase in health when command is used 
+     * Command to take the pet/truck to mechanic
+     * Adjusts the pet's score and stats accordingly.
      */
     public void takeToMechanic() {
 
@@ -252,7 +254,8 @@ public class Commands {
     }
 
     /**
-     * Play command increases happiness but decreases hunger and sleep
+     * Command to play with the pet/truck
+     * Adjusts the pet's score and stats accordingly.
      */
     public void play() {
 
@@ -325,7 +328,8 @@ public class Commands {
     }
 
     /**
-     * Exercise command to increase health and happiness and to decrease hunger
+     * Command to exercise/drive the pet/truck
+     * Adjusts the pet's score and stats accordingly.
      */
     public void exercise() {
         if (pet.getState() == "dead"){
@@ -407,7 +411,8 @@ public class Commands {
     }
 
     /**
-     * Wash command to increase health and happiness
+     * Command to wash the pet/truck
+     * Adjusts the pet's score and stats accordingly.
      */
     public void wash(){
         if (pet.getState() == "dead"){
