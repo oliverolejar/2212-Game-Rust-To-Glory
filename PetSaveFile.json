@@ -22,38 +22,11 @@
 	"slot3": {
 		"petType":"monster_truck",
 		"name":"T2",
-<<<<<<< HEAD
-		"health":77,
-		"sleep":54,
-		"fullness":31,
-		"happiness":54,
-		"state":"happy",
-		"playerScore":1000
-	},
-    "slot2": {
-		"petType":"monster_truck",
-		"name":"Hello",
-		"health":69,
-		"sleep":78,
-		"fullness":57,
-		"happiness":48,
-		"state":"normal",
-		"playerScore":0
-	},
-    "slot3": {
-		"petType":"monster_truck",
-		"name":"T2",
-		"health":77,
-		"sleep":54,
-		"fullness":31,
-		"happiness":54,
-=======
 		"health":85,
 		"sleep":70,
 		"fullness":55,
 		"happiness":70,
 
->>>>>>> 0087164b722d8ca6e0a7dc6325d0a9dfc95f53ab
 		"state":"happy",
 		"playerScore":1000
 	},
