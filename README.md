@@ -43,7 +43,7 @@ Follow these steps to build the game from the source code:
      ```bash
      java -version
      ```
-   - Ensure the version is **Java SE 17** or higher.
+   - Ensure the version is **Java SE23** or higher.
 
 2. **Run the JAR File:**
    - Navigate to the directory containing the `RustToGlory.jar` file and run:
