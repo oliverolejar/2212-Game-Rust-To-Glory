@@ -1,13 +1,13 @@
 {
     "slot1": {
-		"petType":"delivery_truck",
-		"name":"New Pet",
-		"health":61,
-		"sleep":22,
-		"fullness":0,
-		"happiness":22,
-		"state":"dead",
-		"playerScore":0
+		"petType":"food_truck",
+		"name":"Herbert",
+		"health":120,
+		"sleep":50,
+		"fullness":50,
+		"happiness":120,
+		"state":"happy",
+		"playerScore":50
 	},
     "slot2": {
 		"petType":"food_truck",
@@ -30,14 +30,14 @@
 		"playerScore":0
 	},
     "inventory1": {
-        "gasoline":0,
-        "regularDiesel":0,
-        "xlDiesel":0,
-        "tireTuneUp":0,
-        "windowCleaning":0,
-        "oilChange":0,
-        "wrench":0
-    },
+		"gasoline":0,
+		"regularDiesel":0,
+		"xlDiesel":1,
+		"tireTuneUp":0,
+		"windowCleaning":0,
+		"oilChange":1,
+		"wrench":0
+	},
     "inventory2": {
 		"gasoline":0,
 		"regularDiesel":0,
@@ -57,14 +57,14 @@
         "wrench":1
     },
     "settings": {
-        "volume":24,
-        "brightness":18
-    },
+		"volume":85,
+		"brightness":86
+	},
     "parentalControls": {
-        "password":"Robert",
-        "time restrictions":"05:25-23:59"
-    },
+		"password":"Robert",
+		"time restrictions":"00:00-23:59"
+	},
     "lastLogin": "2025-04-02T13:46:07.005491"
 ,
-    "playTime": {"2025-03-31":6}
+    "playTime": {"2025-03-31":6,"2025-04-02":18}
 }
