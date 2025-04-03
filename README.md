@@ -37,39 +37,7 @@ Follow these steps to build the game from the source code:
 
 ## Running the Software
 
-<<<<<<< HEAD
-**Steps**
-- In order to Run the software, simply 
-=======
-### Running the Compiled JAR File:
-1. **Ensure Java is Installed:**
-   - Verify that Java is installed by running:
-     ```bash
-     java -version
-     ```
-   - Ensure the version is **Java SE23** or higher.
-
-2. **Run the JAR File:**
-   - Navigate to the directory containing the `RustToGlory.jar` file and run:
-     ```bash
-     java -jar RustToGlory.jar
-     ```
-
-### Running from Source Code:
-1. **Navigate to the Project Directory:**
-   - Open a terminal or command prompt and navigate to the project directory:
-     ```bash
-     cd /path/to/rust-to-glory
-     ```
-
-2. **Run the Main Class:**
-   - Use the `java` command to run the main class:
-     ```bash
-     java -cp bin GameFrame
-     ```
->>>>>>> 9ca91a19ffce23b08cebe0d9c1e4e1a6e99ff235
-
----
+ In order to run the software, simply open 'RustToGlory.exe' in order to start the game. 
 
 ## User Guide
 

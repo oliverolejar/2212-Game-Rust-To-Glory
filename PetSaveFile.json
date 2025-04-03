@@ -1,16 +1,5 @@
 {
     "slot1": {
-<<<<<<< HEAD
-		"petType":"food_truck",
-		"name":"Herbert",
-		"health":120,
-		"sleep":50,
-		"fullness":50,
-		"happiness":120,
-		"state":"happy",
-		"playerScore":50
-	},
-=======
         "petType":"delivery_truck",
         "name":"New Pet",
         "health":100,
@@ -20,7 +9,6 @@
         "state":"normal",
         "playerScore":0
     },
->>>>>>> 75eff53d4f21d500ac0503a8cee75155f7dda5d7
     "slot2": {
         "petType":"food_truck",
         "name":"Timmy",
