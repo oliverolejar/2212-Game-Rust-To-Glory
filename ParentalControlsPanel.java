@@ -9,6 +9,7 @@ import javax.swing.*;
 /**
  * Panel for managing parental controls in the game.
  * Allows setting time restrictions and tracking playtime statistics.
+ * @author John MacPhie
  */
 public class ParentalControlsPanel extends JPanel {
     private GameFrame gameFrame;
