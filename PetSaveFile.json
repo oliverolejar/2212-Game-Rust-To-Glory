@@ -30,14 +30,14 @@
         "playerScore":0
     },
     "inventory1": {
-		"gasoline":0,
-		"regularDiesel":0,
-		"xlDiesel":1,
-		"tireTuneUp":0,
-		"windowCleaning":0,
-		"oilChange":1,
-		"wrench":0
-	},
+        "gasoline":0,
+        "regularDiesel":0,
+        "xlDiesel":0,
+        "tireTuneUp":0,
+        "windowCleaning":0,
+        "oilChange":0,
+        "wrench":0
+    },
     "inventory2": {
         "gasoline":0,
         "regularDiesel":0,
@@ -57,9 +57,9 @@
         "wrench":1
     },
     "settings": {
-		"volume":85,
-		"brightness":86
-	},
+        "volume":24,
+        "brightness":18
+    },
     "parentalControls": {
         "password":"Robert",
         "time restrictions":"05:25-23:59"
