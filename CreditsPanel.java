@@ -32,6 +32,10 @@ public class CreditsPanel extends JPanel {
         creditsText.setText(
             "Special thanks to:\n\n" +
             "- Music by FASSounds on Pixabay.\n\n" +
+            "- Fonts from Google Fonts.\n\n" +
+            "- Sprites from Free Truck Constructor Assets Pack\n  on itch.io (https://free-game-assets.itch.io/free-truck-constructor-pixel-art)\n  and modified to fit game.\n\n" +
+            "- Background image from pikisuperstar on FreePik.\n\n" +
+            "- Inventory icons from Freepik.\n\n" +
             "We appreciate their contributions!"
         );
         creditsText.setFont(new Font("Arial", Font.PLAIN, 16));

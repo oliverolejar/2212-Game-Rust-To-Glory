@@ -22,11 +22,11 @@
     "slot3": {
 		"petType":"monster_truck",
 		"name":"Jerome",
-		"health":51,
-		"sleep":42,
-		"fullness":3,
-		"happiness":12,
-		"state":"normal",
+		"health":46,
+		"sleep":32,
+		"fullness":0,
+		"happiness":2,
+		"state":"dead",
 		"playerScore":0
 	},
     "inventory1": {
@@ -61,10 +61,10 @@
 		"brightness":86
 	},
     "parentalControls": {
-		"password":"Robert",
-		"time restrictions":"00:00-23:59"
-	},
-    "lastLogin": "2025-04-02T13:46:07.005491"
+        "password":"Robert",
+        "time restrictions":"05:25-23:59"
+    },
+    "lastLogin": "2025-04-02T19:36:33.802899900"
 ,
-    "playTime": {"2025-03-31":6,"2025-04-02":18}
+    "playTime": {"2025-03-31":6,"2025-04-02":1}
 }
